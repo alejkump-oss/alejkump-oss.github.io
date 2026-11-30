@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<title>AEM Elektrik · Elektroinštalacije Celje</title>
+<meta name="description" content="AEM ELEKTRIK, Edin Mešić s.p., Prešernova ulica 27, Celje. Elektroinštalacije, razdelilne omarice, razsvetljava, vtičnice in popravila. Pošljite povpraševanje.">
+<meta name="theme-color" content="#0a0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-m.webp" media="(max-width:700px)">
+<link rel="preload" as="image" href="assets/hero.webp" media="(min-width:701px)">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Electrician","name":"AEM ELEKTRIK, elektroinštalacije, Edin Mešić s.p.","email":"edinmasic94@outlook.com","address":{"@type":"PostalAddress","streetAddress":"Prešernova ulica 27","postalCode":"3000","addressLocality":"Celje","addressCountry":"SI"},"taxID":"40408825"}
+</script>
+<style>
+:root{
+  --bg:#0a0c10; --bg2:#10131a; --card:#151922; --line:rgba(255,255,255,.08);
+  --ink:#f3f5f8; --mute:#9aa3b2; --acc:#ffc61a; --acc2:#ffd84d; --acc-dim:rgba(255,198,26,.13);
+  --head:"Sora",system-ui,sans-serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+  --r:20px; --pad:clamp(16px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;padding-bottom:78px}
+@media(min-width:760px){body{padding-bottom:0}}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(30px,5.6vw,52px);margin:.35em 0 .45em}
+h2 em,h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);font-size:clamp(16px,2vw,18px);max-width:60ch}
+.ill{position:absolute;right:10px;bottom:10px;font-size:10px;color:rgba(255,255,255,.7);background:rgba(0,0,0,.5);padding:3px 9px;border-radius:99px;z-index:3}
+section{padding:clamp(72px,11vw,128px) 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:99px;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:20px;height:20px}
+.btn-p{background:var(--acc);color:#111;box-shadow:0 10px 30px -8px rgba(255,198,26,.55)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(255,198,26,.7)}
+.btn-g{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--ink);backdrop-filter:blur(6px)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(10,12,16,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:20px;letter-spacing:.02em}
+.logo .mark{width:36px;height:36px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:#111}
+.logo .mark svg{width:20px;height:20px}
+.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--mute);font-weight:600;text-transform:uppercase;line-height:1}
+.menu{display:none;gap:28px;font-size:15px;color:var(--mute);font-weight:500}
+.menu a:hover{color:var(--ink)}
+.nav-cta{display:none;padding:10px 18px;font-size:14px}
+@media(min-width:900px){.menu{display:flex}.nav-cta{display:inline-flex}}
+
+.hero{position:relative;min-height:100vh;min-height:min(100svh,960px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:0}
+.hero-img{position:absolute;inset:0;z-index:-2}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:55% 40%;transform:scale(1.08);animation:drift 18s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(10,12,16,.55) 0%,rgba(10,12,16,.1) 30%,rgba(10,12,16,.75) 62%,#0a0c10 100%),
+             linear-gradient(90deg,rgba(10,12,16,.85),transparent 70%)}
+.hero .wrap{padding-top:120px;padding-bottom:clamp(40px,8vh,90px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,198,26,.7)}70%{box-shadow:0 0 0 10px rgba(255,198,26,0)}100%{box-shadow:0 0 0 0 rgba(255,198,26,0)}}
+.hero h1{font-size:clamp(40px,8.6vw,92px);margin:22px 0 18px;max-width:14ch}
+.hero p.lead{color:#cbd2dc}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:#cbd2dc;font-size:14px;font-weight:500}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:17px;height:17px;color:var(--acc)}
+
+.grid{display:grid;gap:18px;grid-template-columns:1fr;margin-top:40px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,198,26,.4)}
+.card .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .bd{padding:24px 24px 26px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:15px}
+.card ul{list-style:none;margin-top:14px;display:grid;gap:7px}
+.card li{display:flex;gap:10px;font-size:15px;color:#d5dbe3}
+.card li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+.mini{display:flex;flex-direction:column;justify-content:center;padding:28px;background:linear-gradient(140deg,#1d2230,#13171f)}
+.mini .ic{width:46px;height:46px;border-radius:14px;background:var(--acc-dim);display:grid;place-items:center;color:var(--acc);margin-bottom:16px}
+.mini .ic svg{width:24px;height:24px}
+
+.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.05fr 1fr;gap:64px}}
+.split .ph{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.split .ph img{width:100%;height:100%;object-fit:cover}
+.steps{display:grid;gap:14px;margin-top:30px;counter-reset:s}
+.step{display:flex;gap:18px;padding:20px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.step b{counter-increment:s;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--head);background:var(--acc);color:#111}
+.step b::before{content:counter(s)}
+.step h3{font-size:18px;margin-bottom:3px}
+.step p{color:var(--mute);font-size:15px}
+
+.why{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:36px}
+@media(min-width:900px){.why{grid-template-columns:repeat(4,1fr)}}
+.why div{padding:24px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.why svg{width:28px;height:28px;color:var(--acc);margin-bottom:12px}
+.why strong{display:block;font-family:var(--head);font-size:18px;margin-bottom:4px}
+.why span{color:var(--mute);font-size:14px}
+
+.faq{margin-top:30px;display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding-bottom:20px}
+
+.contact-grid{display:grid;gap:22px;margin-top:36px}
+@media(min-width:900px){.contact-grid{grid-template-columns:1fr 1.2fr}}
+.box{padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.box h3{font-size:20px;margin-bottom:16px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row svg{flex:none;width:22px;height:22px;color:var(--acc);margin-top:2px}
+.row small{display:block;color:var(--mute);font-size:13px}
+.row a,.row b{font-weight:600;font-size:16px;word-break:break-word}
+form{display:grid;gap:12px}
+label{font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0f1218;color:var(--ink);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-top:22px;height:300px;background:#1a1f28}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.3)}
+
+footer{padding:40px 0 32px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,16,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.bar a{flex:1;padding:14px 10px;font-size:15px}
+@media(min-width:760px){.bar{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></g></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></g></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="AEM Elektrik, na vrh">
+      <span class="mark"><svg><use href="#bolt"/></svg></span>
+      <span><small>Elektroinštalacije</small>AEM Elektrik</span>
+    </a>
+    <nav class="menu" aria-label="Glavni meni">
+      <a href="#storitve">Storitve</a><a href="#postopek">Postopek</a><a href="#vprasanja">Vprašanja</a><a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-p nav-cta" href="#kontakt">Povpraševanje</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-img">
+      <picture>
+        <source media="(max-width:700px)" srcset="assets/hero-m.webp">
+        <img src="assets/hero.webp" alt="Električar pri delu na razdelilni omarici med prenovo stanovanja" fetchpriority="high">
+      </picture>
+      <span class="ill">Ilustrativna slika</span>
+    </div>
+    <div class="wrap">
+      <span class="chip"><i></i> Elektroinštalacije · Celje</span>
+      <h1>Elektrika, <em>narejena prav.</em></h1>
+      <p class="lead">AEM Elektrik, Edin Mešić s.p. iz Celja. Napeljave, razdelilne omarice, razsvetljava in popravila za domove in poslovne prostore.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#kontakt"><svg><use href="#mail"/></svg>Pošljite povpraševanje</a>
+        <a class="btn btn-g" href="#storitve">Storitve</a>
+      </div>
+      <div class="facts">
+        <span><svg><use href="#check"/></svg>Novogradnje in prenove</span>
+        <span><svg><use href="#check"/></svg>Ponudba pred začetkom del</span>
+        <span><svg><use href="#check"/></svg>Prešernova ulica 27, Celje</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="storitve">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Storitve</span>
+        <h2>Vse za <em>elektriko</em> v vašem prostoru</h2>
+        <p class="lead">Od ene nove vtičnice do celotne napeljave v hiši. Povejte, kaj potrebujete, in pripravimo predlog.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card reveal">
+          <div class="ph"><img src="assets/novogradnja.webp" alt="Kabli in instalacijske cevi v novogradnji" loading="lazy"><span class="ill">Ilustrativna slika</span></div>
+          <div class="bd"><h3>Napeljave v novogradnjah</h3><p>Električna napeljava od praznih sten do zadnje vtičnice.</p>
+            <ul><li>razvod kablov in cevi</li><li>doze, vtičnice in stikala</li><li>priprava za razsvetljavo</li></ul></div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="assets/vticnice.webp" alt="Priklop kabla v novo dozo med prenovo" loading="lazy"><span class="ill">Ilustrativna slika</span></div>
+          <div class="bd"><h3>Prenove inštalacij</h3><p>Zamenjava stare napeljave pri prenovi stanovanja ali hiše.</p>
+            <ul><li>nove vtičnice in stikala</li><li>dodatni tokokrogi</li><li>prestavitve in dopolnitve</li></ul></div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="assets/omarica.webp" alt="Urejena razdelilna omarica z odklopniki" loading="lazy"><span class="ill">Ilustrativna slika</span></div>
+          <div class="bd"><h3>Razdelilne omarice</h3><p>Pregledna omarica, kjer je vsak odklopnik na svojem mestu.</p>
+            <ul><li>montaža in prevezava</li><li>zaščitna stikala</li><li>označitev tokokrogov</li></ul></div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="assets/razsvetljava.webp" alt="Nova LED razsvetljava v kuhinji" loading="lazy"><span class="ill">Ilustrativna slika</span></div>
+          <div class="bd"><h3>Razsvetljava</h3><p>Montaža svetil in LED razsvetljave v bivalnih in poslovnih prostorih.</p>
+            <ul><li>stropna in vgradna svetila</li><li>LED trakovi</li><li>zunanja razsvetljava</li></ul></div>
+        </article>
+        <article class="card reveal">
+          <div class="ph"><img src="assets/meritve.webp" alt="Električar z merilnikom pri vtičnici" loading="lazy"><span class="ill">Ilustrativna slika</span></div>
+          <div class="bd"><h3>Popravila in iskanje napak</h3><p>Ko vtičnica ne dela ali varovalka izpada, poiščemo vzrok.</p>
+            <ul><li>iskanje napak</li><li>zamenjava okvarjenih elementov</li><li>preverjanje delovanja</li></ul></div>
+        </article>
+        <article class="card mini reveal">
+          <div class="ic"><svg><use href="#bolt"/></svg></div>
+          <h3>Imate drugačno delo?</h3>
+          <p style="color:var(--mute);margin-top:6px">Opišite ga v povpraševanju. Odgovorimo, ali in kako vam lahko pomagamo.</p>
+          <a class="btn btn-p" style="margin-top:20px;align-self:flex-start" href="#kontakt">Pošljite povpraševanje</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="postopek">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Kako poteka</span>
+        <h2>Od povpraševanja do <em>delujoče elektrike</em></h2>
+        <div class="steps">
+          <div class="step"><b></b><div><h3>Povpraševanje</h3><p>Opišite delo, kraj in po možnosti priložite fotografijo.</p></div></div>
+          <div class="step"><b></b><div><h3>Ogled in ponudba</h3><p>Dogovorimo se za ogled in pripravimo ponudbo.</p></div></div>
+          <div class="step"><b></b><div><h3>Izvedba</h3><p>Dela opravimo v dogovorjenem terminu.</p></div></div>
+          <div class="step"><b></b><div><h3>Preverjanje in predaja</h3><p>Pred predajo preverimo delovanje inštalacije.</p></div></div>
+        </div>
+      </div>
+      <div class="ph reveal"><img src="assets/omarica.webp" alt="Razdelilna omarica" loading="lazy"><span class="ill">Ilustrativna slika</span></div>
+    </div>
+  </section>
+
+  <section id="zakaj">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Zakaj AEM Elektrik</span>
+        <h2>Električar, s katerim se <em>lahko dogovorite</em></h2>
+      </div>
+      <div class="why reveal">
+        <div><svg><use href="#user"/></svg><strong>Osebno</strong><span>dogovarjate se neposredno z izvajalcem</span></div>
+        <div><svg><use href="#doc"/></svg><strong>Jasno</strong><span>ponudba pred začetkom del</span></div>
+        <div><svg><use href="#shield"/></svg><strong>Varno</strong><span>delovanje preverjeno pred predajo</span></div>
+        <div><svg><use href="#spark"/></svg><strong>Urejeno</strong><span>pregledna omarica in označeni tokokrogi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="vprasanja">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Pogosta vprašanja</span>
+        <h2>Odgovori na <em>hitro</em></h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Koliko stane električar?</summary><p>Cena je odvisna od obsega in vrste dela. Pošljite povpraševanje z opisom in po možnosti fotografijo, pa vam pripravimo ponudbo.</p></details>
+        <details><summary>Delate tudi manjša dela?</summary><p>Pišite nam tudi za eno vtičnico, svetilo ali popravilo in vam odgovorimo.</p></details>
+        <details><summary>Kje delate?</summary><p>Smo v Celju. Za delo izven Celja nam pišite, kje ste, in se dogovorimo.</p></details>
+        <details><summary>Kaj naj napišem v povpraševanje?</summary><p>Kaj potrebujete, kje je objekt in kdaj bi želeli izvedbo. Fotografija trenutnega stanja zelo pomaga.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Kontakt</span>
+        <h2>Pošljite <em>povpraševanje</em></h2>
+        <p class="lead">Izpolnite obrazec in odpre se vaša e-pošta s pripravljenim sporočilom.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="box">
+            <h3>AEM ELEKTRIK</h3>
+            <div class="row"><svg><use href="#mail"/></svg><div><small>E-pošta</small><a href="mailto:edinmasic94@outlook.com">edinmasic94@outlook.com</a></div></div>
+            <div class="row"><svg><use href="#pin"/></svg><div><small>Naslov</small><b>Prešernova ulica 27, 3000 Celje</b></div></div>
+            <div class="row"><svg><use href="#user"/></svg><div><small>Izvajalec</small><b>Edin Mešić s.p.</b></div></div>
+          </div>
+          <div class="map"><iframe title="Zemljevid: Prešernova ulica 27, Celje" loading="lazy" src="https://www.google.com/maps?q=Pre%C5%A1ernova+ulica+27+Celje&amp;output=embed"></iframe></div>
+        </div>
+        <form class="box reveal" id="f">
+          <h3>Povpraševanje</h3>
+          <div><label for="n">Ime in priimek</label><input id="n" required autocomplete="name"></div>
+          <div><label for="k">Kraj</label><input id="k" autocomplete="address-level2"></div>
+          <div><label for="v">Vrsta dela</label><select id="v"><option>Napeljava v novogradnji</option><option>Prenova inštalacij</option><option>Razdelilna omarica</option><option>Razsvetljava</option><option>Popravilo / napaka</option><option>Drugo</option></select></div>
+          <div><label for="o">Opis</label><textarea id="o" placeholder="Kaj potrebujete in kdaj?"></textarea></div>
+          <button class="btn btn-p" type="submit"><svg><use href="#mail"/></svg>Pošlji povpraševanje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© AEM ELEKTRIK, elektroinštalacije, Edin Mešić s.p. · Prešernova ulica 27, 3000 Celje · matična št. 7537743000 · davčna št. 40408825</span>
+    <span>Ilustrativne slike so ustvarjene z umetno inteligenco. Izdelava: Alej Kump, alejkump.si</span>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-p" href="#kontakt">Povpraševanje</a>
+  <a class="btn btn-g" href="mailto:edinmasic94@outlook.com">E-pošta</a>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function s(){nav.classList.toggle('solid',window.scrollY>40)}
+  s();window.addEventListener('scroll',s,{passive:true});
+  document.getElementById('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(i){return document.getElementById(i).value.trim()};
+    var body='Ime: '+g('n')+'\nKraj: '+g('k')+'\nVrsta dela: '+g('v')+'\n\n'+g('o');
+    location.href='mailto:edinmasic94@outlook.com?subject='+encodeURIComponent('Povpraševanje: '+g('v'))+'&body='+encodeURIComponent(body);
+  });
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
