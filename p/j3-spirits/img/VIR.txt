@@ -1,1 +1,1 @@
-Fotografije in logotip v tej mapi so last J3 Spirits (JAKŠIČ CENTER d.o.o.), prevzete s https://j3spirits.com/ izključno za ta interni predogled (2026-12-01). Pred objavo prave trgovine pridobi dovoljenje J3.
+Logotip J3 (j3-logo.png) je last J3 Spirits (vir: j3spirits.com). Izvirne fotografije izdelkov so v ../../source-photos (niso objavljene); na strani so samo upodobitve 3D modelov (render/VIR.txt) in ozadja iz kupljene predloge (tpl/VIR.txt).
