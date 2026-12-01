@@ -1,0 +1,45 @@
+AC Center – predogled nove spletne strani (3 predlogi) · viri · 1. 12. 2026
+===========================================================================
+
+BESEDILO IN PODATKI (vse prepisano, nič izmišljeno)
+- https://ac-center.si/                 glava: "Testirajte AKU proizvode 1 dan, BREZPLAČNO!"; "Uradni zastopnik znamke Husqvarna"
+- https://ac-center.si/o-nas/           ustanovitev 14. 5. 2007; 2008 Jonsered; 1. 1. 2015 uradni zastopnik in pooblaščeni serviser Husqvarna + Automower;
+                                        od 2019 v servis samo Husqvarna Group; 2020 nova stran in trgovina; citata v predlogih 2 in 3
+- https://ac-center.si/kontakt/         AC CENTER, Aleksander Ciglarič s.p., Arnuševa ulica 6, 2250 Ptuj; info@ac-center.si;
+                                        prodajalna 02/787-66-96 in 051 376-967; servis 041/904-370; nadomestni deli 051 376-967
+- https://ac-center.si/husqvarna/robotske-kosilnice/
+                                        opis kategorije (Husqvarna in Sunseeker; svetovanje, montaža na domu, nastavitev robota, servis in podpora);
+                                        15 modelov z imeni, površinami in cenami (z DDV, akcijska/redna), kot so bile prikazane 1. 12. 2026
+- https://ac-center.si/izdelek/robotske-kosilnice/servis/letni-servis-robotske-kosilnice/
+                                        letni servis 100 € z DDV; +50 € za 435X AWD; zimovanje +20 €; postaja +30 €; prevzem/dostava +50 €; 16 točk servisa
+- https://ac-center.si/izdelek/robotske-kosilnice/husqvarna-automover-105/   435X AWD NERA: delovno območje 5.000 m², naklon 70 %
+
+SLIKE (vse z ac-center.si; fotografije izdelkov so last proizvajalcev Husqvarna oz. Sunseeker in se uporabljajo samo v tem internem predogledu)
+public/img/ac-center-logo.png      https://ac-center.si/wp-content/uploads/2019/11/ac-center-logo-kreat.png
+public/img/hero-435x-slope.webp    https://ac-center.si/wp-content/uploads/2019/11/H350-0670-e1574492223238.jpg          (drsnik na domači strani)
+public/img/servis-delavnica.webp   https://ac-center.si/wp-content/uploads/2020/02/H660-0011b-scaled.jpeg                (drsnik na domači strani)
+public/img/sunseeker-aonavi.webp   https://ac-center.si/wp-content/uploads/2026/02/aonavi-2.0-pc.png                     (drsnik na domači strani)
+public/img/am-305e-nera.webp       https://ac-center.si/wp-content/uploads/2020/01/gk-863644.webp
+public/img/am-308v-312v.webp       https://ac-center.si/wp-content/uploads/2026/05/Husqvarna-308-312V.jpg
+public/img/am-310-mark2.webp       https://ac-center.si/wp-content/uploads/2020/01/h310-2059.webp
+public/img/am-310e-nera.webp       https://ac-center.si/wp-content/uploads/2020/01/AM310E-NERA.webp
+public/img/am-320-nera.webp        https://ac-center.si/wp-content/uploads/2026/05/Husqvarna_320_Nera_2.png
+public/img/am-405ve-nera.webp      https://ac-center.si/wp-content/uploads/2026/05/405VE.jpg   (na ac-center.si ista slika tudi za 410VE)
+public/img/am-405x.webp            https://ac-center.si/wp-content/uploads/2022/08/og-094666.webp
+public/img/am-430v-nera.webp       https://ac-center.si/wp-content/uploads/2026/05/430V-NERA.jpg
+public/img/am-430x-nera.webp       https://ac-center.si/wp-content/uploads/2020/01/430X_NERA_8.jpg
+public/img/am-435x-awd-nera.webp   https://ac-center.si/wp-content/uploads/2020/01/ut-426126.webp
+public/img/sunseeker-x3.webp       https://ac-center.si/wp-content/uploads/2026/03/RA-X3-GEN2_2_b.jpg
+public/img/sunseeker-x4.webp       https://ac-center.si/wp-content/uploads/2026/02/robotska-kosilnica-sunseeker-ra-x4-1200-m-2-0.jpg
+public/img/sunseeker-x5.webp       https://ac-center.si/wp-content/uploads/2026/03/RA-X5-GEN2_2_b.jpg
+Nobena slika ni iz fotobanke in nobena ni generirana.
+
+MANJKAJOČI PODATKI (na ac-center.si jih ni; v predlogih piše "dopolnite")
+- delovni čas trgovine in servisa
+- davčna in matična številka
+- fotografije lastne trgovine, delavnice in ekipe (uporabljene so Husqvarnine in Sunseekerjeve fotografije z njihove strani)
+- območje montaže na domu (kateri kraji / km)
+- aktualni dogodki (na domači strani je plakat "Dan robotskih kosilnic, sobota 21. 3." brez letnice – ni prenesen)
+
+OPOMBA O CENAH
+Cene so prepisane iz spletne trgovine na dan 1. 12. 2026 in so v predlogih označene kot informativne. Pred objavo prave strani jih je treba ponovno preveriti.
