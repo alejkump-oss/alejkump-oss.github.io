@@ -1,0 +1,1 @@
+Logotip J3 (j3-logo.png) je last J3 Spirits (vir: j3spirits.com). Izvirne fotografije izdelkov so v ../../source-photos (niso objavljene); na strani so samo upodobitve 3D modelov (render/VIR.txt) in ozadja iz kupljene predloge (tpl/VIR.txt).

@@ -1,0 +1,1 @@
+GLB modeli (Draco) istih steklenic kot v ../img/render/VIR.txt; prikaz v brskalniku s three.js (MIT, npm).

@@ -4,5 +4,7 @@ Upodobitve 3D modelov, zgrajenih v kodi (Blender 5.3 + Python, tools/bottles_bpy
 - darilne skatle = kvader s pravo fotografijo kot teksturo;
 - etiketa je povecana 4x z Real-ESRGAN (lokalno) in preverjena proti navadni Lanczos povecavi (korelacija > 0,9), besedilo ni spremenjeno;
 - osvetlitev: Cycles na GPU (RTX 3060 Ti, OptiX, 512 adaptivnih vzorcev, OIDN denoiser), studio HDRI studio_small_09 s Poly Haven (CC0) + 5 ploskovnih luci (kljucna, polnilna, robna, zgornja, zadnja); pogled Standard (AgX je zlato tekocino razbarval v breskev); kartice 1600x1600 (2048 preseze 8 GB RAM);
-- barva tekocine = Beer-Lambertova absorpcija, umerjena tako, da en premer steklenice prepusti barvo, vzorceno s fotografije.
+- barva tekocine = Beer-Lambertova absorpcija, umerjena tako, da en premer steklenice prepusti barvo, vzorceno s fotografije;
+- premium razlicica (2026-12-02, J3_DARK=1): crn svetlec podstavek z odsevom, temna stena, kljucna/polnilna luc nizje, dve robni luci, HDRI 0.12;
+  okolje za prikaz v brskalniku (three.js) je speceno v Blenderju: tools/bake_hdri.py -> public/hdri/j3-studio-dark.hdr.
 Brez AI-generiranja slik, brez placljivih orodij. Vir fotografij: j3spirits.com (2026-12-01).

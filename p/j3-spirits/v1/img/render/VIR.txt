@@ -1,0 +1,8 @@
+Upodobitve 3D modelov, zgrajenih v kodi (Blender 5.3 + Python, tools/bottles_bpy.py):
+- oblika = vrtenina silhuete, izmerjene iz prave fotografije J3 (tools/analyze.py, rembg u2net);
+- barva tekocine in zamaska = vzorcena iz fotografije; etiketa = pravi piksli etikete s fotografije, preslikani na valj;
+- darilne skatle = kvader s pravo fotografijo kot teksturo;
+- etiketa je povecana 4x z Real-ESRGAN (lokalno) in preverjena proti navadni Lanczos povecavi (korelacija > 0,9), besedilo ni spremenjeno;
+- osvetlitev: Cycles na GPU (RTX 3060 Ti, OptiX, 512 adaptivnih vzorcev, OIDN denoiser), studio HDRI studio_small_09 s Poly Haven (CC0) + 5 ploskovnih luci (kljucna, polnilna, robna, zgornja, zadnja); pogled Standard (AgX je zlato tekocino razbarval v breskev); kartice 1600x1600 (2048 preseze 8 GB RAM);
+- barva tekocine = Beer-Lambertova absorpcija, umerjena tako, da en premer steklenice prepusti barvo, vzorceno s fotografije.
+Brez AI-generiranja slik, brez placljivih orodij. Vir fotografij: j3spirits.com (2026-12-01).
