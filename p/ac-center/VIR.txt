@@ -43,3 +43,70 @@ MANJKAJOČI PODATKI (na ac-center.si jih ni; v predlogih piše "dopolnite")
 
 OPOMBA O CENAH
 Cene so prepisane iz spletne trgovine na dan 1. 12. 2026 in so v predlogih označene kot informativne. Pred objavo prave strani jih je treba ponovno preveriti.
+
+
+PRENOVA – celotna ponudba (/p/ac-center/prenova/) · viri · 2. 12. 2026
+======================================================================
+
+BESEDILO IN STRUKTURA (vse prepisano z ac-center.si dne 2. 12. 2026, nič izmišljeno)
+- https://ac-center.si/                 mega meni (8 skupin: KOŠNJA, OBREZOVANJE, DELI IN OPREMA, REZANJE, ZEMLJA IN TLA, AKU STROJI,
+                                        ČIŠČENJE, ZIMA + Izdelki v akciji, Dodatna oprema in pribor, Rezervni deli, Orodje za otroke, Vsi proizvodi),
+                                        glavni meni (Domov, Trgovina, Info: O nas / Naše storitve / Kontakt, Novice, Akcije),
+                                        štiri obljube (Preverjena kakovost, Tovarniška garancija, Servis & deli, Tehnična podpora),
+                                        značke v nogi (SSL, Varno plačilo, Zaupanja vredni, Ekspresna dostava – 2 delovna dneva),
+                                        barvi #f35321 in #273a60 iz CSS strani, povezava na katalog Gozd in vrt 2022 (PDF)
+- https://ac-center.si/product_cat-sitemap.xml   vse kategorije in podkategorije (sitemap)
+- kategorijske strani (stranski seznam »Kategorije (N)«)   števila izdelkov po kategorijah, kot so bila prikazana 2. 12. 2026
+- https://ac-center.si/husqvarna/komunalni-riderji/ in /husqvarna/rezervni-deli/   »Ujemajočih izdelkov ni mogoče najti« (0 izdelkov)
+- https://ac-center.si/izdelki-v-akciji/   21 znižanih izdelkov; v prenovi 4 ne-robotski z akcijsko in redno ceno (informativno)
+- https://ac-center.si/o-nas/           časovnica 2007–2020 in citat o Husqvarna Group
+- https://ac-center.si/kontakt/         naslov, telefoni, e-pošta
+- https://ac-center.si/garancija/       besedilo o garanciji
+- https://ac-center.si/placilne-metode/ plačilo z gotovino, bančna transakcija, kartice prek PayPal, SSL Sectigo
+- https://ac-center.si/husqvarna-aku-test-2019/   potek AKU testa (stran navaja akcijo 2019 – zato »dopolnite«)
+- https://robotske-kosilnice.eu/        ločena stran za robotske kosilnice (preverjeno: HTTP 200, 2. 12. 2026); v prenovi samo ena ploščica s povezavo
+
+SLIKE (vse z ac-center.si; fotografije izdelkov so last proizvajalca Husqvarna in se uporabljajo samo v tem internem predogledu;
+prenesene in pretvorjene v webp s tools/fetch-images.mjs)
+public/img/cat-vrtne-kosilnice.webp         https://ac-center.si/wp-content/uploads/2020/01/h-lb146i-600x600-1.jpg
+public/img/cat-vrtni-traktorji.webp         https://ac-center.si/wp-content/uploads/2020/01/husqvarna-tc-242.jpg
+public/img/cat-zero-turn.webp               https://ac-center.si/wp-content/uploads/2020/11/h310-1675.png
+public/img/cat-rider-traktorji.webp         https://ac-center.si/wp-content/uploads/2022/07/1.webp
+public/img/cat-skarje-ziva-meja.webp        https://ac-center.si/wp-content/uploads/2020/10/h210-0614.png
+public/img/cat-trimerji.webp                https://ac-center.si/wp-content/uploads/2020/01/podkaszarka-115il-husqvarna-acu-zestaw-.jpg
+public/img/cat-motorne-kose.webp            https://ac-center.si/wp-content/uploads/2020/01/husqvarna-128c.jpg
+public/img/cat-prezracevalnik.webp          https://ac-center.si/wp-content/uploads/2020/01/h-s138i-600x600-1.jpg
+public/img/cat-pribor-stroji.webp           https://ac-center.si/wp-content/uploads/2024/01/wp-424468.webp
+public/img/cat-osebna-varovalna.webp        https://ac-center.si/wp-content/uploads/2020/01/H410-0924.png
+public/img/cat-sekire-gozdarsko.webp        https://ac-center.si/wp-content/uploads/2021/02/5962529-01.png
+public/img/cat-maziva-gorivo.webp           https://ac-center.si/wp-content/uploads/2021/02/h410-0936-2.png
+public/img/cat-pasovi-flexi.webp            https://ac-center.si/wp-content/uploads/2020/11/h410-1538.png
+public/img/cat-delovna-oblacila.webp        https://ac-center.si/wp-content/uploads/2020/11/h410-0835.png
+public/img/cat-prosti-cas.webp              https://ac-center.si/wp-content/uploads/2020/11/h410-1583.png
+public/img/cat-verizne-zage.webp            https://ac-center.si/wp-content/uploads/2021/02/H110-0479.png
+public/img/cat-gozdarski-obrezovalniki.webp https://ac-center.si/wp-content/uploads/2021/02/h210-0279.png
+public/img/cat-visinski-obrezovalniki.webp  https://ac-center.si/wp-content/uploads/2020/10/h210-0571b.png
+public/img/cat-pihalniki.webp               https://ac-center.si/wp-content/uploads/2020/01/H210-0798.png
+public/img/cat-prekopalniki.webp            https://ac-center.si/wp-content/uploads/2020/11/h510-0420.png
+public/img/cat-aku-stroji.webp              https://ac-center.si/wp-content/uploads/2021/02/h110-0303b.png
+public/img/cat-visokotlacni.webp            https://ac-center.si/wp-content/uploads/2020/11/h410-1263.png
+public/img/cat-sesalniki.webp               https://ac-center.si/wp-content/uploads/2020/11/H410-1558-1.png
+public/img/cat-snezne-freze.webp            https://ac-center.si/wp-content/uploads/2020/10/h510-0650.png
+public/img/cat-rezervni-deli.webp           https://ac-center.si/wp-content/uploads/2020/11/rezervni-deli-husquarna-e1605561120701.png
+public/img/cat-orodje-otroke.webp           https://ac-center.si/wp-content/uploads/2020/12/H810-0887.png
+public/img/cat-letni-servis.webp            https://ac-center.si/wp-content/uploads/2020/11/husqvarna.jpg
+public/img/akcija-r216tc-awd.webp           https://ac-center.si/wp-content/uploads/2025/02/R216T-AWD.webp
+public/img/akcija-r112c.webp                https://ac-center.si/wp-content/uploads/2020/01/KOSILNICA-RIDER-R112C-HUSQVARNA-967-17-84-01-967178401-HUSQVARNA-1.jpg
+public/img/home-husqvarna-banner.webp       https://ac-center.si/wp-content/uploads/2019/11/husqvarna-banner.jpg   (domača stran)
+public/img/home-aku-orodje.webp             https://ac-center.si/wp-content/uploads/2019/11/ac-center-akumulatorsko-orodje-husqvarna.png   (domača stran, rezerva)
+public/img/home-kosilnice.webp              https://ac-center.si/wp-content/uploads/2019/11/kosilnice.png   (domača stran, rezerva)
+Prenova uporablja tudi am-435x-awd-nera.webp (ploščica robotske kosilnice) in servis-delavnica.webp iz zgornjega seznama.
+Nobena slika ni iz fotobanke in nobena ni generirana.
+
+MANJKAJOČI PODATKI V PRENOVI (na ac-center.si jih ni; na strani piše »dopolnite«)
+- delovni čas, davčna in matična številka (kot zgoraj)
+- fotografije prodajalne, delavnice in ekipe
+- fotografija za kategorijo Komunalni riderji (v spletni trgovini brez izdelkov) in za LC 353 AWD v akciji
+- stroški in območje dostave (stran /dostava/ je prazna)
+- aktualni pogoji AKU testa (stran navaja 2019)
+- vsebina rubrike Novice (v meniju je, objav ni)
