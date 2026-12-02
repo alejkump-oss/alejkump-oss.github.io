@@ -54,7 +54,10 @@
   function renderCart(el) {
     var d = lines();
     if (!d.lines.length) {
-      el.innerHTML = '<p class="empty">Košarica je prazna.</p><p><a class="btn btn-brass" href="' + BASE + 'izdelki/">V trgovino</a></p>';
+      // festive empty state (Christmas 2026-12): the seal, a quiet line, one way back to the collection
+      el.innerHTML = '<div class="cart-empty"><span class="seal" aria-hidden="true"><b>J3</b></span>' +
+        '<h2>Košarica je še <em>prazna</em></h2><p>Izberite steklenico ali darilni paket iz prazničnega izbora.</p>' +
+        '<p><a class="btn btn-gold" href="' + BASE + 'izdelki/">Izberi darilo</a> <a class="btn btn-ghost" href="' + BASE + 'poslovna-darila/">Poslovna darila</a></p></div>';
       return;
     }
     var h = '<ul class="cart-list">';
