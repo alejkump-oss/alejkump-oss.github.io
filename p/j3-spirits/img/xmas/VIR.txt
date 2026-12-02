@@ -1,0 +1,10 @@
+Vir slik v tej mapi (2026-12-02)
+
+gift-hero.webp
+  3D upodobitev v Blenderju (tools/gift_scene_bpy.py): steklenica J3 Viljamovka 0,7 L, zgrajena iz fotografije J3,
+  in izrez fotografije lesene darilne škatle J3 (tools/build/darilna-lesena-skatla-viljamovka-07l-cut.png).
+  Pentlja, smrečje, sneg in sveče so okrasitev prizora.
+
+placeholder.webp
+  Nadomestna slika (pečat J3 in napis "upodobitev sledi") za izdelek, ki je že v src/data/products.json,
+  njegova 3D upodobitev pa še ni narejena. Izrisano v kodi (Python/PIL), brez tujih slik.
