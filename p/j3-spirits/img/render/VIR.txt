@@ -1,8 +1,12 @@
 Upodobitve 3D modelov, zgrajenih v kodi (Blender 5.3 + Python, tools/bottles_bpy.py):
 - oblika = vrtenina silhuete, izmerjene iz prave fotografije J3 (tools/analyze.py, rembg u2net);
-- barva tekocine in zamaska = vzorcena iz fotografije; etiketa = pravi piksli etikete s fotografije, preslikani na valj;
+- barva tekocine in zamaska = vzorcena iz fotografije;
+- etiketa (2026-12-03) = vektorska (SVG) obnova prave etikete, tools/labels/<izdelek>.svg: vsak natisnjen znak je obrisan (potrace)
+  iz najboljse fotografije J3 (Classic: izvirnik 3024x4032; ostali 750x1000, povecani 4x z Real-ESRGAN, preverjeno proti Lanczos),
+  vzorec trikotnikov je izmerjena mreza, barve vzorcene s fotografije; preverjeno proti fotografiji (tools/verify_labels.py:
+  SSIM/robovi, OCR, listi screenshots/labels-*.jpg); ilustracija hruske (Williams) ostaja bitna slika s fotografije;
+  tekstura 4096 px za Blender, 2048 px v GLB, pokriva izmerjeni lok etikete (91-121 stopinj);
 - darilne skatle = kvader s pravo fotografijo kot teksturo;
-- etiketa je povecana 4x z Real-ESRGAN (lokalno) in preverjena proti navadni Lanczos povecavi (korelacija > 0,9), besedilo ni spremenjeno;
 - osvetlitev: Cycles na GPU (RTX 3060 Ti, OptiX, 512 adaptivnih vzorcev, OIDN denoiser), studio HDRI studio_small_09 s Poly Haven (CC0) + 5 ploskovnih luci (kljucna, polnilna, robna, zgornja, zadnja); pogled Standard (AgX je zlato tekocino razbarval v breskev); kartice 1600x1600 (2048 preseze 8 GB RAM);
 - barva tekocine = Beer-Lambertova absorpcija, umerjena tako, da en premer steklenice prepusti barvo, vzorceno s fotografije;
 - premium razlicica (2026-12-02, J3_DARK=1): crn svetlec podstavek z odsevom, temna stena, kljucna/polnilna luc nizje, dve robni luci, HDRI 0.12;
