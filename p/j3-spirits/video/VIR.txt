@@ -4,4 +4,4 @@ hero-winter.mp4 / .webm, hero-winter-s.mp4 / .webm, hero-poster.webp
   Osnova: zimska nočna zanka iz predloge MotionSites "Camper - Overnight Camp", ki jo je lastnik AK agencije kupil
   in poslal kot referenco (style-ref-bozic/assets/hf-20261005-...mp4). Brez ljudi, brez pitja.
   Dodano v tools/hero_video.py: lučke na smrekah in strehah (izrisane v kodi), tri zavite darilne škatle
-  (Blender, tools/gift_boxes_bpy.py; okras, ne izdelek J3), pomanjšava na 960 px in 640 px.
+  (Blender, tools/gift_boxes_bpy.py; okras, ne izdelek J3), 4x povečava z Real-ESRGAN (lokalno, brezplačno), nato 1920x1436 za računalnik in 720x1436 (sredinski izrez) za telefon; poster 2880 px in 1080 px (2026-12-03, ostrina).
