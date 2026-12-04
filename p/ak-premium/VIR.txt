@@ -2,7 +2,7 @@ VIR.txt - AK agencija, premium predogled (alejkump.si/p/ak-premium/)
 Zgrajeno 4. 12. 2026. Predogled, noindex, ni glavna stran.
 
 SLIKE NA TELEFONU IN V RAZDELKU "DELO"
-Vse so resnicni posnetki zaslona zivih strani (Playwright, 390x844, DPR 2, posneto 4. 12. 2026 ob 22.44;
+Vse so resnicni posnetki zaslona zivih strani (Playwright, 390x844, DPR 2, posneto 4. 12. 2026 ob 22.44; zaslon telefona 780x3900;
 fiksni gumbi strani skriti, da se stran vidi enkrat). Nobena slika ni izmisljena ali urejena.
 - img/scr-briski.webp, img/card-briski.webp       https://alejkump.si/p/briski/  (izdelana stran, placana stranka)
 - img/scr-jereb.webp, img/card-jereb.webp         https://alejkump.si/p/pohistvo-jereb/  (primer predloga, podjetje ni narocnik)
@@ -13,7 +13,13 @@ fiksni gumbi strani skriti, da se stran vidi enkrat). Nobena slika ni izmisljena
   Fotografije na konceptih so ustvarjene z UI in so na samih konceptih tako oznacene.
 
 3D TELEFON IN OZADJE
-- Telefon je zgrajen v kodi (three.js r187, ExtrudeGeometry), brez kupljenih ali prenesenih modelov.
+- Telefon je modeliran v kodi (three.js r187), brez prenesenih modelov ali HDRI datotek: splosen sodoben telefon
+  brez logotipov ali oblikovnih znacilnosti Apple/Samsung (le nas tonski znak "AK" na hrbtu).
+  Okvir: ExtrudeGeometry z zaobljenimi robovi (8 segmentov), grafitni titan (MeshPhysical, metalness 1, roughness 0.27).
+  Stranski gumbi, kamerni otok s steklom, tri lece v kovinskih obrocih, blisk, mat stekleni hrbet, pokrivno steklo
+  (Fresnel odsevi), mehka senca pod telefonom.
+- Osvetlitev: studijsko okolje, zgrajeno v kodi (softboxi + topel vermilion poudarek) in pretvorjeno s PMREM;
+  ACES filmic tonsko preslikavanje, glajenje robov, DPR min(dpr, 2). Zaslon brez tonskega preslikavanja (prave barve strani).
 - Zaslon "Vase podjetje" je narisan v kodi (canvas), besedilo je povzeto po ponudbi na alejkump.si.
 - Ozadje (topel sij, prelet svetlobe, prah) je lokalni shader v istem WebGL izrisovalniku.
 
