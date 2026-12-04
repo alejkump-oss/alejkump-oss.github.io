@@ -1,14 +1,13 @@
-VIR.txt - AK agencija, premium predogled (alejkump.si/p/ak-premium/)
-Zgrajeno 4. 12. 2026. Predogled, noindex, ni glavna stran.
+VIR.txt - AK agencija, glavna stran alejkump.si (od 5. 12. 2026; prej predogled /p/ak-premium/)
+Zgrajeno 4. 12. 2026, glavna stran od 5. 12. 2026. Prejsnja glavna stran: /stara-stran/ (noindex) in git.
 
 SLIKE NA TELEFONU IN V RAZDELKU "DELO"
 Vse so resnicni posnetki zaslona zivih strani (Playwright, 390x844, DPR 2, posneto 4. 12. 2026 ob 22.44; zaslon telefona 780x3900;
 fiksni gumbi strani skriti, da se stran vidi enkrat). Nobena slika ni izmisljena ali urejena.
-- img/scr-briski.webp, img/card-briski.webp       https://alejkump.si/p/briski/  (izdelana stran, placana stranka)
-- img/scr-jereb.webp, img/card-jereb.webp         https://alejkump.si/p/pohistvo-jereb/  (primer predloga, podjetje ni narocnik)
-- img/scr-mizarstvo.webp, img/card-mizarstvo.webp https://ak-primer-mizarstvo.pages.dev/  (koncept, izmisljeno podjetje)
-- img/scr-frizer.webp, img/card-frizer.webp       https://ak-primer-frizer.pages.dev/  (koncept, izmisljeno podjetje)
-- img/scr-apartmaji.webp, img/card-apartmaji.webp https://ak-primer-apartmaji.pages.dev/  (koncept, izmisljeno podjetje)
+- ak/img/scr-briski.webp, img/card-briski.webp       https://alejkump.si/p/briski/  (izdelana stran, placana stranka)
+- ak/img/scr-mizarstvo.webp, img/card-mizarstvo.webp https://ak-primer-mizarstvo.pages.dev/  (koncept, izmisljeno podjetje)
+- ak/img/scr-frizer.webp, img/card-frizer.webp       https://ak-primer-frizer.pages.dev/  (koncept, izmisljeno podjetje)
+- ak/img/scr-apartmaji.webp, img/card-apartmaji.webp https://ak-primer-apartmaji.pages.dev/  (koncept, izmisljeno podjetje)
   Oznake (Izdelana stran / Primer predloga / Koncept) so enake kot na alejkump.si/primeri.html.
   Fotografije na konceptih so ustvarjene z UI in so na samih konceptih tako oznacene.
 
