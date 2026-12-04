@@ -17,12 +17,23 @@ fiksni gumbi strani skriti, da se stran vidi enkrat). Nobena slika ni izmisljena
 - Zaslon "Vase podjetje" je narisan v kodi (canvas), besedilo je povzeto po ponudbi na alejkump.si.
 - Ozadje (topel sij, prelet svetlobe, prah) je lokalni shader v istem WebGL izrisovalniku.
 
-GOOGLE FLOW (labs.google/flow)
-- Poskus 4. 12. 2026 ob ~22.45 prek Claude in Chrome na lastnikovem prijavljenem racunu, samo brezplacni del.
-- Projekt se je odprl, a uvodno okno "Novosti / Side-by-side Tools" se ni dalo zapreti (klik, Esc, skriptni
-  klik na "Zacnite" - trikrat). Nic ni bilo ustvarjeno, nic kupljeno, nobeni pogoji niso bili sprejeti.
-- Namesto posnetka iz Flowa: lokalni shader (zgoraj). Real-ESRGAN zato ni bil potreben (ni bilo videa za povecavo).
-- V lastnikovem Flowu je ostal en prazen projekt z imenom "dec. 04 - 22:45".
+GOOGLE FLOW (labs.google/flow, flow.google.com) - video v ozadju
+- Prvi poskus 4. 12. 2026 ~22.45: uvodnega okna ni bilo mogoce zapreti, nic ustvarjeno.
+- Glavna seja je okno zaprla in obvestilo o piskotkih potrdila po navodilu lastnika; v projektu
+  "dec. 04 - 22:45" sta nastala 2 posnetka, Veo 3.1 Lite, 720p, 8 s, brezplacni krediti (nic kupljeno, brez 1080p/4K/Nadgradi).
+- Prompt: "Seamless slow cinematic camera drift through a dark minimal void. Thin vermilion light streaks and soft
+  glowing lines flow slowly like blueprint strokes, forming and dissolving the outline of a modern website layout
+  and a smartphone frame. Deep near-black background, subtle film grain, shallow depth of field, elegant, premium,
+  calm motion. No people, no text, no letters, no logos. Loopable."
+- Izbran posnetek ..._09f15856 (svetlobne niti oblikujejo telefon in spletno stran); drugi (_16a8cff8) je v drugi
+  polovici prazen bokeh.
+- Obdelava lokalno: 960x540 -> Real-ESRGAN realesrgan-x4plus (ncnn-vulkan, RTX 3060 Ti) -> 3840x2160 ->
+  barvna uskladitev s stranjo (hue +9, nasicenost 0.92, crna na ~#0b0b0c) -> zanka brez reza (1 s pretapljanje konca v zacetek, 6.9 s)
+  -> H.264: video/hero-1920.mp4 (1920x1080, CRF 24), video/hero-720.mp4 (izrez 720x1440 za telefon, CRF 26),
+  plakata video/hero-1920.webp, video/hero-720.webp.
+- Uporaba: tiha plast pod 3D telefonom v uvodu (34 % namizje, 20 % telefon) in v poglavju "Vase podjetje" (22 %, samo namizje);
+  drugje je ustavljen. Brez ljudi, brez besedila.
+- Lokalni shader (sij, prelet svetlobe, prah) ostaja v istem WebGL izrisovalniku.
 
 PISAVE (gostovane na alejkump.si, SIL Open Font License 1.1)
 - Big Shoulders Display 800/900 (latin, latin-ext) - @fontsource/big-shoulders-display
