@@ -1,0 +1,43 @@
+VIR.txt - AK agencija, premium predogled (alejkump.si/p/ak-premium/)
+Zgrajeno 4. 12. 2026. Predogled, noindex, ni glavna stran.
+
+SLIKE NA TELEFONU IN V RAZDELKU "DELO"
+Vse so resnicni posnetki zaslona zivih strani (Playwright, 390x844, DPR 2, posneto 4. 12. 2026 ob 22.44;
+fiksni gumbi strani skriti, da se stran vidi enkrat). Nobena slika ni izmisljena ali urejena.
+- img/scr-briski.webp, img/card-briski.webp       https://alejkump.si/p/briski/  (izdelana stran, placana stranka)
+- img/scr-jereb.webp, img/card-jereb.webp         https://alejkump.si/p/pohistvo-jereb/  (primer predloga, podjetje ni narocnik)
+- img/scr-mizarstvo.webp, img/card-mizarstvo.webp https://ak-primer-mizarstvo.pages.dev/  (koncept, izmisljeno podjetje)
+- img/scr-frizer.webp, img/card-frizer.webp       https://ak-primer-frizer.pages.dev/  (koncept, izmisljeno podjetje)
+- img/scr-apartmaji.webp, img/card-apartmaji.webp https://ak-primer-apartmaji.pages.dev/  (koncept, izmisljeno podjetje)
+  Oznake (Izdelana stran / Primer predloga / Koncept) so enake kot na alejkump.si/primeri.html.
+  Fotografije na konceptih so ustvarjene z UI in so na samih konceptih tako oznacene.
+
+3D TELEFON IN OZADJE
+- Telefon je zgrajen v kodi (three.js r187, ExtrudeGeometry), brez kupljenih ali prenesenih modelov.
+- Zaslon "Vase podjetje" je narisan v kodi (canvas), besedilo je povzeto po ponudbi na alejkump.si.
+- Ozadje (topel sij, prelet svetlobe, prah) je lokalni shader v istem WebGL izrisovalniku.
+
+GOOGLE FLOW (labs.google/flow)
+- Poskus 4. 12. 2026 ob ~22.45 prek Claude in Chrome na lastnikovem prijavljenem racunu, samo brezplacni del.
+- Projekt se je odprl, a uvodno okno "Novosti / Side-by-side Tools" se ni dalo zapreti (klik, Esc, skriptni
+  klik na "Zacnite" - trikrat). Nic ni bilo ustvarjeno, nic kupljeno, nobeni pogoji niso bili sprejeti.
+- Namesto posnetka iz Flowa: lokalni shader (zgoraj). Real-ESRGAN zato ni bil potreben (ni bilo videa za povecavo).
+- V lastnikovem Flowu je ostal en prazen projekt z imenom "dec. 04 - 22:45".
+
+PISAVE (gostovane na alejkump.si, SIL Open Font License 1.1)
+- Big Shoulders Display 800/900 (latin, latin-ext) - @fontsource/big-shoulders-display
+- Instrument Sans Variable (latin, latin-ext) - @fontsource-variable/instrument-sans
+
+KNJIZNICE (v paketu, gostovane na alejkump.si)
+- three (MIT), gsap (GreenSock standard license), lenis (MIT), astro (MIT)
+
+PODATKI
+- Telefon, e-posta, naslov, maticna in davcna stevilka, termin za klic in Instagram: iz alejkump.si (index.html, kontakt.html).
+- Ponudba (predogled brezplacen, domena prvo leto vkljucena, cena po dogovoru v pisni ponudbi, 4 koraki,
+  marketing od 59 EUR na mesec): enako kot na alejkump.si, index.html in marketing.html.
+- Analitika: Cloudflare Web Analytics, isti zeton kot glavna stran, brez piskotkov.
+
+REFERENCE (samo slovnica, ne vsebina)
+- Lastnikov MotionSites "Roadster" (three.js objekt v hero, scroll koreografija, ogromna zozena pisava).
+- MotionSites "orvante-agency" (besede manifesta se ob pomikanju obarvajo).
+- Refero: Josephmark, Dylan Brouwer, Channel Studio (temen oder, en signalni poudarek, velika zozena pisava).
