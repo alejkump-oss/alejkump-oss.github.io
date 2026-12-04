@@ -89,6 +89,7 @@
     if (!t) return;
     if (t.hasAttribute('data-add')) {
       ev.preventDefault();
+      if (!byslug[t.getAttribute('data-add')]) return;   // unpriced product: not in the catalog, nothing is added
       add(t.getAttribute('data-add'), 1);
       var label = t.textContent; t.textContent = 'Dodano ✓'; t.classList.add('is-added');
       setTimeout(function () { t.textContent = label; t.classList.remove('is-added'); }, 1200);

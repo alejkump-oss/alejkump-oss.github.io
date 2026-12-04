@@ -11,4 +11,6 @@ Upodobitve 3D modelov, zgrajenih v kodi (Blender 5.3 + Python, tools/bottles_bpy
 - barva tekocine = Beer-Lambertova absorpcija, umerjena tako, da en premer steklenice prepusti barvo, vzorceno s fotografije;
 - premium razlicica (2026-12-02, J3_DARK=1): crn svetlec podstavek z odsevom, temna stena, kljucna/polnilna luc nizje, dve robni luci, HDRI 0.12;
   okolje za prikaz v brskalniku (three.js) je speceno v Blenderju: tools/bake_hdri.py -> public/hdri/j3-studio-dark.hdr.
-Brez AI-generiranja slik, brez placljivih orodij. Vir fotografij: j3spirits.com (2026-12-01).
+Brez AI-generiranja slik, brez placljivih orodij. Vir fotografij: j3spirits.com (2026-12-01);
+Lemon Crown Limonce in J3 Medena - Medeni Viljam: fotografiji lastnika (3. 12. 2026), perspektivno izravnani (tools/owner_photos.py);
+  Medena: oblika steklenice prevzeta od Limonce (slama in skatla na fotografiji zakrivata obris), etiketa in barve s fotografije.
