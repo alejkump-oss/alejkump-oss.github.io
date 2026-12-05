@@ -57,3 +57,8 @@ REFERENCE (samo slovnica, ne vsebina)
 - Lastnikov MotionSites "Roadster" (three.js objekt v hero, scroll koreografija, ogromna zozena pisava).
 - MotionSites "orvante-agency" (besede manifesta se ob pomikanju obarvajo).
 - Refero: Josephmark, Dylan Brouwer, Channel Studio (temen oder, en signalni poudarek, velika zozena pisava).
+
+ODLOCITEV LASTNIKA, 5. 12. 2026 (gibanje)
+- "Mora biti kot na racunalniku": vse naprave dobijo polno gibanje (vrtenje telefona po poglavjih, lebdenje),
+  tudi ce sistem zahteva zmanjsano gibanje. Dostopnost: gumb "Zmanjsaj gibanje" v nogi strani (miren polozaj,
+  pretapljanje zaslonov, brez prehodov; zapomni si izbiro v localStorage) in gumb za ustavitev videa (WCAG 2.2.2).
