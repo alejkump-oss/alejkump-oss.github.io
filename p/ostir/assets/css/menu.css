@@ -1,0 +1,37 @@
+/* ============================================================
+   MENI ZA TELEFON (hamburger) – Matic. Skupen za vse strani.
+   Gumb in ploščo ustvari assets/js/menu.js iz povezav v .nav .links,
+   zato se povezave urejajo samo v glavi vsake strani. Brez JS: gumba ni.
+   ============================================================ */
+.burger{display:none}
+@media(max-width:899px){
+  .nav .wrap{gap:8px}
+  .burger{display:inline-grid;place-content:center;gap:5px;width:44px;height:44px;flex:none;margin-left:auto;border:0;border-radius:10px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);cursor:pointer;transition:background .2s}
+  .calm-btn~.burger{margin-left:0}
+  .burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s,background .2s}
+  .burger[aria-expanded=true]{background:var(--amb);box-shadow:none}
+  .burger[aria-expanded=true] span{background:#17120a}
+  .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+/* plošča čez cel zaslon, pod glavo (glava ostane vidna z gumbom X) */
+.mmenu{position:fixed;inset:0;z-index:39;display:flex;flex-direction:column;overflow-y:auto;padding:calc(64px + 20px + env(safe-area-inset-top)) var(--pad) calc(20px + env(safe-area-inset-bottom));background:rgba(14,14,16,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .25s}
+.mmenu[hidden]{display:none}
+.mmenu.open{opacity:1}
+.mmenu nav{display:grid}
+.mmenu .ml{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;color:var(--ink);font:600 clamp(34px,10.5vw,52px)/1 var(--head);text-transform:uppercase;letter-spacing:.005em;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1),color .2s;transition-delay:calc(var(--i) * 45ms)}
+.mmenu.open .ml{opacity:1;transform:none}
+.mmenu .ml small{font:12px/1 var(--mono);letter-spacing:.14em;color:var(--amb2)}
+.mmenu .ml:active,.mmenu .ml:hover{color:var(--amb2)}
+.mmenu .ml[aria-current=page]{color:var(--amb)}
+.mmenu .mfoot{display:grid;gap:10px;margin-top:auto;padding-top:28px}
+.mmenu .mfoot .btn{width:100%}
+.mmenu .mfoot p{font-size:13px;color:var(--mute);text-align:center}
+html.menu-open{overflow:hidden}
+html.menu-open .bar{display:none}
+@media(min-width:900px){.mmenu{display:none!important}}
+/* ozki telefoni: logotip v eni vrstici; trak "Predogled" skrit (začasen, gre ven ob objavi), da gumbi ne izpadejo */
+@media(max-width:899px){.logo small{white-space:nowrap}}
+@media(max-width:479px){.nav .ribbon{display:none}}
+@media(max-width:359px){.logo small{letter-spacing:.04em}.calm-btn{padding:0 8px;font-size:11.5px}}

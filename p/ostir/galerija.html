@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PREDOGLED: noindex ostane, dokler stran ni na stranki lastni domeni. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<title>Galerija · moto in audio · Oštir Garage · Oštir Audio, Kočevje</title>
+<meta name="description" content="Galerija Oštir Garage in Oštir Audio: ATV, UTV in moto ter vgradnje avtoakustike in ozvočenja. Šalka vas 121, Kočevje. Tel. 040 323 886.">
+<meta name="theme-color" content="#121214">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:title" content="Galerija · Oštir Garage · Oštir Audio">
+<meta property="og:description" content="Moto in audio iz delavnice v Šalki vasi pri Kočevju.">
+<meta property="og:url" content="https://alejkump.si/p/ostir/galerija.html">
+<meta property="og:image" content="https://alejkump.si/p/ostir/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- MATIC: favicon (enak kot na index.html) zamenjaj z logotipom stranke -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121214'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f2a33a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/oswald-latin-600-normal.woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   OŠTIR GARAGE · GALERIJA (podstran, dela Matic)
+   Osnova (barve, pisave, glava, noga) prepisana iz index.html;
+   če se tam spremeni, uskladi tudi tukaj.
+   ============================================================ */
+@font-face{font-family:"OHead";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/oswald-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"OHead";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/oswald-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"OBody";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"OBody";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"OMono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"OMono";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- barve in osnove (oranžno-črna tema) ---------- */
+:root{
+  --bg:#121214;--bg2:#1a1a1d;
+  --ink:#f4f1ea;--mute:#a9a6a0;--amb:#f2a33a;--amb2:#ffc46b;
+  --head:"OHead","Arial Narrow",Impact,sans-serif;--sans:"OBody",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"OMono",ui-monospace,Consolas,monospace;
+  --pad:clamp(16px,5vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+/* overflow-x:clip in ne hidden: hidden naredi body za drsno škatlo in pokvari position:sticky v heroju */
+html,body{overflow-x:clip;max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+img,video,canvas{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amb2)}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.02;text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(34px,6.4vw,60px);margin:.25em 0 .35em}
+h2 em{font-style:normal;color:var(--amb)}
+.lead{color:var(--mute);font-size:clamp(16px,2vw,18px);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-a{background:var(--amb);color:#17120a}
+.btn-a:hover{background:var(--amb2);transform:translateY(-1px)}
+.btn-g{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
+.btn-g:hover{background:rgba(255,255,255,.14)}
+:focus-visible{outline:2px solid var(--amb2);outline-offset:3px;border-radius:8px}
+
+/* ---------- glava ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(18,18,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--amb)}
+.logo b{font-family:var(--head);font-size:22px;letter-spacing:.04em;line-height:1;color:var(--ink)}
+.logo small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.ribbon{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#17120a;background:var(--amb);padding:4px 8px;border-radius:6px}
+.links{display:none;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none;color:var(--ink);opacity:.9}
+.links a:hover{color:var(--amb2);opacity:1}
+@media(min-width:900px){.links{display:flex}}
+.calm-btn{margin-left:auto;min-height:44px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:var(--ink);font:600 12.5px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.calm-btn:hover{background:rgba(255,255,255,.14)}
+@media(min-width:900px){.calm-btn{margin-left:0}}
+.nav .btn{display:none;min-height:44px;padding:0 16px;font-size:15px}
+@media(min-width:900px){.nav .btn{display:inline-flex}}
+
+.links a[aria-current=page]{color:var(--amb);opacity:1}
+section{padding:clamp(56px,8vw,96px) 0}
+h2{font-size:clamp(30px,5vw,48px)}
+
+/* uvod podstrani */
+.ph{padding:calc(64px + clamp(24px,5vw,56px)) 0 clamp(64px,8vw,96px)}
+.ph h1{font-size:clamp(48px,9vw,96px);margin:.15em 0 .3em}
+.ph h1 em{font-style:normal;color:var(--amb)}
+
+/* ============================================================
+   GALERIJA (Matic): zavihka Moto · Audio, mreža, povečava (dialog)
+   ============================================================ */
+.gtabs{display:inline-flex;gap:4px;margin-top:30px;padding:4px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.gtabs button{min-height:48px;padding:0 22px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 clamp(20px,2.4vw,24px)/1 var(--head);text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.gtabs button small{font:12px var(--mono);color:var(--mute);margin-left:6px;vertical-align:2px}
+.gtabs button:hover{background:rgba(255,255,255,.06)}
+.gtabs button[aria-selected=true]{background:var(--amb);color:#17120a}
+.gtabs button[aria-selected=true] small{color:#3d2a0c}
+html:not(.js) .gtabs{display:none}
+html.js .gpanel[hidden]{display:none}
+html.js .gpanel:not([hidden]) .grid{animation:gin .45s ease both}
+@keyframes gin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:24px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr);gap:10px}}
+.grid a{position:relative;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#222}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.grid a:hover img{transform:scale(1.04)}
+/* prva (izpostavljena) fotografija: 2x2; pri 5 moto fotografijah se mreža lepo zapolni */
+.grid a.big{grid-column:span 2;grid-row:span 2}
+.grid a.big span{font-size:14px;padding:30px 14px 12px}
+.grid a span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12.5px;line-height:1.3;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#eee}
+.gnote{margin-top:16px;font-size:13px;color:var(--mute)}
+.gnote a{color:#cfcac1}
+dialog.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:var(--ink)}
+dialog.lb::backdrop{background:rgba(8,8,9,.94)}
+.lb .in{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:8px}
+.lb p{margin-top:12px;font-size:14px;color:#ddd;text-align:center;max-width:60ch}
+.lb button{position:absolute;border:0;cursor:pointer;background:rgba(255,255,255,.1);color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px;line-height:1;display:grid;place-items:center}
+.lb .x{top:10px;right:10px}
+.lb .pv{left:10px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:10px;top:50%;transform:translateY(-50%)}
+.lb .ct{position:absolute;top:22px;left:16px;font-family:var(--mono);font-size:12px;color:#aaa}
+
+footer.f{padding:36px 0 28px;color:var(--mute);font-size:13px}
+footer.f .wrap{display:grid;gap:10px}
+footer.f a{color:#cfcac1}
+
+/* lepljiva vrstica "Pokliči" na telefonu */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar .btn{flex:1;min-height:50px;white-space:nowrap;padding:0 12px;font-size:15.5px}
+@media(min-width:900px){.bar{display:none}body{padding-bottom:0}}
+
+</style>
+<!-- meni za telefon (hamburger), skupen za vse strani -->
+<link rel="stylesheet" href="assets/css/menu.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.7L17 8z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 4v16m0 0 6-6m-6 6-6-6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <!-- MATIC: logo (isti kot na index.html), ko ga dobimo od stranke -->
+    <a href="index.html" class="logo" aria-label="Oštir Garage, domača stran">
+      <span><b>OŠTIR</b><small>Garage · Audio</small></span>
+    </a>
+    <!-- PREDOGLED: ta trak odstrani, ko gre stran v živo na domeni stranke. -->
+    <span class="ribbon">Predogled</span>
+    <nav class="links" aria-label="Glavni meni">
+      <a href="index.html#storitve">Storitve</a>
+      <a href="moto-program.html">Moto program</a>
+      <a href="galerija.html" aria-current="page">Galerija</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-a" href="tel:+38640323886"><svg aria-hidden="true"><use href="#i-tel"/></svg>040 323 886</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- GALERIJA (Matic)
+       ZAHTEVE.md: Galerija: Moto · Audio. Zavihka preklapljata galeriji (brez JS sta vidni obe).
+       Moto: Instagram @ostir_garage (CF Moto X8 + sličice iz reela), Audio: Facebook Oštir Audio; viri v VIR.txt.
+       MATIC: ko stranka pošlje svoje fotografije (posebej moto), jih dodaj sem (polna + "-t" sličica). -->
+  <section id="galerija" class="ph" aria-labelledby="h-ga">
+    <div class="wrap">
+      <p class="tag">Oštir Garage · Oštir Audio · Galerija</p>
+      <h1 id="h-ga">Iz naše <em>delavnice</em></h1>
+      <p class="lead">Izberite galerijo. Kliknite fotografijo za povečavo.</p>
+
+      <div class="gtabs" role="tablist" aria-label="Izberi galerijo">
+        <button type="button" role="tab" id="gt-moto" aria-controls="gp-moto" aria-selected="true">Moto <small>5</small></button>
+        <button type="button" role="tab" id="gt-audio" aria-controls="gp-audio" aria-selected="false" tabindex="-1">Audio <small>19</small></button>
+      </div>
+
+      <div class="gpanel" id="gp-moto" role="tabpanel" aria-labelledby="gt-moto">
+        <div class="grid">
+            <a class="big" href="assets/foto/ig-cfmoto-x8.jpg"><img src="assets/foto/ig-cfmoto-x8.jpg" alt="Črn štirikolesnik CF Moto X8 v delavnici Oštir Garage pred predajo" width="1080" height="1350" fetchpriority="high"><span>CF Moto X8 pred predajo</span></a>
+            <a href="assets/foto/ig-atv-teren.webp"><img src="assets/foto/ig-atv-teren-t.webp" alt="Voznik v čeladi na štirikolesniku na suhem terenu, v ozadju hribi" width="480" height="640" loading="lazy"><span>ATV na terenu</span></a>
+            <a href="assets/foto/ig-atv-pot.webp"><img src="assets/foto/ig-atv-pot-t.webp" alt="Voznik na štirikolesniku na makadamski poti v gozdu" width="640" height="427" loading="lazy"><span>ATV na makadamu</span></a>
+            <a href="assets/foto/ig-atv-blato.webp"><img src="assets/foto/ig-atv-blato-t.webp" alt="Voznik v čeladi na belem štirikolesniku na blatni poti" width="480" height="640" loading="lazy"><span>ATV na blatni poti</span></a>
+            <a href="assets/foto/ig-atv-gozd.webp"><img src="assets/foto/ig-atv-gozd-t.webp" alt="Štirikolesnik z voznikom na gozdni poti pod modrim nebom" width="480" height="640" loading="lazy"><span>ATV na gozdni poti</span></a>
+        </div>
+        <p class="gnote">Vir: <a href="https://www.instagram.com/ostir_garage/" target="_blank" rel="noopener">Instagram · @ostir_garage</a></p>
+      </div>
+
+      <div class="gpanel" id="gp-audio" role="tabpanel" aria-labelledby="gt-audio">
+        <div class="grid">
+            <a href="assets/foto/subwoofer-delavnica.webp"><img src="assets/foto/subwoofer-delavnica-t.webp" alt="Ohišje za nizkotonec z oznako Oštir Audio na delovnem pultu" width="480" height="640" loading="lazy"><span>Ohišje za nizkotonec</span></a>
+            <a href="assets/foto/esx-ohisje.webp"><img src="assets/foto/esx-ohisje-t.webp" alt="Okroglo ohišje ESX s tremi zvočniki v prtljažniku" width="480" height="640" loading="lazy"><span>Ohišje ESX v prtljažniku</span></a>
+            <a href="assets/foto/golf-esx.webp"><img src="assets/foto/golf-esx-t.webp" alt="Siv VW Golf v delavnici, pred njim komponente ESX" width="478" height="640" loading="lazy"><span>VW Golf in komponente ESX</span></a>
+            <a href="assets/foto/subwoofer-prtljaznik.webp"><img src="assets/foto/subwoofer-prtljaznik-t.webp" alt="Nizkotonec v ohišju, oblazinjenem s tekstilom, v prtljažniku" width="640" height="480" loading="lazy"><span>Nizkotonec v prtljažniku</span></a>
+            <a href="assets/foto/esx-detajl.webp"><img src="assets/foto/esx-detajl-t.webp" alt="Detajl ohišja z napisoma ESX Car Audio Systems in Oštir Audio" width="480" height="640" loading="lazy"><span>Detajl: ESX in Oštir Audio</span></a>
+            <a href="assets/foto/izdelava-ohisja.webp"><img src="assets/foto/izdelava-ohisja-t.webp" alt="Izdelava osnove za zvočnik na delovnem pultu" width="480" height="640" loading="lazy"><span>Izdelava osnove za zvočnik</span></a>
+            <a href="assets/foto/zvocniki-ohisja.webp"><img src="assets/foto/zvocniki-ohisja-t.webp" alt="Dva ovalna zvočnika na izdelanih osnovah" width="480" height="640" loading="lazy"><span>Zvočniki na izdelanih osnovah</span></a>
+            <a href="assets/foto/zvocnik-vgradnja.webp"><img src="assets/foto/zvocnik-vgradnja-t.webp" alt="Zvočnik, pritrjen na oblazinjeno osnovo v vozilu" width="480" height="640" loading="lazy"><span>Zvočnik pri vgradnji</span></a>
+            <a href="assets/foto/kombi-multimedija.webp"><img src="assets/foto/kombi-multimedija-t.webp" alt="Multimedijski radio z zaslonom na armaturi kombija" width="640" height="564" loading="lazy"><span>Multimedijski radio v kombiju</span></a>
+            <a href="assets/foto/ozicenje-kabina.webp"><img src="assets/foto/ozicenje-kabina-t.webp" alt="Roka z ožičenjem ob prestavni ročici med vgradnjo" width="480" height="640" loading="lazy"><span>Ožičenje pri vgradnji</span></a>
+            <a href="assets/foto/tovornjak-kabina.webp"><img src="assets/foto/tovornjak-kabina-t.webp" alt="Kabina tovornega vozila z volanom in armaturo" width="480" height="640" loading="lazy"><span>Kabina tovornega vozila</span></a>
+            <a href="assets/foto/coln-dls-pioneer.webp"><img src="assets/foto/coln-dls-pioneer-t.webp" alt="Škatle DLS Marine Audio in Pioneer na čolnu" width="640" height="480" loading="lazy"><span>Za čoln: DLS Marine in Pioneer</span></a>
+            <a href="assets/foto/coln-zvocnik.webp"><img src="assets/foto/coln-zvocnik-t.webp" alt="Bel zvočnik, vgrajen v trup čolna" width="480" height="640" loading="lazy"><span>Zvočnik na čolnu</span></a>
+            <a href="assets/foto/coln-zvocnik-detajl.webp"><img src="assets/foto/coln-zvocnik-detajl-t.webp" alt="Detajl belega zvočnika na čolnu" width="480" height="640" loading="lazy"><span>Zvočnik na čolnu, detajl</span></a>
+            <a href="assets/foto/stropni-zvocnik-dls.webp"><img src="assets/foto/stropni-zvocnik-dls-t.webp" alt="Škatla stropnega zvočnika DLS IC 624 v lokalu" width="640" height="480" loading="lazy"><span>Stropni zvočnik DLS IC 624</span></a>
+            <a href="assets/foto/ld-zvocniki.webp"><img src="assets/foto/ld-zvocniki-t.webp" alt="Dva zvočnika LD Systems z nalepko Oštir Audio" width="640" height="480" loading="lazy"><span>Zvočniki LD Systems</span></a>
+            <a href="assets/foto/ozvocenje-dogodek.webp"><img src="assets/foto/ozvocenje-dogodek-t.webp" alt="Ozvočenje s stojali in nizkotoncem pred napisom Happy Birthday" width="480" height="640" loading="lazy"><span>Ozvočenje za praznovanje</span></a>
+            <a href="assets/foto/audi-delavnica.webp"><img src="assets/foto/audi-delavnica-t.webp" alt="Črn avtomobil z odprtim prtljažnikom v delavnici" width="640" height="504" loading="lazy"><span>Vozilo v delavnici</span></a>
+            <a href="assets/foto/delavnica.webp"><img src="assets/foto/delavnica-t.webp" alt="Notranjost delavnice v Šalki vasi" width="640" height="480" loading="lazy"><span>Delavnica</span></a>
+        </div>
+        <p class="gnote">Vir: <a href="https://www.facebook.com/p/O%C5%A1tir-Audio-100057263267788/" target="_blank" rel="noopener">Facebook · Oštir Audio</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="f">
+  <div class="wrap">
+    <span>GAŠPER OŠTIR S.P. · Šalka vas 121, 1330 Kočevje · MŠ 3486419000 · ID za DDV SI18249361 · <a href="tel:+38640323886">040 323 886</a></span>
+    <span>Video in fotografije: Oštir Garage (Instagram) in Oštir Audio (Facebook); viri v VIR.txt.</span>
+    <span>Spletna stran: AK agencija, Alej Kump s.p., Kočevje.</span>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-a" href="tel:+38640323886"><svg aria-hidden="true"><use href="#i-tel"/></svg>Pokliči</a>
+  <a class="btn btn-g" href="index.html">Domov</a>
+</div>
+
+<!-- GALERIJA (Matic): povečava fotografije -->
+<dialog class="lb" id="lb" aria-label="Povečana fotografija">
+  <div class="in">
+    <span class="ct" id="lb-ct"></span>
+    <img id="lb-img" alt="">
+    <p id="lb-cap"></p>
+    <button class="x" type="button" aria-label="Zapri">×</button>
+    <button class="pv" type="button" aria-label="Prejšnja fotografija">‹</button>
+    <button class="nx" type="button" aria-label="Naslednja fotografija">›</button>
+  </div>
+</dialog>
+<script>
+// GALERIJA: zavihka Moto/Audio (puščici levo/desno med zavihkoma) + povečava znotraj izbrane galerije
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.gtabs [role=tab]'));if(!tabs.length)return;
+  function pick(t,focus){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+  tabs.forEach(function(b,n){
+    b.addEventListener('click',function(){pick(b);});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(tabs[(n+d+tabs.length)%tabs.length],true);}});
+  });
+  // galerija.html#audio odpre zavihek Audio (npr. povezava iz kartice Audio)
+  var h=location.hash.replace('#','');pick(document.getElementById('gt-'+h)||tabs[0]);
+})();
+(function(){
+  var d=document.getElementById('lb');if(!d||!d.showModal)return;
+  var img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),ct=document.getElementById('lb-ct'),items=[],i=0;
+  function show(n){i=(n+items.length)%items.length;var a=items[i],t=a.querySelector('img');img.src=a.getAttribute('href');img.alt=t.alt;cap.textContent=a.querySelector('span').textContent;ct.textContent=(i+1)+' / '+items.length;}
+  [].forEach.call(document.querySelectorAll('.gpanel .grid'),function(g){
+    var list=[].slice.call(g.querySelectorAll('a'));
+    list.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();items=list;show(n);d.showModal();});});
+  });
+  d.querySelector('.x').addEventListener('click',function(){d.close();});
+  d.querySelector('.pv').addEventListener('click',function(){show(i-1);});
+  d.querySelector('.nx').addEventListener('click',function(){show(i+1);});
+  d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
+  d.addEventListener('click',function(e){if(e.target===d||e.target.classList.contains('in'))d.close();});
+  var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);x0=null;});
+})();
+</script>
+<script src="assets/js/menu.js"></script>
+</body>
+</html>

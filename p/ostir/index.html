@@ -210,6 +210,8 @@ footer.f a{color:#cfcac1}
 /* Polno gibanje je privzeto tudi pri "Reduce Motion" (lastnik, 5. 12. 2026);
    umirjen način samo prek gumba "Zmanjšaj gibanje". */
 </style>
+<!-- meni za telefon (hamburger), skupen za vse strani -->
+<link rel="stylesheet" href="assets/css/menu.css">
 </head>
 <body>
 
@@ -235,7 +237,9 @@ footer.f a{color:#cfcac1}
     <span class="ribbon">Predogled</span>
     <nav class="links" aria-label="Glavni meni">
       <a href="#storitve">Storitve</a>
-      <!-- MATIC: ko dodaš razdelke, dodaj povezave: #moto-program, #ponudba, #galerija -->
+      <a href="moto-program.html">Moto program</a>
+      <a href="galerija.html">Galerija</a>
+      <!-- MATIC: ko dodaš razdelke, dodaj povezavo: #ponudba (Moto program je na svoji strani: moto-program.html) -->
       <a href="#kontakt">Kontakt</a>
     </nav>
     <!-- gumb "Zmanjšaj gibanje": shrani ak-calm=1 v localStorage in osveži (hero-video.js) -->
@@ -330,16 +334,12 @@ footer.f a{color:#cfcac1}
     </div>
   </section>
 
-  <!-- MATIC: MOTO PROGRAM (id="moto-program"), ZAHTEVE.md:
-       Servis: ATV, UTV, moto (v primeru brez prevoza lahko oni prevzamejo vozilo); Prodaja (novih).
-       Podatek: pooblaščeni za CF Moto, Linhai, TGB, GOES, Polaris. Brez cen. -->
+  <!-- MOTO PROGRAM: na svoji strani, moto-program.html (Matic). V meniju povezava "Moto program". -->
 
   <!-- MATIC: PONUDBA (id="ponudba"): prikaz prodaje RABLJENIH motovozil → povezava na Avtonet profil stranke.
        Povezavo dobi stranka (ZAHTEVE.md "Odprto"); do takrat razdelka ne objavljaj. -->
 
-  <!-- MATIC: GALERIJA (id="galerija"): Moto · Audio. Fotografije pošlje stranka.
-       Trenutne fotografije v assets/foto/ so s Facebook strani Oštir Audio (vir v VIR.txt);
-       prejšnja mreža z lightboxom je v git zgodovini (commit c28781a, index.html). -->
+  <!-- GALERIJA: na svoji strani, galerija.html (Matic). V meniju povezava "Galerija". -->
 
   <!-- MATIC: KONTAKT (id="kontakt"): spodaj je začasna, resnična osnova (brez delovnega časa, ker ni objavljen). Dopolni po želji stranke. -->
   <section id="kontakt" class="contact" aria-labelledby="h-ko">
@@ -380,5 +380,6 @@ footer.f a{color:#cfcac1}
 </script>
 <script src="assets/js/hero-video.js"></script>
 <script src="assets/js/hero-story.js"></script>
+<script src="assets/js/menu.js"></script>
 </body>
 </html>
