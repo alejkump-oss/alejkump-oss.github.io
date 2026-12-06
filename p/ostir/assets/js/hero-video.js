@@ -16,7 +16,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; // samo za izpis, ne odloča
   var calm = false;
   try { calm = localStorage.getItem('ak-calm') === '1'; } catch (e) {}
-  var state = { mode: calm ? 'calm' : 'autoplay', playing: false, blocked: false, retries: 0, t: 0, reduce: reduce, calm: calm };
+  var state = { mode: calm ? 'calm' : 'autoplay', playing: false, blocked: false, retries: 0, resumes: 0, t: 0, reduce: reduce, calm: calm };
   window.__video = state;
 
   // gumb "Zmanjšaj gibanje" / "Vklopi gibanje"
@@ -31,12 +31,21 @@
   }
 
   video.addEventListener('playing', function () { state.playing = true; state.blocked = false; video.classList.add('playing'); });
-  video.addEventListener('pause', function () { state.playing = false; video.classList.remove('playing'); });
+  video.addEventListener('pause', function () {
+    // Nekateri WebKiti (iPhone) se kljub atributu loop na koncu zanke ustavijo s 'pause':
+    // v samodejnem načinu takoj nadaljujemo in razred .playing ostane, da poster ne utripne.
+    if (state.mode === 'autoplay' && !document.hidden && state.playing) { state.resumes++; return tryPlay(true); }
+    state.playing = false; video.classList.remove('playing');
+  });
+  video.addEventListener('ended', function () { if (state.mode === 'autoplay') { video.currentTime = 0; tryPlay(true); } });
   video.addEventListener('timeupdate', function () { state.t = video.currentTime; });
 
-  function tryPlay() {
+  function tryPlay(resume) {
     var p = video.play();
-    if (p && p.then) p.then(function () { state.blocked = false; }, function () { state.blocked = true; });
+    if (p && p.then) p.then(function () { state.blocked = false; }, function () {
+      state.blocked = true;
+      if (resume) { state.playing = false; video.classList.remove('playing'); }   // nadaljevanje ni uspelo: pokaži poster
+    });
   }
 
   if (calm) {
@@ -71,7 +80,7 @@
     document.body.appendChild(el);
     setInterval(function () {
       el.textContent = 'video ' + state.mode + (state.playing ? ' PLAYING' : (state.blocked ? ' BLOCKED' : ' paused')) +
-        '\nt ' + state.t.toFixed(2) + ' s  retries ' + state.retries + '  src ' + (video.currentSrc || '').split('/').pop() +
+        '\nt ' + state.t.toFixed(2) + ' s  retries ' + state.retries + '  resumes ' + state.resumes + '  src ' + (video.currentSrc || '').split('/').pop() +
         '\nreduce ' + reduce + ' calm ' + calm + '\nUA ' + navigator.userAgent.slice(0, 60);
     }, 250);
   }
