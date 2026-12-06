@@ -63,7 +63,7 @@ h2 em{font-style:normal;color:var(--amb)}
 :focus-visible{outline:2px solid var(--amb2);outline-offset:3px;border-radius:8px}
 
 /* ---------- glava ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(18,18,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(14,14,16,.94);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .nav .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--amb)}
 .logo b{font-family:var(--head);font-size:22px;letter-spacing:.04em;line-height:1;color:var(--ink)}
@@ -127,6 +127,8 @@ dialog.lb::backdrop{background:rgba(8,8,9,.94)}
 footer.f{padding:36px 0 28px;color:var(--mute);font-size:13px}
 footer.f .wrap{display:grid;gap:10px}
 footer.f a{color:#cfcac1}
+footer.f .fl{display:flex;flex-wrap:wrap;gap:0 18px}
+footer.f .fl a{display:inline-flex;align-items:center;min-height:44px}
 
 /* lepljiva vrstica "Pokliči" na telefonu */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -187,7 +189,7 @@ footer.f a{color:#cfcac1}
 
       <div class="gpanel" id="gp-moto" role="tabpanel" aria-labelledby="gt-moto">
         <div class="grid">
-            <a class="big" href="assets/foto/ig-cfmoto-x8.jpg"><img src="assets/foto/ig-cfmoto-x8.jpg" alt="Črn štirikolesnik CF Moto X8 v delavnici Oštir Garage pred predajo" width="1080" height="1350" fetchpriority="high"><span>CF Moto X8 pred predajo</span></a>
+            <a class="big" href="assets/foto/ig-cfmoto-x8.jpg"><img src="assets/foto/ig-cfmoto-x8.jpg" srcset="assets/foto/ig-cfmoto-x8-t.webp 512w, assets/foto/ig-cfmoto-x8.jpg 1080w" sizes="(min-width:1000px) 560px, (min-width:640px) 66vw, 100vw" alt="Črn štirikolesnik CF Moto X8 v delavnici Oštir Garage pred predajo" width="1080" height="1350" fetchpriority="high"><span>CF Moto X8 pred predajo</span></a>
             <a href="assets/foto/ig-atv-teren.webp"><img src="assets/foto/ig-atv-teren-t.webp" alt="Voznik v čeladi na štirikolesniku na suhem terenu, v ozadju hribi" width="480" height="640" loading="lazy"><span>ATV na terenu</span></a>
             <a href="assets/foto/ig-atv-pot.webp"><img src="assets/foto/ig-atv-pot-t.webp" alt="Voznik na štirikolesniku na makadamski poti v gozdu" width="640" height="427" loading="lazy"><span>ATV na makadamu</span></a>
             <a href="assets/foto/ig-atv-blato.webp"><img src="assets/foto/ig-atv-blato-t.webp" alt="Voznik v čeladi na belem štirikolesniku na blatni poti" width="480" height="640" loading="lazy"><span>ATV na blatni poti</span></a>
@@ -226,8 +228,10 @@ footer.f a{color:#cfcac1}
 
 <footer class="f">
   <div class="wrap">
-    <span>GAŠPER OŠTIR S.P. · Šalka vas 121, 1330 Kočevje · MŠ 3486419000 · ID za DDV SI18249361 · <a href="tel:+38640323886">040 323 886</a></span>
-    <span>Video in fotografije: Oštir Garage (Instagram) in Oštir Audio (Facebook); viri v VIR.txt.</span>
+    <span>GAŠPER OŠTIR S.P. · Šalka vas 121, 1330 Kočevje · MŠ 3486419000 · ID za DDV SI18249361</span>
+    <span>Delovni čas: po dogovoru – pokličite ali pošljite SMS.</span>
+    <span class="fl"><a href="tel:+38640323886">040 323 886</a><a href="mailto:ostirgarage@gmail.com">ostirgarage@gmail.com</a><a href="https://www.instagram.com/ostir_garage/" target="_blank" rel="noopener">Instagram @ostir_garage</a><a href="https://www.facebook.com/p/O%C5%A1tir-Audio-100057263267788/" target="_blank" rel="noopener">Facebook Oštir Audio</a></span>
+    <span>Video in fotografije: Oštir Garage (Instagram) in Oštir Audio (Facebook).</span>
     <span>Spletna stran: AK agencija, Alej Kump s.p., Kočevje.</span>
   </div>
 </footer>

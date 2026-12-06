@@ -30,16 +30,21 @@
   panel.appendChild(foot);
   document.querySelector('.nav').insertAdjacentElement('afterend', panel);
 
-  var others = document.querySelectorAll('main, footer, .bar'), timer;
+  var others = document.querySelectorAll('main, footer, .bar'), timer, lockY = 0;
   function setOpen(on, refocus) {
     clearTimeout(timer);
     btn.setAttribute('aria-expanded', String(on));
     btn.setAttribute('aria-label', on ? 'Zapri meni' : 'Odpri meni');
     document.documentElement.classList.toggle('menu-open', on);
+    // zaklep drsenja, ki deluje tudi v iOS Safari / Instagram: body fiksiran na trenutnem položaju
+    var b = document.body;
+    if (on && !b.classList.contains('menu-lock')) { lockY = scrollY; b.style.top = -lockY + 'px'; b.classList.add('menu-lock'); }
+    else if (!on && b.classList.contains('menu-lock')) { b.classList.remove('menu-lock'); b.style.top = ''; var h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; scrollTo(0, lockY); h.style.scrollBehavior = sb; }
     [].forEach.call(others, function (el) { el.inert = on; });
     if (on) {
       panel.hidden = false;
-      requestAnimationFrame(function () { requestAnimationFrame(function () { panel.classList.add('open'); }); });
+      void panel.offsetWidth; panel.classList.add('open'); // reflow namesto rAF (rAF zna zamujati ob videu v heroju)
+      var first = panel.querySelector('a'); if (first) first.focus({ preventScroll: true });
     } else {
       panel.classList.remove('open');
       timer = setTimeout(function () { panel.hidden = true; }, 260);
@@ -48,6 +53,15 @@
   }
   btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setOpen(false, true); });
+  document.addEventListener('keydown', function (e) {
+    if (panel.hidden) return;
+    if (e.key === 'Escape') return setOpen(false, true);
+    if (e.key === 'Tab') {
+      var f = [].slice.call(panel.querySelectorAll('a')), a = document.activeElement;
+      if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); btn.focus(); }
+      else if (e.shiftKey && a === f[0]) { e.preventDefault(); btn.focus(); }
+      else if (!e.shiftKey && a === btn) { e.preventDefault(); f[0].focus(); }
+    }
+  });
   addEventListener('resize', function () { if (innerWidth >= 900 && !panel.hidden) setOpen(false); });
 })();

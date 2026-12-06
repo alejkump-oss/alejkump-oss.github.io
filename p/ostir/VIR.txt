@@ -18,6 +18,13 @@ VIDEO V HEROJU
   Zajeta iz brskalnika (prikaz 456x600), izrez 4:5 brez puščice/pik, Real-ESRGAN x4plus, 1080x1350,
   rahla toplejša barvna uskladitev z oranžno-črno temo. Brez obrazov in tujih vodnih žigov.
 
+- assets/foto/ig-atv-pot.webp (uvod strani moto-program.html): sličica iz istega reela (prejšnja hero-1080.mp4 iz commita 19d6c83, pri 2,2 s,
+  ATV z voznikom v čeladi na makadamu), izrez 1080x720 (y 430-1150), WebP q82. Brez razpoznavnih obrazov.
+- GALERIJA (Moto), sličice iz istega reela (prejšnja hero-1080.mp4 iz commita 19d6c83), izrez 1080x1440 + sličica 480x640 (-t.webp), brez obrazov:
+  ig-atv-teren.webp (0,5 s, y 420-1860), ig-atv-blato.webp (4,0 s, y 200-1640), ig-atv-gozd.webp (9,5 s, y 400-1840).
+  Galerija uporablja še ig-cfmoto-x8.jpg in ig-atv-pot.webp (zgoraj); -t.webp sličice so pomanjšave.
+- GALERIJA (Audio): fotografije s Facebook strani Oštir Audio (spodaj), razen ostir-audio-ekipa.webp (razpoznavni obrazi).
+
 Drugi reel na profilu (ni uporabljen): https://www.instagram.com/reel/DVMfMHtjVKp/ (ATV na prikolici, nočni, CapCut vodni žig).
 
 FOTOGRAFIJE (assets/foto/*.webp)
@@ -31,4 +38,7 @@ PODATKI
 - E-pošta ostirgarage@gmail.com: javno objavljena na Facebook strani Oštir Audio.
 - Koordinate 45.6504863, 14.8785119: Google Zemljevidi, Šalka vas 121.
 
-NI NA STRANI (namenoma): cene, ocene/mnenja, termini, delovni čas (ni objavljen), logotipi znamk.
+- Delovni čas »po dogovoru« (stalnega ni): lastnik AK agencije po sestanku s stranko, 6. 12. 2026.
+- assets/foto/delavnica.webp (kartica z naslovom v Kontaktu): Facebook stran Oštir Audio.
+
+NI NA STRANI (namenoma): cene, ocene/mnenja, rezervacija terminov, logotipi znamk.

@@ -77,7 +77,7 @@ h2 em{font-style:normal;color:var(--amb)}
 :focus-visible{outline:2px solid var(--amb2);outline-offset:3px;border-radius:8px}
 
 /* ---------- glava ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(18,18,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(14,14,16,.94);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .nav .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--amb)}
 .logo b{font-family:var(--head);font-size:22px;letter-spacing:.04em;line-height:1;color:var(--ink)}
@@ -111,7 +111,7 @@ h2 em{font-style:normal;color:var(--amb)}
 .media video{opacity:0;transition:opacity .5s}
 .media video.playing{opacity:1}
 /* mehak lokalni prehod pod besedilom na telefonu (ne temna plošča čez ves video) */
-.media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;background:linear-gradient(to top,rgba(14,14,16,.84) 0%,rgba(14,14,16,.56) 42%,rgba(14,14,16,0) 100%);pointer-events:none}
+.media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80%;background:linear-gradient(to top,rgba(14,14,16,.94) 0%,rgba(14,14,16,.82) 30%,rgba(14,14,16,.5) 60%,rgba(14,14,16,0) 100%);pointer-events:none}
 /* spodnji prehod odra v barvo strani (en sam "surface") */
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(to top,var(--bg),rgba(18,18,20,0));pointer-events:none;z-index:2}
 .play{position:absolute;right:16px;top:calc(76px + env(safe-area-inset-top));z-index:5;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:rgba(18,18,20,.8);color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
@@ -127,7 +127,7 @@ h2 em{font-style:normal;color:var(--amb)}
 html.js .wi{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
 @keyframes rise{from{transform:translateY(105%)}to{transform:translateY(0)}}
 .hero.c1 .w[data-key=servis] .wi,.hero.c2 .w[data-key=zvok] .wi{color:var(--amb)}
-.sub{margin-top:12px;max-width:46ch;font-size:clamp(15px,1.9vw,18px);color:#e9e5dc}
+.sub{margin-top:12px;max-width:46ch;font-size:clamp(15px,1.9vw,18px);color:#fff}
 /* gumba v heroju: na telefonu ju nadomešča lepljiva vrstica spodaj (isti povezavi) */
 .cta{display:none;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media(min-width:900px){.cta{display:flex}.cta .btn{flex:0 0 auto}}
@@ -149,6 +149,7 @@ html.js .node.on{opacity:1;transform:none}
 .hint{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);z-index:3;transition:opacity .4s}
 .hint.off{opacity:0}
 @media(max-width:899px){.hint{display:none}}
+@media(max-width:899px) and (max-height:700px){.copy h1{font-size:clamp(30px,9vw,44px)}.sub{font-size:14.5px;margin-top:8px}.story{margin-top:14px;gap:6px}.node span{display:none}.copy .tag{margin-bottom:8px}}
 
 /* namizje: besedilo levo nad barvo strani, video desna polovica s prehodom na levem robu */
 @media(min-width:900px){
@@ -176,7 +177,7 @@ section{padding:clamp(72px,10vw,120px) 0}
 .blk figure{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--bg2)}
 @media(min-width:860px){.blk figure{aspect-ratio:4/5}}
 .blk figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.blk figcaption{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:12px;color:#e3ded5;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.blk figcaption{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:12px;color:#e3ded5;opacity:.55;text-shadow:0 1px 3px rgba(0,0,0,.85)}
 .blk .n{font-family:var(--mono);font-size:12px;color:var(--amb2);letter-spacing:.14em}
 .blk h3{font-size:clamp(34px,5vw,54px);margin:.2em 0 .35em}
 .blk h3 em{font-style:normal;color:var(--amb)}
@@ -189,15 +190,44 @@ section{padding:clamp(72px,10vw,120px) 0}
 .brands{margin-top:16px;font-family:var(--mono);font-size:13px;color:var(--mute);letter-spacing:.02em}
 .blk .btn{margin-top:22px}
 
-/* ---------- kontakt (začasno, Matic dopolni) in noga ---------- */
-.contact .rows{display:grid;gap:10px;margin-top:24px;max-width:520px}
-.contact .rows a{display:flex;gap:14px;align-items:flex-start;padding:14px 0;text-decoration:none}
-.contact .rows svg{width:22px;height:22px;flex:none;color:var(--amb);margin-top:2px}
-.contact .rows b{display:block}
-.contact .rows small{color:var(--mute);font-size:14px}
+/* ---------- kontakt ----------
+   Samo resnični podatki (VIR.txt). Delovni čas: po dogovoru (stalnega ni). Brez cen in ocen.
+   Zemljevid: navadna povezava na Google Zemljevide (brez iframa, brez piškotkov). */
+.contact{background:linear-gradient(to bottom,var(--bg),var(--bg2) 60%)}
+.kgrid{display:grid;gap:28px;margin-top:32px}
+@media(min-width:900px){.kgrid{grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}}
+.kwho{font-size:15px;color:var(--mute);margin-top:6px}
+.kwho b{color:var(--ink);font-weight:600}
+.khours{margin-top:14px;padding:12px 16px;border-radius:10px;background:rgba(242,163,58,.1);box-shadow:inset 3px 0 0 var(--amb);font-size:15.5px;color:#e9e5dc}
+.khours b{color:var(--amb2)}
+.kcall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.kcall .btn{padding:0 10px;white-space:nowrap}
+.kcall .btn:first-child{grid-column:1/-1;min-height:60px;font-size:clamp(18px,2.4vw,21px)}
+.krows{list-style:none;display:grid;margin-top:22px;border-top:1px solid rgba(255,255,255,.08)}
+.krows a{display:flex;gap:14px;align-items:center;min-height:64px;padding:12px 0;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08);transition:color .2s}
+.krows a:hover b{color:var(--amb2)}
+.krows svg{width:22px;height:22px;flex:none;color:var(--amb)}
+.krows span{min-width:0}
+.krows b{display:block;font-weight:600;overflow-wrap:anywhere}
+.krows small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.kmap{display:block;position:relative;border-radius:8px;overflow:hidden;background:var(--bg);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.kmap figure{position:relative;aspect-ratio:4/3}
+.kmap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.8);transition:transform .6s,filter .3s}
+.kmap:hover img{transform:scale(1.03);filter:saturate(.95) brightness(.9)}
+.kmap figcaption{position:absolute;right:12px;top:10px;font-family:var(--mono);font-size:12px;color:#e3ded5;opacity:.55;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.kmap .kaddr{display:flex;gap:14px;align-items:center;padding:18px 20px}
+.kmap .kaddr svg{width:28px;height:28px;flex:none;color:var(--amb)}
+.kmap .kaddr b{display:block;font-family:var(--head);font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.05;text-transform:uppercase}
+.kmap .kaddr small{display:block;margin-top:4px;color:var(--amb2);font-weight:600;font-size:15px}
+.kmap .kaddr small::after{content:" \2197"}
+.knote{margin-top:14px;font-size:14px;color:var(--mute);max-width:52ch}
+
+/* ---------- noga (enaka na vseh straneh) ---------- */
 footer.f{padding:36px 0 28px;color:var(--mute);font-size:13px}
 footer.f .wrap{display:grid;gap:10px}
 footer.f a{color:#cfcac1}
+footer.f .fl{display:flex;flex-wrap:wrap;gap:0 18px}
+footer.f .fl a{display:inline-flex;align-items:center;min-height:44px}
 
 /* lepljiva vrstica "Pokliči" na telefonu */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,18,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -222,6 +252,7 @@ footer.f a{color:#cfcac1}
     <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
     <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.6 3.4 10.6 6v2H8v3.2h2.6V22H14V11.2h2.7L17 8z"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol>
     <symbol id="i-arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 4v16m0 0 6-6m-6 6-6-6"/></symbol>
   </defs>
 </svg>
@@ -294,7 +325,7 @@ footer.f a{color:#cfcac1}
         <!-- 01 SERVIS ZA MOTO (naslov dobesedno tako, lastnik 6. 12.): ATV, UTV, moto; brez prevoza lahko vozilo prevzamejo oni (ZAHTEVE.md) -->
         <article class="blk" aria-labelledby="h-mo">
           <figure>
-            <img src="assets/foto/ig-cfmoto-x8.jpg" alt="Črn štirikolesnik CF Moto X8 v delavnici Oštir Garage pred predajo" width="1080" height="1350" loading="lazy">
+            <img src="assets/foto/ig-cfmoto-x8.jpg" srcset="assets/foto/ig-cfmoto-x8-t.webp 512w, assets/foto/ig-cfmoto-x8.jpg 1080w" sizes="(min-width:860px) 520px, 100vw" alt="Črn štirikolesnik CF Moto X8 v delavnici Oštir Garage pred predajo" width="1080" height="1350" loading="lazy">
             <figcaption>foto: Oštir Garage (Instagram)</figcaption>
           </figure>
           <div>
@@ -315,7 +346,7 @@ footer.f a{color:#cfcac1}
         <!-- 02 AUDIO: vgradnje (avtoakustika, home audio) → svetovanje, prodaja (ZAHTEVE.md) -->
         <article class="blk flip" aria-labelledby="h-au">
           <figure>
-            <img src="assets/foto/esx-rezervno-kolo.webp" alt="Vgrajen sistem ESX v prostoru za rezervno kolo, na letvi napis Oštir Audio" width="1200" height="1600" loading="lazy">
+            <img src="assets/foto/esx-rezervno-kolo.webp" srcset="assets/foto/esx-rezervno-kolo-t.webp 480w, assets/foto/esx-rezervno-kolo.webp 1200w" sizes="(min-width:860px) 520px, 100vw" alt="Vgrajen sistem ESX v prostoru za rezervno kolo, na letvi napis Oštir Audio" width="1200" height="1600" loading="lazy">
             <figcaption>foto: Oštir Audio (Facebook)</figcaption>
           </figure>
           <div>
@@ -341,27 +372,49 @@ footer.f a{color:#cfcac1}
 
   <!-- GALERIJA: na svoji strani, galerija.html (Matic). V meniju povezava "Galerija". -->
 
-  <!-- MATIC: KONTAKT (id="kontakt"): spodaj je začasna, resnična osnova (brez delovnega časa, ker ni objavljen). Dopolni po želji stranke. -->
+  <!-- KONTAKT: samo resnični podatki (VIR.txt). Delovni čas: po dogovoru (lastnik, 6. 12. 2026). Brez cen in ocen.
+       Zemljevid je navadna povezava (brez iframa in piškotkov); fotografija je njihova delavnica (Facebook Oštir Audio). -->
   <section id="kontakt" class="contact" aria-labelledby="h-ko">
     <div class="wrap">
       <p class="tag">Kontakt</p>
-      <h2 id="h-ko">Šalka vas <em>121</em></h2>
-      <p class="lead">Pred prihodom pokličite, da se dogovorimo za termin in prevzem vozila.</p>
-      <div class="rows">
-        <a href="tel:+38640323886"><svg aria-hidden="true"><use href="#i-tel"/></svg><span><b>040 323 886</b><small>Gašper Oštir</small></span></a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=45.6504863%2C14.8785119" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Šalka vas 121, 1330 Kočevje</b><small>odpri v Google Zemljevidih</small></span></a>
-        <a href="mailto:ostirgarage@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b>ostirgarage@gmail.com</b><small>e-pošta</small></span></a>
-        <a href="https://www.instagram.com/ostir_garage/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span><b>@ostir_garage</b><small>Instagram</small></span></a>
-        <a href="https://www.facebook.com/p/O%C5%A1tir-Audio-100057263267788/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg><span><b>Oštir Audio</b><small>Facebook</small></span></a>
+      <h2 id="h-ko">Pokličite <em>Gašperja</em></h2>
+      <p class="lead">Za servis, prevzem vozila ali vgradnjo zvoka se najprej dogovorimo po telefonu.</p>
+
+      <div class="kgrid">
+        <div>
+          <p class="kwho"><b>Gašper Oštir s.p.</b> · Oštir Garage · Oštir Audio</p>
+          <div class="kcall">
+            <a class="btn btn-a" href="tel:+38640323886"><svg aria-hidden="true"><use href="#i-tel"/></svg>Pokliči 040 323 886</a>
+            <a class="btn btn-g" href="sms:+38640323886"><svg aria-hidden="true"><use href="#i-sms"/></svg>Pošlji SMS</a>
+            <a class="btn btn-g" href="mailto:ostirgarage@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>E-pošta</a>
+          </div>
+          <p class="khours"><b>Delovni čas:</b> po dogovoru – pokličite ali pošljite SMS.</p>
+          <ul class="krows">
+            <li><a href="mailto:ostirgarage@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b>ostirgarage@gmail.com</b><small>e-pošta</small></span></a></li>
+            <li><a href="https://www.instagram.com/ostir_garage/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg><span><b>@ostir_garage</b><small>Instagram · Oštir Garage</small></span></a></li>
+            <li><a href="https://www.facebook.com/p/O%C5%A1tir-Audio-100057263267788/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg><span><b>Oštir Audio</b><small>Facebook</small></span></a></li>
+          </ul>
+        </div>
+
+        <a class="kmap" href="https://www.google.com/maps/search/?api=1&amp;query=%C5%A0alka+vas+121%2C+1330+Ko%C4%8Devje" target="_blank" rel="noopener">
+          <figure>
+            <img src="assets/foto/delavnica.webp" alt="Notranjost delavnice v Šalki vasi" width="960" height="720" loading="lazy" decoding="async">
+            <figcaption>foto: Oštir Audio (Facebook)</figcaption>
+          </figure>
+          <span class="kaddr"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Šalka vas 121<br>1330 Kočevje</b><small>Odpri v Google Zemljevidih</small></span></span>
+        </a>
       </div>
+      <p class="knote">Brez prevoza? Vozilo prevzamemo mi, pokličite in se dogovorimo.</p>
     </div>
   </section>
 </main>
 
 <footer class="f">
   <div class="wrap">
-    <span>GAŠPER OŠTIR S.P. · Šalka vas 121, 1330 Kočevje · MŠ 3486419000 · ID za DDV SI18249361 · <a href="tel:+38640323886">040 323 886</a></span>
-    <span>Video in fotografije: Oštir Garage (Instagram) in Oštir Audio (Facebook); viri v VIR.txt.</span>
+    <span>GAŠPER OŠTIR S.P. · Šalka vas 121, 1330 Kočevje · MŠ 3486419000 · ID za DDV SI18249361</span>
+    <span>Delovni čas: po dogovoru – pokličite ali pošljite SMS.</span>
+    <span class="fl"><a href="tel:+38640323886">040 323 886</a><a href="mailto:ostirgarage@gmail.com">ostirgarage@gmail.com</a><a href="https://www.instagram.com/ostir_garage/" target="_blank" rel="noopener">Instagram @ostir_garage</a><a href="https://www.facebook.com/p/O%C5%A1tir-Audio-100057263267788/" target="_blank" rel="noopener">Facebook Oštir Audio</a></span>
+    <span>Video in fotografije: Oštir Garage (Instagram) in Oštir Audio (Facebook).</span>
     <span>Spletna stran: AK agencija, Alej Kump s.p., Kočevje.</span>
   </div>
 </footer>
