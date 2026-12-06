@@ -1,0 +1,28 @@
+VIRI (vse je lastna vsebina stranke Gašper Oštir s.p. ali javni podatki o njej)
+
+VIDEO V HEROJU
+- assets/video/hero-1080.mp4, hero-720.mp4, poster.jpg, poster-720.jpg, frames/f001-f046.jpg
+  Vir: Instagram @ostir_garage, javna objava (reel) https://www.instagram.com/reel/DVHQL4wjdD7/
+  Izvirnik: 720x1280, 30 fps, 24,7 s, z zvokom. Prenos 6. 12. 2026 (yt-dlp, javna objava).
+  Obdelava: izrez 0-7 s + 16-20,5 s (11,5 s; izpuščen del z razpoznavnimi obrazi), 12 fps, brez zvoka,
+  H.264 crf 31, ključna sličica na 8 sličic (-g 8) za drsenje, faststart (7,2 MB / 3,8 MB).
+  1080 px različica: Lanczos + rahlo ostrenje (unsharp 0.3). Real-ESRGAN 4x je bil preizkušen:
+  ena sličica 42 s (250 sličic = ~2 h na tem računalniku), 2x način je vrnil pokvarjen mozaik,
+  zato je z Real-ESRGAN (x4plus) povečan samo poster (poster.jpg, poster-720.jpg).
+  frames/: 4 sličice/s, 480 px, za canvas rezervo na iPhonu.
+- assets/foto/ig-utv-gozd.jpg: sličica iz istega reela pri 11 s (UTV v gozdu).
+
+Drugi reel na profilu (ni uporabljen): https://www.instagram.com/reel/DVMfMHtjVKp/ (ATV na prikolici, nočni, CapCut vodni žig).
+
+FOTOGRAFIJE (assets/foto/*.webp)
+- Facebook stran Oštir Audio: https://www.facebook.com/p/O%C5%A1tir-Audio-100057263267788/
+  (prenesene 19. 11. 2026 za prvi predogled; v trenutni strani je uporabljena esx-rezervno-kolo.webp,
+  ostale so na voljo Maticu za galerijo).
+
+PODATKI
+- Ime, naslov, telefon, storitve, "pooblaščeni za ...": ZAHTEVE.md (zapisek sestanka s stranko, 6. 12. 2026).
+- MŠ 3486419000, ID za DDV SI18249361, "v poslovnem registru od 12. 2. 2009": javni poslovni register (AJPES), prepis iz prvega predogleda.
+- E-pošta ostirgarage@gmail.com: javno objavljena na Facebook strani Oštir Audio.
+- Koordinate 45.6504863, 14.8785119: Google Zemljevidi, Šalka vas 121.
+
+NI NA STRANI (namenoma): cene, ocene/mnenja, termini, delovni čas (ni objavljen), logotipi znamk.
