@@ -1,15 +1,17 @@
 VIRI (vse je lastna vsebina stranke Gašper Oštir s.p. ali javni podatki o njej)
 
 VIDEO V HEROJU
-- assets/video/hero-1080.mp4, hero-720.mp4, poster.jpg, poster-720.jpg, frames/f001-f046.jpg
+- assets/video/hero-1080.mp4, hero-720.mp4, poster.jpg, poster-720.jpg
   Vir: Instagram @ostir_garage, javna objava (reel) https://www.instagram.com/reel/DVHQL4wjdD7/
   Izvirnik: 720x1280, 30 fps, 24,7 s, z zvokom. Prenos 6. 12. 2026 (yt-dlp, javna objava).
-  Obdelava: izrez 0-7 s + 16-20,5 s (11,5 s; izpuščen del z razpoznavnimi obrazi), 12 fps, brez zvoka,
-  H.264 crf 31, ključna sličica na 8 sličic (-g 8) za drsenje, faststart (7,2 MB / 3,8 MB).
+  Obdelava (6. 12. zvečer, lastnik: "naj se video kar sam predvaja"): izrez 0-7 s + 16,8-21,3 s
+  (11,5 s; izpuščen del z razpoznavnimi obrazi), 24 fps, brez zvoka. GLADKA ZANKA: zadnjih 0,7 s je
+  prelitih (xfade) v prvih 0,7 s, zanka traja 10,8 s in se začne/konča na isti sličici.
+  H.264 high, crf 32 (1080, 6,4 MB) / 31 (720, 3,6 MB), GOP 48, faststart; navadno predvajanje, ne več drsenje.
   1080 px različica: Lanczos + rahlo ostrenje (unsharp 0.3). Real-ESRGAN 4x je bil preizkušen:
   ena sličica 42 s (250 sličic = ~2 h na tem računalniku), 2x način je vrnil pokvarjen mozaik,
   zato je z Real-ESRGAN (x4plus) povečan samo poster (poster.jpg, poster-720.jpg).
-  frames/: 4 sličice/s, 480 px, za canvas rezervo na iPhonu.
+  (Prejšnja različica za drsenje s sličicami frames/ je v git zgodovini, commit 19d6c83.)
 - assets/foto/ig-utv-gozd.jpg: sličica iz istega reela pri 11 s (UTV v gozdu); od 6. 12. zvečer ni več uporabljena.
 - assets/foto/ig-cfmoto-x8.jpg (kartica "Servis za moto"): Instagram @ostir_garage, javna objava
   https://www.instagram.com/p/DVcCVGXDVRN/ (3. 3. 2026, "Danes smo predali še enega CF MOTO X8"), 1. slika.
