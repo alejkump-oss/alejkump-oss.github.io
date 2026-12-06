@@ -163,7 +163,7 @@ html.js .node.on{opacity:1;transform:none}
 
 /* ============================================================
    STORITVE (po ZAHTEVE.md: Audio → vgradnje, svetovanje, prodaja;
-   Servis (moto) → ATV, UTV, moto; prevzem vozila; pooblaščeni ...)
+   Servis za moto → ATV, UTV, moto; prevzem vozila; pooblaščeni ...)
    ============================================================ */
 section{padding:clamp(72px,10vw,120px) 0}
 .svc{display:grid;gap:64px;margin-top:48px}
@@ -282,18 +282,40 @@ footer.f a{color:#cfcac1}
   <section id="storitve" aria-labelledby="h-st">
     <div class="wrap">
       <p class="tag">Storitve</p>
-      <h2 id="h-st">Audio in <em>moto servis</em></h2>
-      <p class="lead">Za vsako delo se najprej dogovorimo po telefonu: povejte, kakšno vozilo imate in kaj potrebujete.</p>
+      <!-- En skupen naslov za vse storitve, poudarek motorna kolesa + audio (lastnik, 6. 12. 2026) -->
+      <h2 id="h-st"><em>Motorna kolesa</em> in <em>audio</em></h2>
+      <p class="lead">Servis, vgradnja, svetovanje in prodaja – na enem mestu v Šalki vasi.</p>
 
       <div class="svc">
-        <!-- 01 AUDIO: vgradnje (avtoakustika, home audio) → svetovanje, prodaja (ZAHTEVE.md) -->
-        <article class="blk" aria-labelledby="h-au">
+        <!-- 01 SERVIS ZA MOTO (naslov dobesedno tako, lastnik 6. 12.): ATV, UTV, moto; brez prevoza lahko vozilo prevzamejo oni (ZAHTEVE.md) -->
+        <article class="blk" aria-labelledby="h-mo">
+          <figure>
+            <img src="assets/foto/ig-cfmoto-x8.jpg" alt="Črn štirikolesnik CF Moto X8 v delavnici Oštir Garage pred predajo" width="1080" height="1350" loading="lazy">
+            <figcaption>foto: Oštir Garage (Instagram)</figcaption>
+          </figure>
+          <div>
+            <p class="n">01 · OŠTIR GARAGE</p>
+            <h3 id="h-mo">Servis <em>za moto</em></h3>
+            <ul>
+              <li><div>ATV</div></li>
+              <li><div>UTV</div></li>
+              <li><div>Moto</div></li>
+            </ul>
+            <p class="note"><b>Brez prevoza?</b> Vozilo prevzamemo mi.</p>
+            <!-- MATIC: vrstica "pooblaščeni" je navadno besedilo; logotipe znamk dodaj samo, če jih stranka dovoli (ZAHTEVE.md). -->
+            <p class="brands">Pooblaščeni za CF Moto, Linhai, TGB, GOES, Polaris.</p>
+            <a class="btn btn-a" href="tel:+38640323886"><svg aria-hidden="true"><use href="#i-tel"/></svg>Pokliči za servis</a>
+          </div>
+        </article>
+
+        <!-- 02 AUDIO: vgradnje (avtoakustika, home audio) → svetovanje, prodaja (ZAHTEVE.md) -->
+        <article class="blk flip" aria-labelledby="h-au">
           <figure>
             <img src="assets/foto/esx-rezervno-kolo.webp" alt="Vgrajen sistem ESX v prostoru za rezervno kolo, na letvi napis Oštir Audio" width="1200" height="1600" loading="lazy">
             <figcaption>foto: Oštir Audio (Facebook)</figcaption>
           </figure>
           <div>
-            <p class="n">01 · OŠTIR AUDIO</p>
+            <p class="n">02 · OŠTIR AUDIO</p>
             <h3 id="h-au">Audio</h3>
             <ul>
               <li><div>Vgradnje<small>avtoakustika in home audio</small></div></li>
@@ -302,27 +324,6 @@ footer.f a{color:#cfcac1}
             </ul>
             <!-- MATIC: če stranka potrdi, dopolni kratke opise pri Svetovanje/Prodaja (brez izmišljenih podatkov, cen ali znamk). -->
             <a class="btn btn-a" href="tel:+38640323886"><svg aria-hidden="true"><use href="#i-tel"/></svg>Pokliči za audio</a>
-          </div>
-        </article>
-
-        <!-- 02 SERVIS (MOTO): ATV, UTV, moto; brez prevoza lahko vozilo prevzamejo oni (ZAHTEVE.md) -->
-        <article class="blk flip" aria-labelledby="h-mo">
-          <figure>
-            <img src="assets/foto/ig-utv-gozd.jpg" alt="UTV na gozdni poti, posnetek Oštir Garage" width="720" height="1280" loading="lazy">
-            <figcaption>video: Oštir Garage (Instagram)</figcaption>
-          </figure>
-          <div>
-            <p class="n">02 · OŠTIR GARAGE</p>
-            <h3 id="h-mo">Servis <em>(moto)</em></h3>
-            <ul>
-              <li><div>ATV</div></li>
-              <li><div>UTV</div></li>
-              <li><div>Moto</div></li>
-            </ul>
-            <p class="note"><b>Brez prevoza?</b> Vozilo lahko prevzamemo mi, po dogovoru.</p>
-            <!-- MATIC: vrstica "pooblaščeni" je navadno besedilo; logotipe znamk dodaj samo, če jih stranka dovoli (ZAHTEVE.md). -->
-            <p class="brands">Pooblaščeni za CF Moto, Linhai, TGB, GOES, Polaris.</p>
-            <a class="btn btn-a" href="tel:+38640323886"><svg aria-hidden="true"><use href="#i-tel"/></svg>Pokliči za servis</a>
           </div>
         </article>
       </div>

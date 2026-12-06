@@ -10,7 +10,11 @@ VIDEO V HEROJU
   ena sličica 42 s (250 sličic = ~2 h na tem računalniku), 2x način je vrnil pokvarjen mozaik,
   zato je z Real-ESRGAN (x4plus) povečan samo poster (poster.jpg, poster-720.jpg).
   frames/: 4 sličice/s, 480 px, za canvas rezervo na iPhonu.
-- assets/foto/ig-utv-gozd.jpg: sličica iz istega reela pri 11 s (UTV v gozdu).
+- assets/foto/ig-utv-gozd.jpg: sličica iz istega reela pri 11 s (UTV v gozdu); od 6. 12. zvečer ni več uporabljena.
+- assets/foto/ig-cfmoto-x8.jpg (kartica "Servis za moto"): Instagram @ostir_garage, javna objava
+  https://www.instagram.com/p/DVcCVGXDVRN/ (3. 3. 2026, "Danes smo predali še enega CF MOTO X8"), 1. slika.
+  Zajeta iz brskalnika (prikaz 456x600), izrez 4:5 brez puščice/pik, Real-ESRGAN x4plus, 1080x1350,
+  rahla toplejša barvna uskladitev z oranžno-črno temo. Brez obrazov in tujih vodnih žigov.
 
 Drugi reel na profilu (ni uporabljen): https://www.instagram.com/reel/DVMfMHtjVKp/ (ATV na prikolici, nočni, CapCut vodni žig).
 
