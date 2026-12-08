@@ -1,0 +1,43 @@
+VIRI - Bar Lovec, Kočevje (predogled, AK agencija, 8. 12. 2026)
+Vse na strani je bodisi javen podatek o lokalu z navedenim virom, bodisi licenčna scena iz knjižnice MotionSites
+(naročnina lastnika agencije), bodisi označeno z "dopolnite" (lastnik lokala vnese). Nič ni izmišljeno.
+
+PODATKI O LOKALU
+- Ime "Bar Lovec", kategorija "Pivnica", naslov Šeškova ulica 18, 1330 Kočevje, telefon 031 770 532, plus koda JVR5+WP,
+  delovni čas vsak dan 8-21, ocena 4,1 (49 mnenj), okvirna poraba 10-15 € na osebo (4 obiskovalci):
+  Google Zemljevidi, https://www.google.com/maps/place/Bar+Lovec/ (ogled 8. 12. 2026 ob 15:40).
+- Drugi vnos na isti lokaciji: "GOSTILNA LOVEC, Jurij Štimac s.p.", 4,7 (6 mnenj), isti telefon (Google Zemljevidi, isti dan).
+- Lastnik: "Jurij Štimac s.p.", Šeškova ulica 18, 1330 Kočevje, matična 7363486000, dejavnost "Strežba pijač", vpis 28. 10. 2025:
+  bizi.si, https://www.bizi.si/JURIJ-STIMAC-S-P_KOCEVJE_SESKOVA-ULICA_7363486000/ (ogled 8. 12. 2026).
+  Iz tega izhaja opomba na strani "zadnja sprememba lastništva lokala (oktober 2025)".
+- E-naslov lokala: na strani ni naveden (Juretov zasebni naslov, ki ga je dal za pošiljanje predogleda, ni javni
+  poslovni naslov in ga ne objavljamo) - polje je označeno "dopolnite".
+
+MNENJA (dobesedno, samo ime; vsa z Googlovih Zemljevidov, isti vnos, ogled 8. 12. 2026)
+- Tija (pred 5 leti): "Zelo prijazno osebje in imajo poštni nabiralnik na zidu. ... Prav tako imajo prijeten vrt za poleti za kako kavico ali hladno pijačo. ..."
+- Klemen (pred 3 leti): "... prijetne ambient z zunanjim vrtom. Notranjost pa iz leta približno iz leta 1930 ... Ampak v stilu staro kočevarskih gostilen, oziroma pivnica."
+- LOGY (pred 7 leti): "Stara dobra gostilna z vrtom"
+- MATJAŽ (pred 8 leti): "Imajo balinišče,kar je ok.letni vrt ..."
+- diana (pred 7 leti, angl.): "They have a summer garden and a bowling alley."
+Opomba: mnenja so starejša od vpisa s.p. (28. 10. 2025) - na strani je to zapisano. Balinišče je zato označeno "dopolnite".
+
+VIDEI (ozadja v heroju in pasovih) - knjižnica MotionSites, naročnina "unlimited" lastnika agencije, prenos 8. 12. 2026 prek
+MotionSites MCP get_background_video; obdelava lokalno (ffmpeg): izrez brez zvoka, 1920 px (crf 27) in 960 px (crf 28), GOP 48.
+Niso posnetki lokala - so razpoloženjske scene (gozd / jutro / poletje), kar lastnik lahko zamenja z lastnimi posnetki.
+- gozd-*.mp4: MotionSites "Enchanted Pond" (id 5ed36452), listnat gozd s sončnimi žarki in tolmunom. Osnova heroja
+  ("Na robu kočevskih gozdov"). Prva različica je uporabljala "Redwood Rays" (6788c521); zamenjano po kritiki
+  (sekvoje ne delujejo kot kočevski gozd). Lastnikov posnetek lokala, vrta ali okolice naj to sceno zamenja.
+- jutro-*.mp4: MotionSites "Golden Stairwell" (id ba67e822), jutranja svetloba skozi okno. 2. korak heroja + pas "Kar velja vsak dan".
+- vrt-*.mp4: MotionSites "Golden Field" (id 81738bab), sončen travnik; izvirnik 4 s, lokalno zanka naprej-nazaj (8 s). 3. korak heroja + pas na strani Vrt.
+- *-poster*.jpg: sličice iz istih videov (1,5 s).
+
+OBLIKOVANJE
+- Postavitev in tipografija po MotionSites designu "cinematic-landing-page" (lepljivi hero s tremi videi skozi rastoči oval,
+  Instrument Serif + Open Sans + Manrope, ostrenje besed, pas s karticami). Paleta je naša (gozdna zelena, smetana, medenina).
+- Logotip: lastnikovega logotipa nismo našli; na strani je naša začasna skica (rogovje) - lastnik pošlje svojega.
+- Google Fonts: Instrument Serif, Open Sans, Manrope. GSAP 3.12.5 s cdnjs.
+- Brez fotografij z Googla (fotografije obiskovalcev niso lastnikove; prevladujejo posnetki pijače).
+
+ALKOHOL (ZOPA / ZZUZIS)
+- Stran predstavlja lokal kot prostor (kava, vrt, druženje, delovni čas). Brez cen alkohola, brez akcij, brez "happy hour",
+  brez slik pijače. Beseda "pivnica" je Googlova kategorija lokala in je navedena kot dejstvo.

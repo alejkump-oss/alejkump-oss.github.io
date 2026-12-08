@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+const TEL = 'tel:+38631770532';
+const days = ['Ponedeljek', 'Torek', 'Sreda', 'Četrtek', 'Petek', 'Sobota', 'Nedelja'];
+---
+<Base title="Kontakt · Bar Lovec Kočevje" current="kontakt/">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker" style="margin:0">Kontakt</p>
+    <h1 class="display h-xl">Kje smo in kdaj</h1>
+    <p>Šeškova ulica 18 v Kočevju. Najhitreje nas dobite po telefonu.</p>
+  </div>
+</section>
+<section class="section paper">
+  <div class="wrap facts">
+    <div>
+      <ul class="fact-list">
+        <li><span class="label">Naslov</span><span class="v">Šeškova ulica 18, 1330 Kočevje</span></li>
+        <li><span class="label">Telefon</span><a class="v" href={TEL}>031 770 532</a></li>
+        <li><span class="label">E-pošta</span><span class="v" style="font-size:18px;font-family:var(--sans)">E-naslov lokala <span class="todo">dopolnite</span></span></li>
+        <li><span class="label">Zemljevid</span><a class="v" href="https://www.google.com/maps/search/?api=1&query=Bar+Lovec+%C5%A0e%C5%A1kova+ulica+18+Ko%C4%8Devje" target="_blank" rel="noopener">Odpri v Google Zemljevidih ↗</a></li>
+        <li><span class="label">Podjetje</span><span class="v" style="font-size:18px;font-family:var(--sans)">Jurij Štimac s.p., Šeškova ulica 18, 1330 Kočevje</span></li>
+      </ul>
+      <h2 class="display h-m" style="margin:48px 0 16px">Delovni čas</h2>
+      <ul class="hours">
+        {days.map((d) => <li><span>{d}</span><b>8.00–21.00</b></li>)}
+      </ul>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">Vir: Google Zemljevidi, 8. 12. 2026. Delovni čas med prazniki <span class="todo">dopolnite</span></p>
+    </div>
+    <div>
+      <h2 class="display h-m" style="margin:0 0 8px">Povpraševanje</h2>
+      <p class="muted" style="margin:0 0 24px;font-size:14px">Eno vprašanje naenkrat. V predogledu obrazec ne pošilja – po objavi gre sporočilo na vaš e-naslov.</p>
+      <form class="form" id="f" novalidate>
+        <div class="step active" data-step="1"><label for="q1">Za kaj gre?</label>
+          <select id="q1" name="tema"><option>Rezervacija mize</option><option>Večja družba / praznovanje</option><option>Vprašanje o ponudbi</option><option>Drugo</option></select></div>
+        <div class="step" data-step="2"><label for="q2">Kdaj pridete?</label><input id="q2" name="kdaj" type="text" placeholder="npr. sobota, 20. 12., ob 18h"></div>
+        <div class="step" data-step="3"><label for="q3">Koliko vas bo?</label><input id="q3" name="oseb" type="number" min="1" placeholder="npr. 12"></div>
+        <div class="step" data-step="4"><label for="q4">Vaše ime in telefon</label><input id="q4" name="kontakt" type="text" placeholder="Ime in številka"></div>
+        <div class="step" data-step="5"><label for="q5">Še kaj?</label><textarea id="q5" name="opomba" placeholder="Želje, vprašanja"></textarea></div>
+        <div class="row">
+          <button class="btn btn-line" type="button" id="back" style="display:none">Nazaj</button>
+          <button class="btn btn-dark" type="button" id="next">Naprej</button>
+          <span class="progress" id="prog">1 / 5</span>
+        </div>
+        <div class="done" id="done">Hvala. To je predogled, zato sporočilo ni bilo poslano. Pokličite 031 770 532.</div>
+        <p class="note">Podatke uporabimo samo za odgovor na vaše povpraševanje.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<script is:inline>
+(function () { var f = document.getElementById('f'), steps = [].slice.call(f.querySelectorAll('.step')), i = 0;
+  var next = document.getElementById('next'), back = document.getElementById('back'), prog = document.getElementById('prog'), done = document.getElementById('done');
+  function show() { steps.forEach(function (s, k) { s.classList.toggle('active', k === i); }); prog.textContent = (i + 1) + ' / ' + steps.length; back.style.display = i ? '' : 'none'; next.textContent = i === steps.length - 1 ? 'Pošlji' : 'Naprej'; }
+  next.addEventListener('click', function () { if (i < steps.length - 1) { i++; show(); } else { done.classList.add('show'); next.disabled = true; } });
+  back.addEventListener('click', function () { if (i) { i--; show(); } });
+  f.addEventListener('submit', function (e) { e.preventDefault(); });
+  show(); })();
+</script>
+</Base>

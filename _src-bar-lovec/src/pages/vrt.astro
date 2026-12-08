@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+const B = import.meta.env.BASE_URL;
+const V = `${B}assets/video/`;
+const TEL = 'tel:+38631770532';
+---
+<Base title="Vrt in balinišče · Bar Lovec Kočevje" current="vrt/">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker" style="margin:0">Vrt</p>
+    <h1 class="display h-xl">Poleti sedite zunaj</h1>
+    <p>Zunanji vrt je tisto, kar obiskovalci Lovca v mnenjih omenjajo najpogosteje. Kava dopoldne, hladna pijača popoldne, pogovor do večera.</p>
+  </div>
+</section>
+<section class="band forest" style="min-height:60vh">
+  <video muted playsinline loop autoplay preload="metadata" poster={`${V}vrt-poster-720.jpg`} data-band aria-hidden="true">
+    <source src={`${V}vrt-720.mp4`} type="video/mp4">
+  </video>
+  <div class="wrap">
+    <h2 class="display h-l">Vrt za tople dni</h2>
+    <div class="cards">
+      <div class="card"><b>Senca in miza</b><p>Prostor za kavo ali hladno pijačo na prostem, ko je lepo vreme.</p></div>
+      <div class="card"><b>Balinišče</b><p>Obiskovalci v mnenjih omenjajo balinišče ob vrtu. Ali deluje in kdaj: <span class="todo">dopolnite</span></p></div>
+      <div class="card"><b>Število miz</b><p>Koliko ljudi sprejme vrt: <span class="todo">dopolnite</span></p></div>
+      <div class="card"><b>Dostop</b><p>Vhod z Šeškove ulice 18. Parkiranje v okolici: <span class="todo">dopolnite</span></p></div>
+    </div>
+  </div>
+</section>
+<section class="section paper">
+  <div class="wrap">
+    <p class="kicker">Iz Googlovih mnenj</p>
+    <div class="quotes">
+      <figure class="quote" style="margin:0"><blockquote>Prav tako imajo prijeten vrt za poleti za kako kavico ali hladno pijačo.</blockquote><figcaption>Tija · Google · pred 5 leti</figcaption></figure>
+      <figure class="quote" style="margin:0"><blockquote>Imajo balinišče, kar je ok. Letni vrt.</blockquote><figcaption>Matjaž · Google · pred 8 leti</figcaption></figure>
+      <figure class="quote" style="margin:0"><blockquote>Prijetne ambient z zunanjim vrtom.</blockquote><figcaption>Klemen · Google · pred 3 leti</figcaption></figure>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-dark" href={TEL}>Pokličite 031 770 532</a>
+      <a class="btn btn-line" href={`${B}dogodki/`}>Druženja v Lovcu</a>
+    </div>
+  </div>
+</section>
+<script is:inline>
+(function () { var band = document.querySelector('[data-band]'); var calm = document.documentElement.classList.contains('motion-off');
+  if (!band) return; if (calm) { band.pause(); band.removeAttribute('autoplay'); return; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) { var p = band.play(); if (p && p.catch) p.catch(function () {}); } else band.pause(); }, { threshold: .1 }).observe(band); })();
+</script>
+</Base>
