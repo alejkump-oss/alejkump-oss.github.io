@@ -20,6 +20,8 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
   .hero .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--shade-a) 0%, transparent 26%, transparent 58%, var(--shade-b) 100%); }
   .hero .flourish { position: absolute; top: clamp(96px, 18vh, 150px); left: 0; right: 0; text-align: center; font: italic 400 clamp(20px, 2.8vw, 40px)/1.1 var(--serif); color: var(--cream); }
   .hero .flourish .ch { display: inline-block; white-space: pre; }
+  .hero .flourish { transition: opacity .5s; }
+  .hero.light-step .flourish { opacity: 0; }
   .hero h1 { position: absolute; left: 0; right: 0; bottom: -1.6vw; margin: 0; text-align: center; font: 400 15.5vw/1 var(--serif); text-transform: uppercase; letter-spacing: -.04em; color: var(--cream); white-space: nowrap; }
   .hero h1 .ch { display: inline-block; white-space: pre; }
   .hero .mood { position: absolute; left: var(--gutter); bottom: clamp(96px, 20vh, 160px); display: grid; gap: 8px; }
@@ -207,6 +209,7 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
     S.step = incoming >= 0 ? incoming : active;
     playOnly(incoming >= 0 ? incoming : active);
     moods.forEach(function (m, k) { m.classList.toggle('on', k === S.step); });
+    hero.classList.toggle('light-step', S.step === 2 && steps[1] > .6);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
 
