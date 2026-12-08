@@ -6,9 +6,8 @@ const days = ['Ponedeljek', 'Torek', 'Sreda', 'Četrtek', 'Petek', 'Sobota', 'Ne
 <Base title="Kontakt · Bar Lovec Kočevje" current="kontakt/">
 <section class="page-hero">
   <div class="wrap">
-    <p class="kicker" style="margin:0">Kontakt</p>
     <h1 class="display h-xl">Kje smo in kdaj</h1>
-    <p>Šeškova ulica 18 v Kočevju. Najhitreje nas dobite po telefonu.</p>
+    <p>Šeškova ulica 18, Kočevje. Najhitreje nas dobite po telefonu.</p>
   </div>
 </section>
 <section class="section paper">
@@ -18,18 +17,18 @@ const days = ['Ponedeljek', 'Torek', 'Sreda', 'Četrtek', 'Petek', 'Sobota', 'Ne
         <li><span class="label">Naslov</span><span class="v">Šeškova ulica 18, 1330 Kočevje</span></li>
         <li><span class="label">Telefon</span><a class="v" href={TEL}>031 770 532</a></li>
         <li><span class="label">E-pošta</span><span class="v" style="font-size:18px;font-family:var(--sans)">E-naslov lokala <span class="todo">dopolnite</span></span></li>
-        <li><span class="label">Zemljevid</span><a class="v" href="https://www.google.com/maps/search/?api=1&query=Bar+Lovec+%C5%A0e%C5%A1kova+ulica+18+Ko%C4%8Devje" target="_blank" rel="noopener">Odpri v Google Zemljevidih ↗</a></li>
+        <li><span class="label">Zemljevid</span><a class="v" href="https://www.google.com/maps/search/?api=1&query=Bar+Lovec+%C5%A0e%C5%A1kova+ulica+18+Ko%C4%8Devje" target="_blank" rel="noopener">Odpri v Google Zemljevidih</a></li>
         <li><span class="label">Podjetje</span><span class="v" style="font-size:18px;font-family:var(--sans)">Jurij Štimac s.p., Šeškova ulica 18, 1330 Kočevje</span></li>
       </ul>
       <h2 class="display h-m" style="margin:48px 0 16px">Delovni čas</h2>
       <ul class="hours">
-        {days.map((d) => <li><span>{d}</span><b>8.00–21.00</b></li>)}
+        {days.map((d) => <li><span>{d}</span><b>8.00 do 21.00</b></li>)}
       </ul>
       <p class="muted" style="font-size:13px;margin:12px 0 0">Vir: Google Zemljevidi, 8. 12. 2026. Delovni čas med prazniki <span class="todo">dopolnite</span></p>
     </div>
     <div>
       <h2 class="display h-m" style="margin:0 0 8px">Povpraševanje</h2>
-      <p class="muted" style="margin:0 0 24px;font-size:14px">Eno vprašanje naenkrat. V predogledu obrazec ne pošilja – po objavi gre sporočilo na vaš e-naslov.</p>
+      <p class="muted" style="margin:0 0 24px;font-size:14px">Eno vprašanje naenkrat. V predogledu obrazec ne pošilja, po objavi gre sporočilo na vaš e-naslov.</p>
       <form class="form" id="f" novalidate>
         <div class="step active" data-step="1"><label for="q1">Za kaj gre?</label>
           <select id="q1" name="tema"><option>Rezervacija mize</option><option>Večja družba / praznovanje</option><option>Vprašanje o ponudbi</option><option>Drugo</option></select></div>

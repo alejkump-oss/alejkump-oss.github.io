@@ -3,34 +3,34 @@ import Base from '../layouts/Base.astro';
 const B = import.meta.env.BASE_URL;
 const V = `${B}assets/video/`;
 const TEL = 'tel:+38631770532';
-const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt za poletne dni in miza za pogovor – vsak dan od osmih zjutraj do devetih zvečer.';
+const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt za poletne dni in miza za pogovor, vsak dan od osmih zjutraj do devetih zvečer.';
 ---
 <Base title="Bar Lovec · Kočevje · vsak dan 8–21" current="">
 <style is:global>
   /* hero - sticky oder s tremi videi, ki se zamenjajo skozi rastoči oval (grammar: MotionSites cinematic-landing-page) */
-  .hero-track { height: 360vh; position: relative; }
+  .hero-track { height: 360vh; height: 360svh; position: relative; }
   .motion-off .hero-track { height: auto; }
-  .hero { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0c120e; }
+  .hero { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--hero-bg); color: var(--cream); }
   .motion-off .hero { position: relative; }
   .hero .layer { position: absolute; inset: 0; }
   .hero video, .hero .poster { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100vh; height: 100svh; transform: translate(-50%, -50%); object-fit: cover; }
   .hero .oval { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-50%, -50%); border-radius: 50%; overflow: hidden; will-change: width, height; }
   .hero .oval.full { border-radius: 0; }
   .motion-off .hero .oval { display: none; }
-  .hero .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(12, 18, 14, .42) 0%, rgba(12, 18, 14, 0) 26%, rgba(12, 18, 14, 0) 58%, rgba(12, 18, 14, .5) 100%); }
+  .hero .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--shade-a) 0%, transparent 26%, transparent 58%, var(--shade-b) 100%); }
   .hero .flourish { position: absolute; top: clamp(96px, 18vh, 150px); left: 0; right: 0; text-align: center; font: italic 400 clamp(20px, 2.8vw, 40px)/1.1 var(--serif); color: var(--cream); }
   .hero .flourish .ch { display: inline-block; white-space: pre; }
   .hero h1 { position: absolute; left: 0; right: 0; bottom: -1.6vw; margin: 0; text-align: center; font: 400 15.5vw/1 var(--serif); text-transform: uppercase; letter-spacing: -.04em; color: var(--cream); white-space: nowrap; }
   .hero h1 .ch { display: inline-block; white-space: pre; }
-  .hero .mood { position: absolute; left: var(--gutter); bottom: clamp(96px, 20vh, 160px); display: grid; gap: 6px; }
+  .hero .mood { position: absolute; left: var(--gutter); bottom: clamp(96px, 20vh, 160px); display: grid; gap: 8px; }
   .hero .mood .label { color: var(--cream-70); }
   .hero .mood .m { font: 400 clamp(22px, 2.4vw, 34px)/1.1 var(--serif); color: var(--cream); position: absolute; left: 0; top: 24px; white-space: nowrap; opacity: 0; transition: opacity .5s; }
   .hero .mood .m.on { opacity: 1; }
   .hero .mood { height: 70px; }
-  .hero .cue { position: absolute; right: var(--gutter); bottom: clamp(96px, 20vh, 160px); color: var(--cream-70); font: 500 12px/1 var(--label); letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+  .hero .cue { position: absolute; right: var(--gutter); bottom: clamp(96px, 20vh, 160px); color: var(--cream-70); font: 500 13px/1 var(--sans); display: flex; align-items: center; gap: 12px; }
   .hero .cue i { display: block; width: 1px; height: 48px; background: linear-gradient(var(--cream-70), transparent); }
   .motion-off .hero .cue { display: none; }
-  .hero .play { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 22px; border-radius: 999px; background: rgba(20, 17, 13, .7); color: var(--cream); font: 600 13px/1 var(--label); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .hero .play { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 16px 24px; border-radius: 999px; background: var(--ink); color: var(--cream); font: 600 13px/1 var(--label); }
   .motion-off .hero .play { display: inline-flex; }
   @media (max-width: 767px) {
     .hero h1 { font-size: 23vw; bottom: clamp(46px, 7vh, 70px); letter-spacing: -.03em; }
@@ -39,11 +39,11 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
     .hero .flourish { top: 92px; }
   }
   .gsap-off .rise, .gsap-off .statement .w, .gsap-off .hero .ch { opacity: 1 !important; filter: none !important; transform: none !important; }
-  .hero .ch { opacity: 0; transform: translateY(40px); }
+  html:not(.no-js) .hero .ch { opacity: 0; transform: translateY(40px); }
   .motion-off .hero .ch { opacity: 1; transform: none; }
   /* prehod iz videa v naslednjo sekcijo - brez trdega roba */
   .after-hero { position: relative; }
-  .after-hero::before { content: ''; position: absolute; left: 0; right: 0; top: -28vh; height: 28vh; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
+  .after-hero::before { content: ''; position: absolute; left: 0; right: 0; top: -28svh; height: 28svh; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
   .motion-off .after-hero::before { display: none; }
 </style>
 
@@ -64,14 +64,14 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
     </div></div>
     <div class="shade" aria-hidden="true"></div>
 
-    <p class="flourish" data-split>Kočevje · od jutra do večera</p>
+    <p class="flourish" data-split>Kočevje, od jutra do večera</p>
     <div class="mood" aria-live="polite">
       <span class="label">Bar Lovec</span>
       <span class="m on" data-mood="0">Na robu kočevskih gozdov</span>
       <span class="m" data-mood="1">Jutranja kava od 8.00</span>
       <span class="m" data-mood="2">Poleti na vrtu</span>
     </div>
-    <div class="cue" aria-hidden="true"><i></i>Pomaknite se</div>
+    <div class="cue" aria-hidden="true"><i></i>Pomaknite se navzdol</div>
     <button class="play" type="button" id="hero-play" aria-pressed="false">Predvajaj video</button>
     <h1 data-split>Bar Lovec</h1>
   </section>
@@ -90,22 +90,21 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
 
 <section class="section paper" style="padding-top:0">
   <div class="wrap">
-    <p class="label muted rise" style="margin:0 0 20px">Dan v Lovcu</p>
     <div class="day">
       <article class="rise">
         <div class="time">8.00</div>
-        <h3>Jutro</h3>
-        <p>Vrata se odprejo ob osmih, tudi ob nedeljah. Kava pred službo in dve besedi s sosedom – kot se v Kočevju spodobi.</p>
+        <h2>Jutro</h2>
+        <p>Vrata se odprejo ob osmih, tudi ob nedeljah. Kava pred službo in dve besedi s sosedom, kot se v Kočevju spodobi.</p>
       </article>
       <article class="rise">
         <div class="time">14.00</div>
-        <h3>Vrt</h3>
+        <h2>Vrt</h2>
         <p>Ko je lepo vreme, se življenje preseli ven. Zunanji vrt obiskovalci omenjajo že leta: kava, hladna pijača in dolgi popoldnevi.</p>
       </article>
       <article class="rise">
         <div class="time">20.00</div>
-        <h3>Večer</h3>
-        <p>Odprto do devetih. Po službi, po treningu ali po večerji – miza, kjer se klepet ne konča pri prvi kavi.</p>
+        <h2>Večer</h2>
+        <p>Odprto do devetih. Po službi, po treningu ali po večerji: miza, kjer se klepet ne konča pri prvi kavi.</p>
       </article>
     </div>
   </div>
@@ -119,19 +118,19 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
     <h2 class="display h-l rise" id="zakaj">Kar velja vsak dan</h2>
     <div class="cards">
       <div class="card rise">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <b>Odprto 8–21</b><p>Vsak dan, od ponedeljka do nedelje. Delovni čas med prazniki: <span class="todo">dopolnite</span></p>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <b>Odprto od 8h do 21h</b><p>Vsak dan, od ponedeljka do nedelje. Delovni čas med prazniki: <span class="todo">dopolnite</span></p>
       </div>
       <div class="card rise">
-        <svg viewBox="0 0 24 24"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
         <b>Šeškova ulica 18</b><p>V Kočevju, blizu središča mesta. Pozicija na Googlu: JVR5+WP Kočevje.</p>
       </div>
       <div class="card rise">
-        <svg viewBox="0 0 24 24"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M8 5c0 1 1 1 1 2M11 5c0 1 1 1 1 2"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M8 5c0 1 1 1 1 2M11 5c0 1 1 1 1 2"/></svg>
         <b>Kava in pijača</b><p>Kava od jutra, osvežilne pijače popoldne. Ponudbo in cenik dopolni lastnik.</p>
       </div>
       <div class="card rise">
-        <svg viewBox="0 0 24 24"><path d="M5 19c0-7 4-12 14-14-1 10-6 14-14 14z"/><path d="M5 19l8-8"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-7 4-12 14-14-1 10-6 14-14 14z"/><path d="M5 19l8-8"/></svg>
         <b>Vrt</b><p>Zunanji vrt za tople dni. Obiskovalci omenjajo tudi balinišče: <span class="todo">dopolnite</span></p>
       </div>
     </div>
@@ -140,20 +139,20 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
 
 <section class="section paper" aria-labelledby="mnenja">
   <div class="wrap">
-    <p class="kicker rise">Iz Googlovih mnenj</p>
-    <h2 class="display h-l rise" id="mnenja" style="margin-bottom:48px">Kaj pravijo obiskovalci</h2>
+    <h2 class="display h-l rise" id="mnenja" style="margin-bottom:12px">Kaj pravijo obiskovalci</h2>
+    <p class="muted rise" style="margin:0 0 48px">Dobesedno iz Googlovih mnenj o Lovcu.</p>
     <div class="quotes">
       <figure class="quote rise" style="margin:0">
         <blockquote>Zelo prijazno osebje … Prav tako imajo prijeten vrt za poleti za kako kavico ali hladno pijačo.</blockquote>
-        <figcaption>Tija · Google · pred 5 leti</figcaption>
+        <figcaption>Tija, Google, pred 5 leti</figcaption>
       </figure>
       <figure class="quote rise" style="margin:0">
         <blockquote>Prijetne ambient z zunanjim vrtom … v stilu staro kočevarskih gostilen.</blockquote>
-        <figcaption>Klemen · Google · pred 3 leti</figcaption>
+        <figcaption>Klemen, Google, pred 3 leti</figcaption>
       </figure>
       <figure class="quote rise" style="margin:0">
         <blockquote>Stara dobra gostilna z vrtom</blockquote>
-        <figcaption>Logy · Google · pred 7 leti</figcaption>
+        <figcaption>Logy, Google, pred 7 leti</figcaption>
       </figure>
     </div>
     <p class="muted rise" style="margin:40px 0 0;font-size:14px">Ocena 4,1 od 5 pri 49 mnenjih na Googlu (stanje 8. 12. 2026). Mnenja so navedena dobesedno in so starejša od zadnje spremembe lastništva lokala (oktober 2025).</p>
@@ -162,7 +161,6 @@ const statement = 'Lovec stoji na Šeškovi ulici v Kočevju. Jutranja kava, vrt
 
 <section class="section forest center">
   <div class="narrow">
-    <p class="kicker rise">Dobrodošli</p>
     <h2 class="display h-xl rise">Pridite na kavo</h2>
     <p class="lead rise" style="margin:20px auto 32px;color:var(--cream-70)">Šeškova ulica 18, Kočevje. Vsak dan od 8.00 do 21.00.</p>
     <div class="rise" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
