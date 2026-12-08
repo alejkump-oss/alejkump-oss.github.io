@@ -1,0 +1,56 @@
+---
+import Base from "../../../layouts/Base.astro";
+const base = "/p/eline/";
+// Naslovi in opisi dobesedno z eline.si (8. 12. 2026). Dodatna vrstica »Za koga« opisuje običajno rabo, ne obljub.
+const services = [
+  { slug: "logotipi", t: "Logotipi", acc: "logotipe", d: "Moderna in prepoznavna vizualna identiteta.", k: "Za nova podjetja in za tiste, ki želijo osvežiti obstoječi znak." },
+  { slug: "vizitke", t: "Vizitke", acc: "vizitke", d: "Elegantne in profesionalne predstavitve podjetja.", k: "Oblikovanje za tisk: format, barve in datoteka, pripravljena za tiskarno." },
+  { slug: "tiskovine", t: "Tiskovine", acc: "tiskovine", d: "Letaki, plakati, katalogi, voščilnice, zloženke, zgibanke in ceniki.", k: "Vse, kar gre v roke vašim strankam, v enotni podobi." },
+  { slug: "reklamni-mediji", t: "Reklamni mediji", acc: "reklamne medije", d: "Vizualne rešitve za moderne digitalne medije, reklamne oglase in transparente.", k: "Od objave na družbenih omrežjih do transparenta na ulici." },
+  { slug: "po-meri", t: "Oblikovanje po meri", acc: "oblikovanje po meri", d: "Knjige, avtografike, skratka vse tiskane in spletne medije.", k: "Povejte mi, kaj potrebujete, in skupaj določiva obseg, format in rok." },
+];
+---
+<Base title="Storitve · ELINE, grafično oblikovanje, Kočevje" description="Logotipi, vizitke, tiskovine, reklamni mediji in oblikovanje po meri. Katja Okorn, Kočevje, 041 216 521." path="storitve/">
+  <Fragment slot="head">
+    <style is:global>
+      .det{list-style:none;margin:0;padding:0}
+      .det li{padding:clamp(34px,5vw,72px) 0;display:grid;gap:18px 40px;scroll-margin-top:24px}
+      @media (min-width:900px){.det li{grid-template-columns:1fr 1fr;align-items:start}}
+      .det .n{font-family:var(--serif);font-style:italic;color:var(--mag-ui);font-size:clamp(20px,2vw,28px)}
+      .det h2{font-size:clamp(38px,6vw,96px);line-height:.98;letter-spacing:-.05em;font-weight:500;margin-top:6px}
+      .det .lead{margin-top:0}
+      .det .k{color:var(--ink-soft);margin-top:14px;max-width:44ch}
+      .det .arrow{margin-top:22px}
+      .det li:nth-child(even){background:var(--paper-2);margin-left:calc(-1*var(--gutter));margin-right:calc(-1*var(--gutter));padding-left:var(--gutter);padding-right:var(--gutter)}
+    </style>
+  </Fragment>
+  <section class="wrap page-head">
+    <p class="kicker">Storitve</p>
+    <h1>Kaj vam ponujam?</h1>
+    <p class="lead" style="margin-top:24px">Oblikujem učinkovite in privlačne vizualno komunikacijske rešitve, prilagojene vsakemu podjetju posebej.</p>
+  </section>
+  <section class="wrap">
+    <ol class="det">
+      {services.map((s, i) => (
+        <li id={s.slug} data-reveal>
+          <div><span class="n">0{i + 1}</span><h2>{s.t}</h2></div>
+          <div>
+            <p class="lead">{s.d}</p>
+            <p class="k">{s.k}</p>
+            <p><a class="arrow mag" href={base + "kontakt/"}>Povprašajte za {s.acc} <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="dark wrap sec" aria-labelledby="h-k2">
+    <p class="kicker">Imate idejo ali projekt?</p>
+    <h2 id="h-k2" class="h2" data-reveal>Pokličite ali pišite.</h2>
+    <a class="big-tel" href="tel:+38641216521">041 216 521</a>
+    <div class="contact-grid">
+      <div><b>E-pošta</b><a href="mailto:katja@eline.si">katja@eline.si</a></div>
+      <div><b>Atelje</b><address>Opekarska ulica 9<br>1330 Kočevje</address></div>
+      <div><b>Povpraševanje</b><a href={base + "kontakt/"}>Pošljite sporočilo →</a></div>
+    </div>
+  </section>
+</Base>

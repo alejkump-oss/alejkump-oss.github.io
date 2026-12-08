@@ -1,0 +1,14 @@
+tisk-1280.mp4 / tisk-720.mp4 / tisk-poster.jpg – odsek "Od zaslona do papirja" na domači strani
+
+Orodje: Google Flow (labs.google/flow), BREZPLAČNI paket, model Veo 3.1 Lite, 720p, 16:9, 1 izhod, besedilo v video.
+Projekt "Eline" na lastnikovem Google računu, 8. 12. 2026. Brez nadgradnje, brez plačila (prenos "Prvotna velikost" 720p).
+Prompt (dobesedno):
+"Macro shot of a graphic designer's studio table: a sheet of thick white paper on a light grey surface, a hand-held
+rubber ink roller slowly rolls one bold magenta (#eb008b) ink stripe across the paper from left to right. Soft daylight
+from a window, shallow depth of field, calm and slow, real depth. The camera does not move: no zoom in, no zoom out,
+no change of framing. No text, no logos, no faces."
+Izvirnik: Hand_rolling_ink_on_paper_7adab3ee.mp4, 1280x720, 24 fps, 7,9 s, H.264 + AAC (1,8 MB).
+Vsebina: roka z valjčkom in magenta črnilo na papirju; ni obraza, ni besedila, ni logotipa. Ni posnetek stranke in ne prikazuje
+njenega dela – je ilustrativen prizor "tiska". Zvok odstranjen.
+Obdelava (ffmpeg): zadnjih 0,8 s prelitih (xfade) v prvih 0,8 s za gladko zanko; H.264 high, yuv420p, faststart,
+crf 26 (1280 px) / crf 27 (720 px), brez zvoka. Poster: sličica pri ~6,5 s.

@@ -1,0 +1,57 @@
+---
+import Base from "../../../layouts/Base.astro";
+const base = "/p/eline/";
+---
+<Base title="O meni · Katja Okorn, grafična oblikovalka, Kočevje" description="Katja Okorn, grafična oblikovalka z več kot 20 leti izkušenj. ELINE, Kočevje. Samostojna od leta 2014." path="o-meni/">
+  <Fragment slot="head">
+    <style is:global>
+      .bio{display:grid;gap:clamp(28px,5vw,80px)}
+      @media (min-width:900px){.bio{grid-template-columns:5fr 7fr;align-items:start}.bio .portrait{position:sticky;top:24px}}
+      .bio .quote2{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.2vw,48px);line-height:1.12;letter-spacing:-.02em}
+      .bio p+p{margin-top:1em}
+      .bio .lead+.lead{margin-top:1em}
+      .tbl{margin-top:clamp(32px,4vw,56px);display:grid;gap:0}
+      .tbl div{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:16px;padding:14px 0}
+      .tbl div+div{box-shadow:inset 0 1px 0 var(--ink-faint)}
+      .tbl b{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);padding-top:4px}
+    </style>
+  </Fragment>
+  <section class="wrap page-head">
+    <p class="kicker">O meni</p>
+    <h1>Katja <em class="s">Okorn</em></h1>
+  </section>
+  <section class="wrap" style="padding-bottom:clamp(72px,11vw,150px)">
+    <div class="bio">
+      <figure class="portrait" data-reveal>
+        <img src={base + "assets/img/katja-okorn.jpg"} alt="Katja Okorn, grafična oblikovalka" width="666" height="998" decoding="async">
+        <figcaption>Grafična oblikovalka</figcaption>
+      </figure>
+      <div>
+        <p class="quote2" data-reveal>»Projekte ustvarjam s strastjo, ljubeznijo in več kot 20 leti izkušenj.«</p>
+        <div style="margin-top:clamp(24px,3vw,40px)" data-reveal>
+          <p class="lead">Z izkušnjami, znanjem in zagnanostjo ustvarjam vizualne podobe po meri. Najbolj navdušena sem, ko se prebijam skozi nove izzive in tekom tega nabiram novo znanje.</p>
+          <p class="lead">Oblikujem učinkovite in privlačne vizualno komunikacijske rešitve, prilagojene vsakemu podjetju posebej: logotipe, vizitke, tiskovine, reklamne medije ter knjige in avtografike, skratka vse tiskane in spletne medije.</p>
+        </div>
+        <div class="tbl" data-reveal>
+          <div><b>Blagovna znamka</b><span>ELINE, grafično oblikovanje</span></div>
+          <div><b>Podjetje</b><span>Katja Okorn s.p.</span></div>
+          <div><b>Dejavnost</b><span>Grafično oblikovanje in vizualno komuniciranje</span></div>
+          <div><b>Samostojna od</b><span>7. 12. 2014</span></div>
+          <div><b>Atelje</b><span>Opekarska ulica 9, 1330 Kočevje</span></div>
+          <div><b>Kontakt</b><span><a href="tel:+38641216521">041 216 521</a> · <a href="mailto:katja@eline.si">katja@eline.si</a></span></div>
+        </div>
+        <p style="margin-top:32px" data-reveal><a class="arrow mag" href={base + "kontakt/"}>Povežimo se <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+  <section class="dark wrap sec" aria-labelledby="h-k3">
+    <p class="kicker">Imate idejo ali projekt?</p>
+    <h2 id="h-k3" class="h2" data-reveal>Stopite v stik z mano.</h2>
+    <a class="big-tel" href="tel:+38641216521">041 216 521</a>
+    <div class="contact-grid">
+      <div><b>E-pošta</b><a href="mailto:katja@eline.si">katja@eline.si</a></div>
+      <div><b>Atelje</b><address>Opekarska ulica 9<br>1330 Kočevje</address></div>
+      <div><b>Povpraševanje</b><a href={base + "kontakt/"}>Pošljite sporočilo →</a></div>
+    </div>
+  </section>
+</Base>

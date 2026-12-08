@@ -1,0 +1,45 @@
+VIRI – predogled prenove eline.si (ELINE, Katja Okorn s.p., Kočevje)
+Pripravila AK agencija, 8. 12. 2026. Vse na strani je lastna vsebina stranke ali javni register.
+
+IDENTITETA IN DEJSTVA
+- Blagovna znamka "ELINE, grafično oblikovanje", lastnica Katja Okorn, grafična oblikovalka:
+  https://eline.si/ (naslov strani, meta opis, besedila), 8. 12. 2026.
+- Pravna oblika "Katja Okorn s.p.", naslov Opekarska ulica 9, 1330 Kočevje, telefon 041 216 521,
+  e-pošta katja@eline.si: https://eline.si/ (odsek Kontakt in noga "© 2026 Eline, Katja Okorn s.p.").
+- Matična 6738940000, davčna 33718644, datum vpisa 7. 12. 2014, dejavnost "Grafično oblikovanje in vizualno
+  komuniciranje", status aktiven, ni zavezanec za DDV: https://www.bizi.si/KATJA-OKORN-S-P_KOCEVJE/ (AJPES), 8. 12. 2026.
+  Na strani uporabljeno kot "Samostojna od 7. 12. 2014" / "2014".
+- "20+ let izkušenj": lastna navedba stranke na eline.si ("Projekte ustvarjam s strastjo, ljubeznijo in več kot 20 leti izkušenj.").
+
+BESEDILA (dobesedno z eline.si, 8. 12. 2026)
+- "Oblikujem učinkovite in privlačne vizualno komunikacijske rešitve, prilagojene vsakemu podjetju posebej."
+- "Stopite v stik z mano in preizkusite moje oblikovalske sposobnosti."
+- "Z izkušnjami, znanjem in zagnanostjo ustvarjam vizualne podobe po meri."
+- "Najbolj navdušena sem, ko se prebijam skozi nove izzive in tekom tega nabiram novo znanje."
+- "Projekte ustvarjam s strastjo, ljubeznijo in več kot 20 leti izkušenj."
+- "Kaj vam ponujam?" + 5 storitev z opisi: Logotipi / Vizitke / Tiskovine / Reklamni mediji / Oblikovanje po meri.
+- "Imate idejo ali projekt?", "Povežimo se", "Pošljite sporočilo".
+- Dodana besedila AK agencije (niso trditve o rezultatih): naslovi odsekov, vrstice "Za koga" na strani Storitve,
+  besedilo obrazca in opombe o predogledu.
+
+SLIKE
+- assets/img/katja-okorn.jpg, katja-okorn-400.jpg: portret Katje Okorn, https://eline.si/Katja.png (666x998), lastna fotografija stranke.
+- assets/img/eline-logo.png: logotip, https://eline.si/logo.png (510x312); črno ozadje odstranjeno, obrezano na 486x163.
+- assets/img/favicon.svg: https://eline.si/favicon/favicon.svg.
+- assets/img/poster.jpg (1024x1024, tekstura plakata v heroju): sestavila AK agencija iz logotipa stranke
+  in besedil "Grafično oblikovanje · Kočevje", "20+ let", "Katja Okorn", "logotipi · vizitke · tiskovine"
+  (pisavi Instrument Sans / Cormorant Garamond italic, Google Fonts). Ni fotografija.
+
+OBLIKOVANJE
+- Hero (plakat, ki ga obiskovalec prime in povleče, WebGL simulacija tkanine): MotionSites design "peculiar-atelier"
+  (https://motionsites.ai/?prompt=peculiar-atelier), lastnikov paket; prirejeno: lastna slika, magenta, iOS 15, umirjeni način.
+- Tipografija: Instrument Sans + Cormorant Garamond italic (Google Fonts), imenovani, ne uganjeni; Instrument Serif opuščen, ker ga ima Bar Lovec (sites-must-look-different).
+- Barve: papir #e9e8ea, črnilo #0b0b0c, magenta #eb008b (iz logotipa stranke, eline.si style.css #ff0090/#eb008b).
+
+VIDEO
+- assets/video/tisk-*.mp4 (če obstaja): Google Flow, brezplačni paket, Veo; prompt in obdelava: glej VIDEO.txt v isti mapi.
+
+NI UPORABLJENO / NI POTRJENO
+- Mnenja strank, Google ocene, Facebook/Instagram profil: ob pripravi nismo našli javnega profila ELINE; nič ni izmišljeno.
+- Delovni čas: na eline.si ni naveden; na strani ni zapisan.
+- E-naslov okorn.katja@gmail.com (bizi.si) ni uporabljen; uporabljen je javni katja@eline.si z eline.si.

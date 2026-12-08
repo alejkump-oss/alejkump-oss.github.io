@@ -1,0 +1,59 @@
+---
+import Base from "../../../layouts/Base.astro";
+const base = "/p/eline/";
+const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Opekarska ulica 9, 1330 Kočevje");
+---
+<Base title="Kontakt · ELINE, Katja Okorn, Kočevje" description="Pokličite 041 216 521 ali pišite na katja@eline.si. ELINE, Katja Okorn s.p., Opekarska ulica 9, 1330 Kočevje." path="kontakt/">
+  <Fragment slot="head">
+    <style is:global>
+      .kgrid{display:grid;gap:clamp(36px,6vw,100px)}
+      @media (min-width:900px){.kgrid{grid-template-columns:1fr 1fr;align-items:start}}
+      .klist{display:grid;gap:26px}
+      .klist b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);margin-bottom:6px}
+      .klist a,.klist address{font-style:normal;font-size:clamp(24px,3vw,44px);line-height:1.1;letter-spacing:-.035em;font-weight:500}
+      .klist a:hover{color:var(--mag-ui)}
+      .klist .small{font-size:16px;letter-spacing:0;font-weight:400;color:var(--ink-soft);margin-top:6px}
+      .light .pill--call{color:#fff}
+      .light .pill--ghost{color:var(--ink)}
+    </style>
+  </Fragment>
+  <section class="wrap page-head">
+    <p class="kicker">Kontakt</p>
+    <h1>Povežimo <em class="s">se.</em></h1>
+  </section>
+  <section class="wrap light" style="padding-bottom:clamp(72px,11vw,150px)">
+    <div class="kgrid">
+      <div class="klist" data-reveal>
+        <div><b>Telefon</b><a href="tel:+38641216521">041 216 521</a></div>
+        <div><b>E-pošta</b><a href="mailto:katja@eline.si">katja@eline.si</a></div>
+        <div><b>Atelje</b><address>Katja Okorn s.p.<br>Opekarska ulica 9<br>1330 Kočevje</address><p class="small"><a href={maps} target="_blank" rel="noopener" style="font-size:inherit;font-weight:500;letter-spacing:0">Odpri v Google Zemljevidih ↗</a></p></div>
+      </div>
+      <div>
+        <p class="kicker">Pošljite sporočilo</p>
+        <form class="form" id="povprasevanje" novalidate>
+          <div class="bar"><i></i></div>
+          <div class="step on">
+            <label for="f-projekt">Kaj bi radi oblikovali?</label>
+            <textarea id="f-projekt" name="projekt" required placeholder="Na primer: logotip in vizitke za novo podjetje"></textarea>
+            <div class="row"><button class="pill pill--call" type="button" data-next>Naprej</button></div>
+          </div>
+          <div class="step">
+            <label for="f-ime">Kako vam je ime?</label>
+            <input id="f-ime" name="ime" type="text" required autocomplete="name" placeholder="Ime in podjetje">
+            <div class="row"><button class="pill pill--ghost" type="button" data-prev>Nazaj</button><button class="pill pill--call" type="button" data-next>Naprej</button></div>
+          </div>
+          <div class="step">
+            <label for="f-kontakt">Kam vam lahko odgovorim?</label>
+            <input id="f-kontakt" name="kontakt" type="text" required autocomplete="email" placeholder="E-pošta ali telefon">
+            <div class="row"><button class="pill pill--ghost" type="button" data-prev>Nazaj</button><button class="pill pill--call" type="submit">Pripravi sporočilo</button></div>
+          </div>
+          <div class="done">
+            <p class="lead">Hvala. Ker je to predogled, se sporočilo še ne pošilja samodejno. Odprite ga v svoji e-pošti in ga pošljite Katji:</p>
+            <div class="row"><a class="pill pill--call" data-mail href="mailto:katja@eline.si">Odpri e-pošto</a></div>
+          </div>
+          <p class="note">Vaše podatke uporabim samo za odgovor na povpraševanje.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>

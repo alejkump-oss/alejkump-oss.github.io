@@ -1,0 +1,170 @@
+---
+import Base from "../../../layouts/Base.astro";
+import fs from "node:fs";
+import path from "node:path";
+const base = "/p/eline/";
+// Besedila storitev: dobesedno z eline.si (8. 12. 2026).
+const services = [
+  { slug: "logotipi", t: "Logotipi", d: "Moderna in prepoznavna vizualna identiteta." },
+  { slug: "vizitke", t: "Vizitke", d: "Elegantne in profesionalne predstavitve podjetja." },
+  { slug: "tiskovine", t: "Tiskovine", d: "Letaki, plakati, katalogi, voščilnice, zloženke, zgibanke in ceniki." },
+  { slug: "reklamni-mediji", t: "Reklamni mediji", d: "Vizualne rešitve za moderne digitalne medije, reklamne oglase in transparente." },
+  { slug: "po-meri", t: "Oblikovanje po meri", d: "Knjige, avtografike, skratka vse tiskane in spletne medije." },
+];
+// Video iz Google Flow (brezplačni paket) se vključi samo, če datoteka obstaja ob gradnji.
+const hasVideo = fs.existsSync(path.resolve("public/p/eline/assets/video/tisk-1280.mp4"));
+---
+<Base title="ELINE, grafično oblikovanje · Katja Okorn, Kočevje" description="Logotipi, vizitke, tiskovine in reklamni mediji po meri. Katja Okorn, grafična oblikovalka z več kot 20 leti izkušenj. Opekarska ulica 9, Kočevje. 041 216 521." hero={true}>
+  <Fragment slot="head">
+    <style is:global>
+      /* Hero: plakat na steni ateljeja (MotionSites "peculiar-atelier", prirejeno) */
+      .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;
+        background:radial-gradient(120% 95% at 58% 38%,#eeedf0 0%,var(--paper) 46%,var(--paper-edge) 100%)}
+      .hero__cloth{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:none}
+      .hero__cloth.is-over{cursor:grab}.hero__cloth.is-held{cursor:grabbing}
+      .hero__still{position:absolute;left:40%;top:48.5%;width:min(56vw,78vh);aspect-ratio:1/1;object-fit:cover;transform:translate(-50%,-50%) rotate(4deg);box-shadow:-18px 40px 70px rgba(20,20,40,.22);z-index:0;display:none}
+      .no-cloth .hero__still{display:block}.no-cloth .hero__cloth{display:none}
+      /* Besedilo heroja: en blok (kicker + naslov + namig); desno od plakata, na telefonu spodaj levo */
+      .hero__copy{position:absolute;z-index:1;left:60%;right:var(--gutter);top:50%;transform:translateY(-50%);pointer-events:none}
+      .hero__kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);font-weight:500;margin-bottom:1.2em}
+      .hero__title{margin:0;font-size:var(--display);font-weight:500;line-height:.98;letter-spacing:-.055em;user-select:none}
+      .hero__title span{display:block;white-space:nowrap}
+      .hero__title .soft{color:var(--ink-soft)}
+      .hero__title em.s{font-size:1.14em}
+      .hero__hint{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft);margin-top:1.4em;transition:opacity .6s}
+      .hero__hint i{width:10px;height:10px;border-radius:50%;background:var(--mag);animation:pulse 1.6s ease-in-out infinite;flex:none}
+      .hero__hint .short{display:none}
+      @media (max-width:760px){.hero__hint .long{display:none}.hero__hint .short{display:inline}}
+      .was-grabbed .hero__hint{opacity:0}
+      .no-cloth .hero__hint{display:none}
+      @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+      @media (min-width:1100px) and (min-aspect-ratio:5/4){:root{--display:clamp(44px,min(6.2vw,11vh),118px)}}
+      @media (max-width:1099px),(max-aspect-ratio:5/4){
+        :root{--display:clamp(36px,min(9.5vw,7.5vh),120px)}
+        .hero__copy{left:var(--gutter);right:var(--gutter);top:auto;bottom:clamp(28px,5vh,60px);transform:none}
+        .hero__still{left:50%;top:40%;width:min(70vw,52vh)}
+      }
+      @media (max-width:760px){.hero{min-height:640px}.hero__copy{bottom:calc(84px + 14px)}.hero__hint{font-size:13px;max-width:52%}}
+      .hero__title span,.hero__kicker,.hero__hint{animation:rise .9s var(--ease) both}
+      .hero__title span:nth-child(2){animation-delay:.08s}
+      .hero__title span:nth-child(3){animation-delay:.16s}
+      @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+      html.calm .hero__title span,html.calm .hero__kicker,html.calm .hero__hint,html.calm .hero__hint i{animation:none}
+      /* Hero se prelije v naslednji odsek */
+      .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,var(--paper));pointer-events:none;z-index:0}
+      /* Izjava */
+      .quote{font-family:var(--serif);font-style:italic;font-size:clamp(30px,4.6vw,72px);line-height:1.08;letter-spacing:-.02em;max-width:22ch}
+      .quote b{font-family:var(--sans);font-style:normal;font-weight:500;font-size:clamp(14px,1.2vw,17px);letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:22px;color:var(--ink-soft)}
+      /* Trak storitev */
+      .marq{overflow:hidden;white-space:nowrap;border-top:0;padding:18px 0;color:var(--ink-soft);font-size:clamp(14px,1.4vw,18px);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+      .marq span{display:inline-block;padding-right:3em;animation:marq 38s linear infinite}
+      html.calm .marq span{animation:none}
+      @keyframes marq{to{transform:translateX(-50%)}}
+      /* O meni teaser */
+      .about .portrait{max-width:520px}
+      @media (max-width:899px){.about{padding-top:clamp(40px,6vw,72px)}}
+      .about .lead{margin-top:18px}
+      .about .arrow{margin-top:28px}
+      /* Barva 2. odseka iz plakata/stene: svetla; en temen blok je kontakt */
+    </style>
+  </Fragment>
+
+  <section class="hero" id="hero" aria-label="ELINE, grafično oblikovanje">
+    <canvas class="hero__cloth" id="cloth" role="img" tabindex="-1" data-print={base + "assets/img/poster.jpg"}
+      aria-label="Črn plakat z napisom eline, pripet na steno ateljeja. Primite ga in ga povlecite."></canvas>
+    <img class="hero__still" id="still" alt="" decoding="async" src={base + "assets/img/poster.jpg"} width="1024" height="1024">
+    <div class="hero__copy">
+      <p class="hero__kicker">Katja Okorn · Kočevje · 20+ let</p>
+      <h1 class="hero__title"><span>Vaša podoba,</span><span class="soft"><em class="s">oblikovana</em></span><span class="soft">po meri.</span></h1>
+      <p class="hero__hint" aria-hidden="true"><i></i><span class="long">Plakat lahko primete in povlečete.</span><span class="short">Povlecite plakat.</span></p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-izjava">
+    <h2 id="h-izjava" class="sr-only">Katja Okorn o svojem delu</h2>
+    <p class="quote" data-reveal>»Z izkušnjami, znanjem in zagnanostjo ustvarjam vizualne podobe po meri.«<b>Katja Okorn, grafična oblikovalka</b></p>
+    <div class="facts" data-reveal>
+      <div class="fact"><b>20<i>+</i></b><span>let izkušenj</span></div>
+      <div class="fact"><b>2014</b><span>samostojna od leta</span></div>
+      <div class="fact"><b>5</b><span>področij, od logotipa do tiska</span></div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><span>Logotipi · Vizitke · Tiskovine · Reklamni mediji · Oblikovanje po meri · Logotipi · Vizitke · Tiskovine · Reklamni mediji · Oblikovanje po meri · </span><span>Logotipi · Vizitke · Tiskovine · Reklamni mediji · Oblikovanje po meri · Logotipi · Vizitke · Tiskovine · Reklamni mediji · Oblikovanje po meri · </span></div>
+
+  <section class="wrap sec" aria-labelledby="h-storitve" style="padding-top:clamp(40px,6vw,80px)">
+    <p class="kicker">Kaj vam ponujam?</p>
+    <h2 id="h-storitve" class="h2" data-reveal>Od logotipa <em class="s">do tiska,</em> vse na enem mestu.</h2>
+    <ol class="svc" style="margin-top:clamp(28px,4vw,64px)">
+      {services.map((s, i) => (
+        <li data-reveal style={`transition-delay:${i * 60}ms`}>
+          <a href={base + "storitve/#" + s.slug}>
+            <span class="n">0{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p style="margin-top:clamp(28px,4vw,56px)"><a class="arrow mag" href={base + "kontakt/"}>Pošljite povpraševanje <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-dela" style="padding-top:0">
+    <p class="kicker">Izbrana dela</p>
+    <h2 id="h-dela" class="h2" data-reveal>Od vizitke do plakata, <em class="s">v merilu.</em></h2>
+    <figure class="works" data-reveal>
+      <span class="sheet vizitka"><b></b><i>Vizitka · 85×55 mm</i></span>
+      <span class="sheet a5"><b></b><i>Letak · A5</i></span>
+      <span class="sheet b2"><b></b><i>Plakat · B2</i></span>
+      <figcaption>Dopolnite: sem pridejo fotografije vaših logotipov, vizitk in tiskovin (6 do 9 slik). V predogledu so prikazani samo formati.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap sec about" aria-labelledby="h-omeni" style="background:var(--paper-2)">
+    <div class="grid2">
+      <figure class="portrait" data-reveal>
+        <img src={base + "assets/img/katja-okorn.jpg"} alt="Katja Okorn, grafična oblikovalka" width="666" height="998" loading="lazy" decoding="async">
+        <figcaption>Katja Okorn</figcaption>
+      </figure>
+      <div>
+        <p class="kicker">O meni</p>
+        <h2 id="h-omeni" class="h2" data-reveal>Projekte ustvarjam <em class="s">s strastjo</em> in ljubeznijo.</h2>
+        <p class="lead" data-reveal>Najbolj navdušena sem, ko se prebijam skozi nove izzive in tekom tega nabiram novo znanje. Oblikujem učinkovite in privlačne vizualno komunikacijske rešitve, prilagojene vsakemu podjetju posebej.</p>
+        <p data-reveal><a class="arrow" href={base + "o-meni/"}>Več o meni <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  {hasVideo && (
+    <section class="vid" aria-label="Tisk">
+      <video src={base + "assets/video/tisk-1280.mp4"} poster={base + "assets/video/tisk-poster.jpg"} muted playsinline loop autoplay preload="metadata" width="1280" height="720" data-bgvideo></video>
+      <span class="cap">Od zaslona do papirja</span>
+    </section>
+  )}
+
+  <section class="dark wrap sec" aria-labelledby="h-kontakt">
+    <p class="kicker">Imate idejo ali projekt?</p>
+    <h2 id="h-kontakt" class="h2" data-reveal>Stopite v stik z mano.</h2>
+    <a class="big-tel" href="tel:+38641216521" data-reveal>041 216 521</a>
+    <div class="contact-grid" data-reveal>
+      <div><b>E-pošta</b><a href="mailto:katja@eline.si">katja@eline.si</a></div>
+      <div><b>Atelje</b><address>Katja Okorn s.p.<br>Opekarska ulica 9<br>1330 Kočevje</address></div>
+      <div><b>Povpraševanje</b><a href={base + "kontakt/"}>Pošljite sporočilo →</a></div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script src={base + "assets/js/cloth.js"} defer></script>
+    <script is:inline>
+      // Storitve: na dotik (brez hover) se vrstica obarva, ko je na sredini zaslona.
+      (function(){
+        if (window.matchMedia && window.matchMedia("(hover: hover)").matches) return;
+        var rows = document.querySelectorAll(".svc li");
+        if (!("IntersectionObserver" in window) || !rows.length) return;
+        var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("in-view", e.isIntersecting); }); }, { rootMargin: "-42% 0px -42% 0px", threshold: 0 });
+        Array.prototype.forEach.call(rows, function(r){ io.observe(r); });
+      })();
+    </script>
+  </Fragment>
+</Base>
