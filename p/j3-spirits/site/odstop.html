@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odstop od pogodbe | J3 Spirits</title>
+<meta name="description" content="Odstop od pogodbe v 14 dneh brez navedbe razloga (ZVPot-1). Funkcija za odstop in obrazec.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/brand/j3-favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script src="js/agegate.js" defer></script>
+<script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
+<script src="js/i18n-en.js" defer></script>
+<script src="js/i18n.js" defer></script>
+
+</head>
+<body class="page is-ready">
+  <a class="skip" href="#main">Preskoči na vsebino</a>
+
+  <header class="nav nav--solid">
+    <a class="nav__logo" href="index.html" aria-label="J3 Spirits, domov">
+      <img src="assets/brand/j3-logo-white.png" alt="J3" width="545" height="376">
+    </a>
+    <nav class="nav__links" aria-label="Glavna navigacija">
+      <a href="trgovina.html">Trgovina</a>
+      <a href="trgovina.html#darila">Za podjetja</a>
+      <a href="o-j3.html">O J3</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="nav__cart" href="#" data-cart-open>Košarica <span class="nav__count" data-cart-count>0</span></a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Meni</button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <a href="trgovina.html">Trgovina</a>
+    <a href="trgovina.html#darila">Za podjetja</a>
+    <a href="o-j3.html">O J3</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#" data-cart-open>Košarica (<span data-cart-count>0</span>)</a>
+  </div>
+
+  <main id="main" class="legal">
+    <header class="lg-head">
+      <p class="crumbs"><a href="index.html">Domov</a><span aria-hidden="true">/</span>Odstop od pogodbe</p>
+      <h1>Odstop od pogodbe</h1>
+      <p class="lg-lede">Od pogodbe, sklenjene na daljavo, lahko kot potrošnik odstopite v 14 dneh od prevzema blaga, brez navedbe razloga (Zakon o varstvu potrošnikov, ZVPot-1). Velja tudi za alkoholne pijače.</p>
+      <p class="lg-date">Velja od 13. 12. 2026</p>
+    </header>
+    <div class="lg-wrap">
+      <nav class="lg-toc" aria-label="Vsebina"><p>Vsebina</p><ol><li><a href="#odstop"><span>01</span>Odstop s klikom</a></li><li><a href="#c2"><span>02</span>Kako poteka</a></li><li><a href="#c3"><span>03</span>Vračilo blaga in kupnine</a></li><li><a href="#c4"><span>04</span>Izjeme</a></li><li><a href="#c5"><span>05</span>Obrazec za odstop</a></li></ol></nav>
+      <div class="lg-body">
+      <section class="lg-sec wd" id="odstop">
+        <h2><span>01</span>Odstop s klikom</h2>
+        <p>Funkcija za odstop je vedno na voljo na tej strani in v nogi vsake strani (ZVPot-1A, 138.a člen).</p>
+        <div class="wd__box" data-step="start">
+          <button class="btn btn--solid wd__open" type="button" id="wd-open"><span>Kliknite tukaj za odstop od pogodbe</span></button>
+        </div>
+        <form class="wd__form or-form" id="wd-form" hidden novalidate aria-label="Odstop od pogodbe">
+          <div class="or-grid">
+            <label class="fld"><span>Številka naročila <em>(če jo imate)</em></span><input name="order" placeholder="J3-2612-1234" autocomplete="off"></label>
+            <label class="fld"><span>Datum prevzema blaga</span><input name="received" type="date" required></label>
+            <label class="fld fld--full"><span>Ime in priimek</span><input name="name" autocomplete="name" required></label>
+            <label class="fld"><span>E-pošta za potrdilo</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="fld"><span>Telefon <em>(neobvezno)</em></span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="fld fld--full"><span>Naslov</span><input name="address" autocomplete="street-address" required></label>
+            <label class="fld fld--full"><span>Izdelki, od katerih odstopate</span><textarea name="items" rows="3" required placeholder="Npr. 1 × J3GIN Classic 0,7 L"></textarea></label>
+            <label class="fld fld--full"><span>Razlog <em>(neobvezno, ni ga treba navesti)</em></span><input name="reason"></label>
+          </div>
+          <p class="or-error" id="wd-error" role="alert" hidden></p>
+          <button class="btn btn--solid or-submit" type="submit"><span>Potrdi odstop od pogodbe</span></button>
+          <p class="or-fine">S potrditvijo nam sporočate odstop od pogodbe. Prejem odstopa vam takoj potrdimo na vpisani e-naslov.</p>
+        </form>
+        <div class="wd__done" id="wd-done" hidden tabindex="-1">
+          <p class="eyebrow">Prejeto</p>
+          <h3>Odstop od pogodbe je sporočen.</h3>
+          <p class="or-done__num">Številka odstopa <strong id="wd-num"></strong></p>
+          <p>Potrdilo o prejemu odstopa prejmete na e-pošto. Blago vrnite v 14 dneh od tega sporočila; kupnino vrnemo najkasneje v 14 dneh od prejema odstopa (lahko zadržimo do prejema blaga ali dokazila o odpremi).</p>
+          <div class="or-done__actions">
+            <a class="btn" id="wd-mail" href="#"><span>Pošlji po e-pošti</span></a>
+            <button class="link" type="button" id="wd-again">Nov odstop</button>
+          </div>
+          <p class="or-fine">Predstavitvena različica: odstop se ne pošlje samodejno. Gumb zgoraj odpre e-pošto z vsemi podatki za <a href="mailto:info@j3spirits.com">info@j3spirits.com</a>.</p>
+        </div>
+      </section>
+      <section class="lg-sec" id="c2">
+        <h2><span>02</span>Kako poteka</h2>
+        <p>Odstop lahko sporočite s funkcijo zgoraj, z obrazcem spodaj ali s katero koli nedvoumno izjavo na <a href="mailto:info@j3spirits.com">info@j3spirits.com</a> ali po pošti na naslov prodajalca. Rok 14 dni začne teči z dnem, ko vi ali oseba, ki ste jo določili, prevzamete blago. Šteje se, da je odstop pravočasen, če ga pošljete pred iztekom roka.</p>
+      </section>
+      <section class="lg-sec" id="c3">
+        <h2><span>03</span>Vračilo blaga in kupnine</h2>
+        <p>Blago vrnite nepoškodovano in v nespremenjeni količini najkasneje v 14 dneh od sporočila o odstopu, na naslov prodajalca: JAKŠIČ CENTER d.o.o., Pot čez gmajno 109, 1000 Ljubljana, ali ga vrnete osebno v Ljubljani. Neposredne stroške vračila krije potrošnik. Vsa prejeta plačila vrnemo najkasneje v 14 dneh od prejema odstopa, z enakim plačilnim sredstvom, kot ste ga uporabili, razen če izrecno zahtevate drugače. Vračilo lahko zadržimo do prejema vrnjenega blaga ali dokazila, da ste ga poslali. Odgovarjate le za zmanjšanje vrednosti blaga, ki je posledica ravnanja, ki ni nujno potrebno za ugotovitev njegove narave, lastnosti in delovanja.</p>
+      </section>
+      <section class="lg-sec" id="c4">
+        <h2><span>04</span>Izjeme</h2>
+        <p>Pravice do odstopa ni pri blagu, izdelanem po vaših natančnih navodilih ali prilagojenem vašim potrebam, na primer pri leseni škatli s tiskom vašega logotipa ali grafike (ZVPot-1, 135. člen). Na to vas opozorimo pred oddajo takega naročila.</p>
+      </section>
+      <section class="lg-sec" id="c5">
+        <h2><span>05</span>Obrazec za odstop</h2>
+        <p>Če ne želite uporabiti funkcije zgoraj, lahko izpolnite ta obrazec in ga pošljete na <a href="mailto:info@j3spirits.com">info@j3spirits.com</a> ali po pošti.</p>
+        <pre class="wd__model">Prodajalec: JAKŠIČ CENTER d.o.o., Pot čez gmajno 109, 1000 Ljubljana, info@j3spirits.com
+
+Obveščam vas, da odstopam od pogodbe za nakup naslednjega blaga:
+...................................................................
+Naročeno dne: ..............   Prejeto dne: ..............
+Ime in priimek potrošnika: ........................................
+Naslov potrošnika: ................................................
+Podpis potrošnika (samo pri obrazcu na papirju): ..................
+Datum: ..............</pre>
+      </section>
+        <p class="lg-note">Besedilo je pripravljeno za novo spletno mesto J3 Spirits po ZVPot-1 in ZVPot-1A (138.a člen velja od 13. 12. 2026). Pred objavo ga mora pregledati J3 oziroma pravni svetovalec; naslov za vračilo in nosilca stroškov vračila potrdi J3 (ZA-POTRDITEV.md).</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__top">
+      <a class="foot__logo" href="index.html"><img src="assets/brand/j3-logo-white.png" alt="J3 Spirits" width="545" height="376"></a>
+      <p class="foot__claim">Gin, viljamovka in zeliščni likerji<br>iz Ljubljane, od leta 2018.</p>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <h3>Trgovina</h3>
+        <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+      </div>
+      <div>
+        <h3>Prodajalec</h3>
+        <p>JAKŠIČ CENTER d.o.o.<br>Pot čez gmajno 109<br>1000 Ljubljana<br>Matična št. 5385083000<br>ID za DDV SI74959883</p>
+      </div>
+      <div id="kontakt">
+        <h3>Kontakt</h3>
+        <a href="mailto:info@j3spirits.com">info@j3spirits.com</a><a href="tel:+38631564271">031 564 271</a>
+      </div>
+      <div>
+        <h3>Pravno</h3>
+        <a href="pogoji.html">Splošni pogoji</a><a href="odstop.html">Odstop od pogodbe</a><a href="zasebnost.html">Varstvo osebnih podatkov</a><a href="pravno-obvestilo.html">Pravno obvestilo</a>
+      </div>
+    </div>
+    <p class="foot__cond">Prodaja samo polnoletnim, z osebnim dokumentom ob prevzemu · Dostava samo v Sloveniji · Naročila potrdimo med 7. in 21. uro · Cene vključujejo DDV</p>
+    <div class="foot__bottom">
+      <p>Minister za zdravje opozarja: Uživanje alkohola lahko škoduje zdravju! Prodaja alkoholnih pijač osebam, mlajšim od 18 let, je prepovedana.</p>
+      <p>© 2026 J3 Spirits</p>
+    </div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <script type="module" src="js/cart.js"></script>
+  <script src="js/withdraw.js" defer></script>
+  <script src="js/menu.js"></script>
+<script src="js/enquiry.js" defer></script>
+<script src="js/version-switch.js" data-to="site-bozic" data-sl="❄ Božična verzija" data-en="❄ Christmas version" defer></script>
+</body>
+</html>

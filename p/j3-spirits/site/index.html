@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J3 Spirits | Gin, viljamovka in zeliščni likerji iz Ljubljane</title>
+<meta name="description" content="J3 Spirits, JAKŠIČ CENTER d.o.o., Ljubljana: J3GIN Classic, Ruby, Azure in Amber, J3 Viljamovka, medeni in zeliščni likerji. Spletna trgovina za polnoletne, dostava v Sloveniji.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/brand/j3-favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script src="js/agegate.js" defer></script>
+<script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
+<script src="js/i18n-en.js" defer></script>
+<script src="js/i18n.js" defer></script>
+
+</head>
+<body class="home sh-g">
+  <a class="skip" href="#main">Preskoči na vsebino</a>
+
+  <header class="nav" data-reveal style="--d:1.6s">
+    <a class="nav__logo" href="#" aria-label="J3 Spirits, domov">
+      <img src="assets/brand/j3-logo-white.png" alt="J3" width="545" height="376">
+    </a>
+    <nav class="nav__links" aria-label="Glavna navigacija">
+      <a href="trgovina.html">Trgovina</a>
+      <a href="trgovina.html#darila">Za podjetja</a>
+      <a href="o-j3.html">O J3</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="nav__cart" href="#" data-cart-open>Košarica <span class="nav__count" data-cart-count>0</span></a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Meni</button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <a href="trgovina.html">Trgovina</a>
+    <a href="trgovina.html#darila">Za podjetja</a>
+    <a href="o-j3.html">O J3</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#" data-cart-open>Košarica (<span data-cart-count>0</span>)</a>
+  </div>
+
+  <main id="main">
+    <section class="hero" aria-label="J3GIN">
+      <div class="hero__stage" id="stage" aria-hidden="true"></div>
+      <img class="hero__fallback" src="assets/img/fallback.webp" alt="" aria-hidden="true">
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <!-- Hero copy = label facts of the shown gin (ZZUZIS 15: no slogans for drinks above 15 % vol.) -->
+      <div class="hero__copy" data-hero-copy>
+        <h1 class="hero__title">
+          <span class="line"><span data-reveal style="--d:1.25s">J3GIN</span></span>
+          <span class="line"><span data-reveal style="--d:1.38s"><span class="swap" id="gin-word">Classic</span></span></span>
+        </h1>
+        <p class="hero__lede" data-reveal style="--d:1.6s"><span class="swap" id="gin-lede">Klasični gin · 40 % vol. · 0,7 L · Slovenski proizvod</span></p>
+        <div class="hero__actions" data-reveal style="--d:1.75s">
+          <a class="btn" href="trgovina.html"><span>V trgovino</span></a>
+          <a class="link" id="gin-open" href="izdelek.html?p=classic">Podatki o izdelku</a>
+        </div>
+      </div>
+
+      <aside class="hero__specs" data-reveal style="--d:1.85s" aria-label="Podatki o izdelku">
+        <p class="hero__product">J3GIN <span class="swap" id="gin-name">Classic</span></p>
+        <dl>
+          <div><dt>Vrsta</dt><dd class="swap" id="gin-kind">Klasični gin</dd></div>
+          <div><dt>Alkohol</dt><dd>40 % vol.</dd></div>
+          <div><dt>Volumen</dt><dd>0,7 L</dd></div>
+          <div><dt>Poreklo</dt><dd>Slovenski proizvod</dd></div>
+        </dl>
+        <div class="hero__buy">
+          <span class="hero__price">29,90 €</span>
+          <a class="link" href="#" data-add="j3gin-classic" id="gin-add">V košarico</a>
+        </div>
+      </aside>
+
+      <div class="hero__foot" data-reveal style="--d:2.1s">
+        <p class="hero__legal">Minister za zdravje opozarja: Uživanje alkohola lahko škoduje zdravju!</p>
+        <div class="hero__center">
+          <p class="hero__hint" id="hint"><span aria-hidden="true">←</span> Povleci za vrtenje <span aria-hidden="true">→</span></p>
+          <div class="gins" role="tablist" aria-label="Izberi gin">
+            <button role="tab" data-gin="classic" aria-selected="true" style="--c:#cdb695"><i></i>Classic</button>
+            <button role="tab" data-gin="ruby" aria-selected="false" style="--c:#e0407e"><i></i>Ruby</button>
+            <button role="tab" data-gin="azure" aria-selected="false" style="--c:#6f5cff"><i></i>Azure</button>
+            <button role="tab" data-gin="amber" aria-selected="false" style="--c:#f2b200"><i></i>Amber</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ below the hero ============ -->
+    <section class="hm-cond" aria-label="Pogoji prodaje" data-rv>
+      <ul>
+        <li>Prodaja samo polnoletnim; ob prevzemu ali dostavi preverimo osebni dokument</li>
+        <li>Dostava samo v Sloveniji ali prevzem v Ljubljani</li>
+        <li>Naročila potrdimo ročno, vsak dan med 7. in 21. uro</li>
+        <li>Cene vključujejo DDV · odstop od pogodbe v 14 dneh</li>
+      </ul>
+    </section>
+
+    <section class="hm-intro" id="zgodba" data-rv>
+      <p class="eyebrow">J3 Spirits · Ljubljana</p>
+      <h2>Gin, viljamovka<br>in zeliščni likerji.</h2>
+      <p class="ab-lede">J3 je blagovna znamka podjetja JAKŠIČ CENTER d.o.o. iz Ljubljane. Pod njo od leta 2018 nastajajo štirje gini, viljamovka, medeni liker in dva zeliščna likerja.</p>
+      <ul class="ab-facts">
+        <li><strong>2018</strong><span>od leta</span></li>
+        <li><strong>Ljubljana</strong><span>sedež</span></li>
+        <li><strong>17</strong><span>izdelkov</span></li>
+        <li><strong>4</strong><span>gini</span></li>
+      </ul>
+      <a class="link" href="o-j3.html">O podjetju</a>
+    </section>
+
+    <section class="hm-sec" id="ponudba">
+      <header class="hm-head" data-rv>
+        <div><p class="eyebrow">Ponudba</p><h2>Viljamovka in likerji.</h2></div>
+        <a class="link" href="trgovina.html">Vsa ponudba</a>
+      </header>
+      <div class="g-grid" id="hm-more"></div>
+    </section>
+
+    <section class="hm-sec" id="darila">
+      <header class="hm-head" data-rv>
+        <div><p class="eyebrow">Darilni paketi</p><h2>Kompleti in lesena škatla.</h2></div>
+        <a class="link" href="trgovina.html#darila">Vsi paketi</a>
+      </header>
+      <div class="g-grid hm-gifts" id="hm-gifts"></div>
+      <div class="hm-b2b" data-rv>
+        <p><span>Za podjetja</span>Naročila za podjetja z računom R1 in tisk logotipa na leseno škatlo. Pišite nam za ponudbo.</p>
+        <a class="btn" href="mailto:info@j3spirits.com?subject=Poslovna%20darila"><span>Povpraševanje</span></a>
+      </div>
+    </section>
+
+    <section class="ab-bar hm-bar" data-rv>
+      <figure class="ab-bar__photo"><img src="assets/life/mobilni-bar.webp" alt="Stojnica J3 z barmanom na trgu v Ljubljani" width="1300" height="1733" loading="lazy"></figure>
+      <div class="ab-bar__text">
+        <p class="eyebrow">Mobilna piksna</p>
+        <h2>Mobilni bar J3<br>na vašem dogodku.</h2>
+        <p>Storitev za poslovne in zasebne dogodke, samo za polnoletne goste. Termin, obseg in ceno dogovorimo po povpraševanju.</p>
+        <div class="ab-actions">
+          <a class="btn" href="mailto:info@j3spirits.com?subject=Mobilna%20piksna"><span>Povpraševanje</span></a>
+          <a class="link" href="o-j3.html">O podjetju</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__top">
+      <a class="foot__logo" href="index.html"><img src="assets/brand/j3-logo-white.png" alt="J3 Spirits" width="545" height="376"></a>
+      <p class="foot__claim">Gin, viljamovka in zeliščni likerji<br>iz Ljubljane, od leta 2018.</p>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <h3>Trgovina</h3>
+        <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+      </div>
+      <div>
+        <h3>Prodajalec</h3>
+        <p>JAKŠIČ CENTER d.o.o.<br>Pot čez gmajno 109<br>1000 Ljubljana<br>Matična št. 5385083000<br>ID za DDV SI74959883</p>
+      </div>
+      <div id="kontakt">
+        <h3>Kontakt</h3>
+        <a href="mailto:info@j3spirits.com">info@j3spirits.com</a><a href="tel:+38631564271">031 564 271</a>
+      </div>
+      <div>
+        <h3>Pravno</h3>
+        <a href="pogoji.html">Splošni pogoji</a><a href="odstop.html">Odstop od pogodbe</a><a href="zasebnost.html">Varstvo osebnih podatkov</a><a href="pravno-obvestilo.html">Pravno obvestilo</a>
+      </div>
+    </div>
+    <p class="foot__cond">Prodaja samo polnoletnim, z osebnim dokumentom ob prevzemu · Dostava samo v Sloveniji · Naročila potrdimo med 7. in 21. uro · Cene vključujejo DDV</p>
+    <div class="foot__bottom">
+      <p>Minister za zdravje opozarja: Uživanje alkohola lahko škoduje zdravju! Prodaja alkoholnih pijač osebam, mlajšim od 18 let, je prepovedana.</p>
+      <p>© 2026 J3 Spirits</p>
+    </div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="js/hero.js"></script>
+<script type="module" src="js/cart.js"></script>
+<script type="module" src="js/hero-ui.js"></script>
+<script type="module" src="js/home.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/enquiry.js" defer></script>
+<script src="js/version-switch.js" data-to="site-bozic" data-sl="❄ Božična verzija" data-en="❄ Christmas version" defer></script>
+</body>
+</html>

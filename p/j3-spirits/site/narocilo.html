@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naročilo | J3 Spirits</title>
+<meta name="description" content="Oddaja naročila J3 Spirits. Naročila potrdimo med 7. in 21. uro, dostava samo v Sloveniji, prodaja samo polnoletnim.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/brand/j3-favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script src="js/agegate.js" defer></script>
+<script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
+<script src="js/i18n-en.js" defer></script>
+<script src="js/i18n.js" defer></script>
+
+</head>
+<body class="page is-ready sh-g">
+  <a class="skip" href="#main">Preskoči na vsebino</a>
+
+  <header class="nav nav--solid">
+    <a class="nav__logo" href="index.html" aria-label="J3 Spirits, domov">
+      <img src="assets/brand/j3-logo-white.png" alt="J3" width="545" height="376">
+    </a>
+    <nav class="nav__links" aria-label="Glavna navigacija">
+      <a href="trgovina.html">Trgovina</a>
+      <a href="trgovina.html#darila">Za podjetja</a>
+      <a href="o-j3.html">O J3</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="nav__cart" href="#" data-cart-open>Košarica <span class="nav__count" data-cart-count>0</span></a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="menu">Meni</button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <a href="trgovina.html">Trgovina</a>
+    <a href="trgovina.html#darila">Za podjetja</a>
+    <a href="o-j3.html">O J3</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#" data-cart-open>Košarica (<span data-cart-count>0</span>)</a>
+  </div>
+
+  <main id="main" class="order">
+    <header class="or-head">
+      <p class="crumbs"><a href="index.html">Domov</a><span aria-hidden="true">/</span><a href="trgovina.html">Trgovina</a><span aria-hidden="true">/</span>Naročilo</p>
+      <h1>Naročilo</h1>
+      <ol class="or-steps" aria-label="Koraki">
+        <li class="is-done"><span>01</span>Košarica</li>
+        <li class="is-on"><span>02</span>Podatki</li>
+        <li><span>03</span>Potrditev</li>
+      </ol>
+    </header>
+
+    <div class="or-wrap" id="or-wrap">
+      <form class="or-form" id="or-form" novalidate>
+        <aside class="or-rules" aria-label="Pogoji prodaje">
+          <p class="or-rules__title">Preden naročite</p>
+          <ul>
+            <li>Izdelki vsebujejo alkohol. Prodaja in izročitev samo osebam, starim 18 let ali več; ob prevzemu ali dostavi preverimo osebni dokument.</li>
+            <li>Dostava samo v Sloveniji ali osebni prevzem v Ljubljani.</li>
+            <li>Naročila potrdimo ročno, vsak dan med 7. in 21. uro. Pogodba je sklenjena, ko J3 naročilo potrdi.</li>
+            <li>Plačilo s kartico, Apple Pay ali Flik po potrditvi. Cene vključujejo DDV.</li>
+          </ul>
+        </aside>
+
+        <fieldset>
+          <legend><span>01</span>Kontaktni podatki</legend>
+          <div class="or-grid">
+            <label class="fld fld--full"><span>Ime in priimek</span><input name="name" autocomplete="name" required></label>
+            <label class="fld"><span>E-pošta</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="fld"><span>Telefon</span><input name="phone" type="tel" autocomplete="tel" required placeholder="031 234 567"></label>
+            <label class="fld fld--full"><span>Podjetje <em>(neobvezno, za račun R1)</em></span><input name="company" autocomplete="organization"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span>Prevzem ali dostava</legend>
+          <div class="or-choice" role="radiogroup">
+            <label class="opt"><input type="radio" name="delivery" value="pickup" checked><span class="opt__box"><strong>Osebni prevzem</strong><small>Ljubljana · brezplačno · termin dogovorimo ob potrditvi</small></span></label>
+            <label class="opt"><input type="radio" name="delivery" value="delivery"><span class="opt__box"><strong>Dostava</strong><small>Samo v Sloveniji · strošek dostave sporočimo pred potrditvijo</small></span></label>
+          </div>
+          <div class="or-grid or-address" id="or-address" hidden>
+            <label class="fld fld--full"><span>Ulica in hišna številka</span><input name="street" autocomplete="street-address"></label>
+            <label class="fld"><span>Poštna številka</span><input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="1000"></label>
+            <label class="fld"><span>Kraj</span><input name="city" autocomplete="address-level2"></label>
+          </div>
+          <div class="or-grid">
+            <label class="fld"><span>Želeni datum <em>(neobvezno)</em></span><input name="date" type="date"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span>Plačilo</legend>
+          <div class="or-pay" role="radiogroup" aria-label="Način plačila">
+            <label class="opt opt--pay"><input type="radio" name="payment" value="card" checked><span class="opt__box"><strong>Kartica</strong><small>Visa, Mastercard, Diners · varno plačilo na strani banke</small><i class="pay-ico pay-ico--card" aria-hidden="true"></i></span></label>
+            <label class="opt opt--pay"><input type="radio" name="payment" value="applepay"><span class="opt__box"><strong>Apple Pay</strong><small>Plačilo z iPhonom ali Macom</small><i class="pay-ico pay-ico--apple" aria-hidden="true"></i></span></label>
+            <label class="opt opt--pay"><input type="radio" name="payment" value="flik"><span class="opt__box"><strong>Flik</strong><small>Takojšnje plačilo z mobitelom</small><i class="pay-ico pay-ico--flik" aria-hidden="true"></i></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>04</span>Sporočilo</legend>
+          <label class="fld fld--full"><span>Opomba <em>(neobvezno)</em></span><textarea name="note" rows="4" placeholder="Npr. račun na podjetje, čas klica …"></textarea></label>
+        </fieldset>
+
+        <div class="or-checks">
+          <label class="chk"><input type="checkbox" name="adult" required><span>Potrjujem, da sem star/-a 18 let ali več in da bo blago prevzela polnoletna oseba z osebnim dokumentom.</span></label>
+          <label class="chk"><input type="checkbox" name="terms" required><span>Seznanjen/-a sem s <a href="pogoji.html" target="_blank">splošnimi pogoji</a>, <a href="pogoji.html#c7" target="_blank">pravico do odstopa v 14 dneh</a> in <a href="zasebnost.html" target="_blank">varstvom osebnih podatkov</a>.</span></label>
+        </div>
+        <p class="or-night" id="or-night" role="status" hidden>Trenutno je med 21. in 7. uro. Naročilo lahko oddate, J3 pa ga bo potrdil po 7. uri.</p>
+        <p class="or-error" id="or-error" role="alert" hidden></p>
+        <button class="btn btn--solid or-submit" type="submit"><span>Naročilo z obveznostjo plačila</span></button>
+        <p class="or-fine">Z gumbom oddate naročilo z obveznostjo plačila. J3 vas pokliče ali vam piše med 7. in 21. uro, potrdi razpoložljivost in strošek morebitne dostave ter vam pošlje potrdilo na e-pošto. Plačilo opravite po potrditvi.</p>
+      </form>
+
+      <aside class="or-sum" aria-label="Povzetek naročila">
+        <div class="or-sum__in">
+          <div class="or-sum__head"><h2>Povzetek</h2><button class="link" type="button" data-cart-open>Uredi</button></div>
+          <ul class="or-lines" id="or-lines"></ul>
+          <div class="or-total"><span>Skupaj z DDV</span><strong id="or-total"></strong></div>
+          <p class="or-note">Cene vključujejo DDV. Osebni prevzem je brezplačen; strošek dostave sporočimo pred potrditvijo naročila.</p>
+          <ul class="drawer__promise">
+            <li>Naročila potrdimo ročno, vsak dan med 7. in 21. uro</li>
+            <li>Dostava samo v Sloveniji, izročitev samo polnoletnim z osebnim dokumentom</li>
+            <li>Odstop od pogodbe v 14 dneh brez navedbe razloga</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="or-empty" id="or-empty" hidden>
+      <img src="assets/brand/j3-logo-gold.png" alt="" width="545" height="376">
+      <h2>Vaša košarica je prazna.</h2>
+      <p>Najprej dodajte izdelke v košarico.</p>
+      <a class="btn" href="trgovina.html"><span>V trgovino</span></a>
+    </section>
+
+    <section class="or-done" id="or-done" hidden tabindex="-1">
+      <p class="eyebrow">Hvala</p>
+      <h2>Naročilo je oddano.</h2>
+      <p class="or-done__num">Številka naročila <strong id="or-num"></strong></p>
+      <p class="or-done__lede">J3 vas pokliče ali vam piše med 7. in 21. uro, potrdi naročilo ter dogovori plačilo in prevzem ali dostavo. Potrdilo o naročilu prejmete na e-pošto.</p>
+      <ul class="or-lines or-lines--done" id="or-done-lines"></ul>
+      <div class="or-total"><span>Skupaj z DDV</span><strong id="or-done-total"></strong></div>
+      <div class="or-done__actions">
+        <a class="btn" id="or-mail" href="#"><span>Pošlji po e-pošti</span></a>
+        <a class="link" href="trgovina.html">Nazaj v trgovino</a>
+      </div>
+      <p class="or-fine">Od pogodbe lahko odstopite v 14 dneh od prevzema: <a href="odstop.html">kliknite tukaj za odstop od pogodbe</a>.</p>
+      <p class="or-fine">Predstavitvena različica: naročilo se ne pošlje samodejno. Gumb zgoraj odpre e-pošto z vsemi podatki za <a href="mailto:info@j3spirits.com">info@j3spirits.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__top">
+      <a class="foot__logo" href="index.html"><img src="assets/brand/j3-logo-white.png" alt="J3 Spirits" width="545" height="376"></a>
+      <p class="foot__claim">Gin, viljamovka in zeliščni likerji<br>iz Ljubljane, od leta 2018.</p>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <h3>Trgovina</h3>
+        <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+      </div>
+      <div>
+        <h3>Prodajalec</h3>
+        <p>JAKŠIČ CENTER d.o.o.<br>Pot čez gmajno 109<br>1000 Ljubljana<br>Matična št. 5385083000<br>ID za DDV SI74959883</p>
+      </div>
+      <div id="kontakt">
+        <h3>Kontakt</h3>
+        <a href="mailto:info@j3spirits.com">info@j3spirits.com</a><a href="tel:+38631564271">031 564 271</a>
+      </div>
+      <div>
+        <h3>Pravno</h3>
+        <a href="pogoji.html">Splošni pogoji</a><a href="odstop.html">Odstop od pogodbe</a><a href="zasebnost.html">Varstvo osebnih podatkov</a><a href="pravno-obvestilo.html">Pravno obvestilo</a>
+      </div>
+    </div>
+    <p class="foot__cond">Prodaja samo polnoletnim, z osebnim dokumentom ob prevzemu · Dostava samo v Sloveniji · Naročila potrdimo med 7. in 21. uro · Cene vključujejo DDV</p>
+    <div class="foot__bottom">
+      <p>Minister za zdravje opozarja: Uživanje alkohola lahko škoduje zdravju! Prodaja alkoholnih pijač osebam, mlajšim od 18 let, je prepovedana.</p>
+      <p>© 2026 J3 Spirits</p>
+    </div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <script type="module" src="js/order.js"></script>
+  <script src="js/menu.js"></script>
+<script src="js/enquiry.js" defer></script>
+<script src="js/version-switch.js" data-to="site-bozic" data-sl="❄ Božična verzija" data-en="❄ Christmas version" defer></script>
+</body>
+</html>
