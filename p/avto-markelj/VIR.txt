@@ -1,0 +1,66 @@
+VIR.txt — Avto Markelj, avtoservis in trgovina, Brezje; predogled (AK agencija, 14. 12. 2026)
+
+ARHETIP: katalog (svetel papir, "police" storitev kot ploščice, trgovina + servis).
+Fonti: Bricolage Grotesque (naslovi), Source Sans 3 (besedilo). Paleta iz njihove table
+B.H.S.: modra + oranžna na toplem papirju. Drugačen od Avtoservis Stojan (temen navy,
+Sora/IBM Plex/DM Mono, mono readout), Mrak Mikoza (Young Serif + Figtree, vijolična) in
+Gostilna Jordana (Fraunces + Karla).
+
+DEJSTVA IN VIRI
+- Pravno ime: AVTO MARKELJ AVTOSERVIS IN TRGOVINA SABINA MARKELJ, s.p., Brezje 78a,
+  4243 Brezje; matična 1251422000, DŠ SI53891791, vpis 1. 8. 1998, 2 zaposlena;
+  dejavnosti v TIS/bizi: "Avtoservis; Vlečna služba; Vulkanizerstvo": bizi.si/SABINA-MARKELJ-S-P/,
+  pirs.si (prebrano 14. 12. 2026).
+- Telefoni: 041 324 971 (Google profil, vrata trgovine, TIS), 041 639 543 (bizi, TIS, Facebook,
+  vrata trgovine), 04 530 93 40 (MojObrtnik, odpiralnicasi.com). Glavna na strani: 041 324 971,
+  ker je javna na Googlovem profilu; 041 639 543 kot "druga številka" (čigava je, ne vemo).
+- E-pošta avtomarkelj@siol.net: bizi, TIS, Facebook, MojObrtnik.
+- Google ocena 4,9 / 62 mnenj: Google Zemljevidi, profil "Avto Markelj Avtoservis In Trgovina
+  Sabina Markelj S.P.", 46.3289655, 14.2276716, kategorija "Prodajalna avtomehanične opreme"
+  (14. 12. 2026). Naše beležke so imele 61.
+- Delovni čas pon–pet 9–17, sob/ned zaprto: Google Zemljevidi + MojObrtnik (14. 12. 2026).
+  POZOR: na vratih trgovine piše "ponedeljek–petek 9.00–18.00" (fotografija na Googlu) ->
+  DOPOLNI LASTNICA. MojObrtnik: "Avtovleka non-stop" in sobote 1 in 2 v novembru 9–17;
+  na strani previdno: "avtovleka tudi izven delovnega časa: pokličite".
+- Vizitka Google: predhodne najave priporočljive; debetne/kreditne kartice, NFC; parkirišče
+  in vhod dostopna na invalidskem vozičku.
+- Slogan "Vse za vaš avto na enem mestu": Facebook stran B.H.S Avto Markelj (@avtomarkelj,
+  229 sledilcev, opis "Vse za vaš avto na enem mestu. Trgovina z avtomobilskimi deli") in
+  MojObrtnik ("Slogan podjetja se glasi: VSE ZA VAŠ AVTO NA ENEM MESTU!").
+- "Več kot 40 let", družinsko podjetje, začetek s kmetijsko mehanizacijo, kasneje kleparstvo,
+  avtovleka, vulkanizerstvo, prodaja rezervnih delov, s partnerji ličarstvo, avtoelektrika,
+  optika, registracija; brezplačno nadomestno vozilo pri večjih popravilih, brezplačno
+  shranjevanje pnevmatik, garancija, obroki: lastni opis podjetja na mojobrtnik.com/spots/
+  avto-markelj-...-63d1a52b2b (prebrano 14. 12. 2026). Na strani je "brezplačno" omiljeno v
+  "po dogovoru", ker opis ni datiran. Prodaja vozil Proton iz opisa ni prenesena (zastarelo).
+- Tabla pred delavnico (fotografija na Googlu, 2048x1536): "B.H.S. HITRI SERVIS MARKELJ:
+  menjava olja, filtrov; servis zavor; izpušni sistemi; pnevmatike, platišča; akumulatorji;
+  trgovina". Vrata trgovine: "TRGOVINA Z AVTODELI, VHOD", kartice Mastercard/Maestro/Visa.
+- Teme iz mnenj (parafrazirane): avtovleka + nadomestno vozilo (2x), hitro priskočijo na pomoč,
+  vse na enem mestu, konkurenčen/ugodno, prijazni in strokovni, "kot rečeno, tako storjeno".
+  Eno mnenje omenja, da včasih traja dlje.
+- Stara domena avtomarkelj-bhs.si: DNS ne obstaja (preverjeno 14. 12. 2026); Wayback ni dosegljiv.
+- Lastnica Sabina Markelj (TIS, bizi); Tone Markelj objavlja na Facebooku (deljene objave).
+
+ČESAR NI (zato ni na strani): cen, konkretnih znamk gum/olj, točnega leta začetka (40 let je
+njihova navedba brez letnice), fotografij ekipe.
+
+FOTOGRAFIJE (vse javne, nobena ne kaže prepoznavne osebe ali berljive tablice)
+- media/foto/hisa.jpg, hisa-900.jpg: pročelje delavnice s tablo B.H.S., fotografija
+  uporabnika na Googlovem profilu, izvirnik 2048x1536, spodnji rob z vozilom obrezan.
+  Navedba: "foto: Google Zemljevidi". Enak motiv ima podjetje tudi na Facebooku (manjša slika).
+- media/foto/tabla.jpg: steber s tablo B.H.S. proti nebu, Google (uporabnik), izrez 1000x1000.
+- media/foto/delavnica.jpg: vozilo na dvigalu, Google (uporabnik), 1352x2400 -> 1000 px.
+- media/foto/vhod.jpg: vrata trgovine z napisi, Google (uporabnik), izrez zgornjega dela.
+- media/foto/gume-1.jpg, gume-2.jpg: zaloga pnevmatik, OBJAVA PODJETJA na Facebooku
+  (B.H.S Avto Markelj, 31. 3. 2015); zajem zaslona ~806x604 -> Real-ESRGAN x4 -> 1400 px.
+  Navedba: "foto: Facebook B.H.S Avto Markelj".
+- media/foto/trgovina-2014.jpg: trgovina z modrim stebrom in rdečo streho, OBJAVA PODJETJA
+  na Facebooku (25. 10. 2014); zajem 538x402 -> Real-ESRGAN x4 -> 1200 px.
+- Zavrnjeno: fotografije z berljivimi tablicami in parkiranimi vozili strank, vrata z odsevom
+  fotografa, promocijski letaki (Falken), posnetek vzmeti/dela.
+- Brez AI slik. Zemljevid: Google embed šele ob kliku; pot na prave koordinate.
+
+DOPOLNI LASTNICA: delovni čas (17 ali 18), katera številka je za avtovleko, aktualnost
+"brezplačno nadomestno vozilo / shranjevanje gum / obroki", znamke gum in olj, lastne nove
+fotografije (ekipa, delavnica, trgovina), ali še servisirajo kmetijsko mehanizacijo.
