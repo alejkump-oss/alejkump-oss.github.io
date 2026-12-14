@@ -1,0 +1,53 @@
+VIR.txt — Frizerski studio I&V (Frizerski Studio Ivka), Tomšičeva cesta 13, Kočevje; predogled (AK agencija, 14. 12. 2026)
+
+ARHETIP: barvna karta. Porcelanasto bela studia + črnilo; poudarek strani je barva las z
+njene fotografije, ki je na sredini traku (baker, blond, srebrna, prameni, modra, sliva, svečana).
+Privzeti poudarek = oranžna z njenega logotipa (#f08040, za besedilo poglobljena v #d9622a).
+Fonti: Instrument Serif (naslovi, kurziva) + Hanken Grotesk (besedilo), Google Fonts.
+Namerno drugače od kočevskih frizerskih predogledov (EOS: indigo/zlata, Bodoni/Jost; Slobodanka:
+galerija, oranžna, Archivo; Ksenija: Quicksand/Outfit/Chivo, vijolična/teal; Dotik: vijolična)
+in od zadnjih gradenj (Stojan: temna navy mono; Jordana: Fraunces/Karla; Mrak Mikoza: Young
+Serif/Figtree; Markelj: Bricolage/Source Sans, papir modra-oranžna). Nič ni iz stare izbire 1/2/3.
+
+DEJSTVA IN VIRI
+- Ime "Frizerski studio I&V": Google vnos "Frizerski studio I&V Ivka Vulić s.p." (plus koda
+  JVR6+RC, 45.6420308, 14.8610756; nepotrjen vnos, brez fotografij, ocen in ur) in lastna
+  objava 20. 2. 2026 na Facebooku. Ime "Frizerski Studio Ivka": ime Facebook strani
+  https://www.facebook.com/profile.php?id=100063563470723 (656 sledilcev, 14. 12. 2026).
+- Telefon 070 303 488: brief + Facebook stran (+386 70 303 488).
+- Naslov Tomšičeva cesta 13, 1330 Kočevje: Google vnos, Facebook, Nominatim (predel Trata).
+- "Frizerske storitve v Kočevju. VABLJENI": predstavitev na Facebook strani, dobesedno.
+- Termin prek Messengerja: gumb "Rezerviraj zdaj" na Facebook strani + objava 18. 11. 2025.
+- "Na istem naslovu je več dejavnosti": bizi.si, 19 subjektov na Tomšičevi cesti 13.
+- Vrstice storitev (striženje, prameni in posvetlitve, barvni odtenki, valovi, svečane
+  pričeske, pletenice za najmlajše): OPIS objavljenih fotografij (spodaj), ne cenik. Na strani
+  je to povedano ob vsaki vrstici.
+- Logotip: profilna slika Facebook strani (197x200 px) -> Real-ESRGAN x4 (realesrgan-x4plus)
+  -> prosojno ozadje -> media/logo.png (721x785) in logo-160.png.
+
+ČESAR NI (zato ni na strani): cen, delovnega časa (Facebook ga v Vizitki ne kaže, Google ga
+nima), ocen in odstotkov, priimka nosilke, osebne e-pošte, sedeža s.p., osebne zgodbe iz
+dobrodelne objave (20. 2. 2026), dopustov, znamk izdelkov, ali striže moške/otroke.
+
+FOTOGRAFIJE (vse iz zavihka Fotografije na Facebook strani Frizerski Studio Ivka, zajete
+14. 12. 2026 v lastniškem Chromu po ploščicah pogleda, sestavljene na 1432x1909 (93 % izvirnika
+1536x2048), brez prenosa datotek; nobena ne kaže prepoznavnega obraza — vse so pogled od zadaj;
+kjer je bil v ogledalu viden obraz, je zgornji rob obrezan)
+- media/foto/baker-valovi-*.jpg: bakreno rdeči valovi, objava 3. 6. 2024 (fbid 973550521440388). Hero.
+- media/foto/blond-valovi-*.jpg: platinasto blond valovi, 13. 7. 2024 (fbid 1002107771917996);
+  obrezano zgornjih 24 % (obraz frizerke v ogledalu).
+- media/foto/srebrna-kratka-640.jpg: srebrna kratka pričeska, 16. 7. 2024 (fbid 1003860855076021);
+  izrez na lase (brez telefona v roki).
+- media/foto/prameni-temna-*.jpg: temna osnova s svetlimi prameni, 19. 8. 2024 (fbid 1027440246051415).
+- media/foto/pletenice-modre-*.jpg: otroški pletenici z modrimi prameni, 13. 7. 2024
+  (fbid 1002107768584663); obrezano zgornjih 8 % (odsev v ogledalu). Otrok od zadaj, brez obraza.
+- media/foto/sliva-*.jpg: slivov odtenek, 28. 5. 2024 (fbid 969593198502787); obrezano zgornjih 9 %.
+- media/foto/svecana-*.jpg: speta svečana pričeska, 1. 6. 2024 (fbid 971977588264348); zgornja polovica.
+- Navedba ob vsaki: "foto: Facebook Frizerski Studio Ivka".
+- Zavrnjeno: fotografije, kjer je obraz stranke ali frizerke glavni motiv; darilna košara; serija
+  blond pletenic (ista oseba, veliko posnetkov, ni dodane vrednosti).
+- Brez AI slik. Zemljevid: Google embed šele ob kliku; pot na prave koordinate iz Google vnosa.
+
+DOPOLNI LASTNICA: delovni čas, ali striže moške in otroke, cene ali vsaj "od", nove fotografije
+(studio od zunaj, notranjost, nove pričeske), potrditev imena (I&V ali Ivka kot glavno), e-pošta
+za povpraševanja, Instagram (če ga ima).
