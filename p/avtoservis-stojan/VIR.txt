@@ -1,0 +1,58 @@
+VIR.txt — Avtoservis Stojan, predogled (AK agencija, 14. 12. 2026)
+
+ARHETIP: velika-tipografija + "diagnostična konzola" (mono readout, ki se vtipka).
+Fonti: Sora (naslovi), IBM Plex Sans (besedilo), DM Mono (readout). Paleta: modra z
+table na delavnici (modri napis AS STOJAN na beli tabli, srebrn avto) -> navy/modra/jeklo.
+Drugačen od zadnjih 3 gradenj (J3 Spirits: Marcellus+Montserrat, temno zlato, trgovina;
+ELINE: Instrument Sans+Cormorant, kremno uredniško; Bar Lovec: Instrument Serif+Manrope,
+gozdni video-scrub) in od prejšnjih avtoservisov (Archivo/Oswald, oranžna/črna).
+
+DEJSTVA IN VIRI
+- Ime, naslov, DŠ, matična, datum vpisa 10. 1. 2014, 3–4 zaposleni:
+  bizi.si/DANILO-STOJAN-S-P/ in pirs.si (prebrano 14. 12. 2026).
+  CompanyWall: "cca 3,9 zaposlenih", dejavnost popravila in vzdrževanje motornih vozil.
+- Telefon 031 483 007: Google Zemljevidi, bizi.si, TIS.
+- Google ocena 4,9 / 108 mnenj: Google Zemljevidi, profil "Avtoservis Stojan",
+  place_id ChIJUWNgMnJwZUcRFOzlyCm4qKE, 46.3776283, 15.1408337 (14. 12. 2026).
+  (exa.ai je 8. 12. navajal 104 mnenja; avtoservisi.si 102; uporabljena je živa številka.)
+- Delovni čas pon–čet 8–16, pet 8–15, sob/ned zaprto: Google Zemljevidi (14. 12. 2026).
+  Opomba: tabla nad vrati omenja "pon–pet"; če je petek do 16, lastnik popravi.
+- "Potrebno je naročanje", plačilo z debetno/kreditno kartico, parkirišče in vhod
+  dostopna na invalidskem vozičku: Google Zemljevidi, zavihek Vizitka.
+- Napisi "AVTO SERVIS / AS STOJAN / Audi Vw Škoda Seat / DIAGNOSTIKA / SERVIS KLIM":
+  tabla na pročelju delavnice, fotografija uporabnika na Googlu (jan. 2024).
+- Teme iz mnenj (parafrazirane, nobena ni citirana dobesedno): točnost termina, cena po
+  predračunu drži, prijazna sprejemna pisarna, hitro rešena klima, avtomatski menjalniki
+  (2 mnenji, omenjen Renault Megane), strokovnost, stalne stranke 8 let, Audi/VW skupina.
+  Kritično mnenje: lastnik ne vgrajuje prinesenih delov -> na strani povedano odkrito.
+- Facebook/Instagram: nista najdena. Spletna stran: je ni (samo imeniki).
+
+KRITIK (ločen agent kot stranka, 14. 12.): sprejeto -> brez "vir:" v javnem besedilu
+(viri so tukaj), brez "v živo", brez obljub iz mnenj (predračun drži, pokličemo mi,
+jamčimo), brez trditve o prinesenih delih, brez "2014" in "3–4 zaposleni" kot plošček
+(datum vpisa ni nujno začetek dela). Zavrnjeno: zamenjava Flow videa z Googlovo fotografijo
+uporabnika (avtorske pravice) -> DOPOLNITE: lastnikove fotografije pročelja, table in
+delavnice zamenjajo video ali ga dopolnijo.
+
+DOPOLNI LASTNIK: lastne fotografije; ali petek res do 15 (tabla pravi pon–pet); ali dela
+tudi pnevmatike/karoserijo; e-poštni naslov za obrazec; potrditev 4 znamk + "druga vozila".
+
+ČESAR NI (zato ni na strani): cen, let izkušenj pred 2014, certifikatov, vulkanizerstva,
+karoserije, lastnih fotografij (fotografije na Googlu so od uporabnikov; nismo jih uporabili).
+
+MEDIJI
+- media/hero.mp4, media/hero-720.mp4, media/poster.jpg: Google Flow (flow.google.com),
+  Veo 3.1 Lite, 720p, 8 s, brezplačni paket, 14. 12. 2026, projekt "dec. 14 - 08:23".
+  Prompt: "Cinematic static shot inside a clean modern car repair workshop at night. A dark
+  grey compact hatchback with no logos and no badges stands on a raised two-post lift, hood
+  closed, angled three-quarter toward the camera. Cool blue overhead LED strip lights,
+  polished grey epoxy floor with soft reflections. A thin horizontal band of bright
+  electric-blue diagnostic laser light slowly sweeps from the front of the car to the back,
+  catching the paint and the wheels. Subtle dust particles in the light. The camera does not
+  move: no zoom in, no zoom out, no pan. Realistic, sharp, well lit, deep navy and steel grey
+  palette with one electric blue accent. No people, no text, no logos."
+  Obdelava: Real-ESRGAN 2x (realesr-animevideov3), ffmpeg: emblem na maski zamegljen
+  (delogo), 1920 px za namizje, 720x1280 izrez za telefon, H.264 Main, yuv420p.
+  Avto je generiran, ni resnično vozilo stranke.
+- favicon.svg: lastna izdelava (črki AS).
+- Zemljevid: Google Maps embed, naloži se šele ob kliku; pot: maps/dir na prave koordinate.
