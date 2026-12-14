@@ -1,0 +1,118 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { PICE, SIZES, DODATKI, ALERGENI, eur } from "../../../data/pice.js";
+import { BASE as base, TEL, TEL_HREF } from "../../../data/site.js";
+const data = PICE.map(p => ({ id: p.id, name: p.name, p: p.p }));
+const first = PICE[0];
+---
+<Base title="Jedilni list – pice | Mrak Mikoza, Ilirska Bistrica" description="23 pic v štirih velikostih (mala, srednja, velika, družinska), dodatki in alergeni. Gostilna in picerija Mrak Mikoza, Bazoviška cesta 32, Ilirska Bistrica." path="pice/">
+
+<section class="wrap head">
+  <div>
+    <p class="kicker">Jedilni list</p>
+    <h1 class="h2">23 pic, štiri velikosti</h1>
+    <p class="lead" style="margin-top:16px">Od Margerite do Snežnika. Tapnite pico na seznamu in z zavihki primerjajte velikosti in cene.</p>
+    <p class="note" style="margin-top:14px">Cene v EUR po jedilnem listu, fotografiranem septembra 2026. Pred objavo jih potrdi lastnik. Foto: gost, Google Zemljevidi.</p>
+  </div>
+  <div class="mini" id="mini">
+    <div class="mini__disc" id="disc" style="--s:.76"><img src={base + "assets/img/pizza-disc-600.jpg"} width="600" height="600" alt="Pica iz picerije Mrak Mikoza, fotografija gosta"></div>
+    <div class="mini__ui">
+      <p class="mini__name"><span id="pname">{first.name}</span></p>
+      <div class="sizer__tabs" role="tablist" aria-label="Velikost pice">
+        {SIZES.map((s, i) => <button type="button" role="tab" aria-selected={i === 1 ? "true" : "false"} data-size={i}>{s.short}<small>{s.label}</small></button>)}
+      </div>
+      <p class="mini__price"><span id="psize">srednja</span> <b id="pprice">{eur(first.p[1])} €</b></p>
+    </div>
+    <script type="application/json" id="pice-data" set:html={JSON.stringify(data)}></script>
+  </div>
+</section>
+
+<section class="wrap list">
+  <div class="menu-head"><span>Pica</span>{SIZES.map(s => <span>{s.label}</span>)}</div>
+  <ol>
+    {PICE.map((p, i) => (
+      <li class={"row" + (i === 0 ? " on" : "")} data-id={p.id} tabindex="0">
+        <span class="nm">{p.name}{p.note && <small>{p.note}</small>}</span>
+        {p.p.map(v => <span class={"pr" + (v == null ? " na" : "")}>{eur(v)}</span>)}
+        <span class="ing">{p.ing}</span>
+        <span class="prs">{p.p.map((v, j) => <span><b>{SIZES[j].short}</b>{eur(v)}</span>)}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section class="sec wrap extras">
+  <div class="grid2">
+    <div>
+      <p class="kicker">Dodatki k pici</p>
+      <h2 class="h3">Po želji še …</h2>
+    </div>
+    <div>
+      <ul class="extras__list">
+        {DODATKI.map(d => <li><span>{d.what}</span><b>{eur(d.price)} €</b></li>)}
+      </ul>
+      <p class="note" style="margin-top:22px"><b>Alergeni:</b> {ALERGENI}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap cta">
+  <h2 class="h2">Naročilo in rezervacija po telefonu</h2>
+  <p class="lead muted" style="margin-top:14px">Za prevzem, družinsko pico ali mizo za večjo družbo pokličite v lokal.</p>
+  <p style="margin-top:22px"><a class="btn" href={TEL_HREF}>Pokliči {TEL}</a></p>
+</section>
+
+</Base>
+
+<style>
+.head{display:grid;gap:28px;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(28px,4vw,48px);align-items:center}
+@media (min-width:900px){.head{grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,80px)}}
+.mini{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:18px;align-items:center;background:var(--paper-3);border-radius:8px;padding:18px}
+.mini__disc{aspect-ratio:1;display:grid;place-items:center;transform:scale(var(--s));transition:transform .6s cubic-bezier(.3,1.4,.4,1)}
+.mini__disc img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+html.calm .mini__disc{transition:none}
+.mini__name{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1;color:var(--red);margin-bottom:12px}
+.mini__price{margin-top:10px;font-size:15px;color:var(--ink-soft)}
+.mini__price b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);margin-left:8px;font-variant-numeric:tabular-nums}
+.sizer__tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper-2);border-radius:6px;padding:4px;gap:4px}
+.sizer__tabs button{height:52px;border:0;border-radius:4px;background:transparent;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink-soft);display:grid;line-height:1;gap:3px;transition:background .2s,color .2s}
+.sizer__tabs button small{font-size:12px;letter-spacing:.02em;text-transform:uppercase;font-weight:600}
+.sizer__tabs button[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.sizer__tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:520px){.mini{grid-template-columns:1fr;justify-items:center;text-align:center}.mini__disc{width:200px}.sizer__tabs{width:100%}}
+.list{padding-bottom:clamp(24px,4vw,48px)}
+.list ol{counter-reset:p}
+.row:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.extras{background:var(--paper-2)}
+.extras__list li{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px dotted var(--rule);font-size:16px;line-height:1.45}
+.extras__list b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cta{text-align:center}
+.cta .h2,.cta .lead{margin-left:auto;margin-right:auto}
+</style>
+
+<script is:inline>
+(function(){
+  var raw=document.getElementById('pice-data'); if(!raw) return;
+  var data=JSON.parse(raw.textContent), byId={}; data.forEach(function(p){byId[p.id]=p});
+  var SIZES=['mala','srednja','velika','družinska'], SCALE=[.62,.76,.88,1];
+  var disc=document.getElementById('disc');
+  var tabs=[].slice.call(document.querySelectorAll('.sizer__tabs button'));
+  var pname=document.getElementById('pname'), psize=document.getElementById('psize'), pprice=document.getElementById('pprice');
+  var size=1, cur=data[0];
+  function eur(n){return n==null?'–':n.toFixed(2).replace('.',',')+' €'}
+  function render(){
+    if(cur.p[size]==null){ var i=cur.p.findIndex(function(x){return x!=null}); if(i>=0) size=i; }
+    disc.style.setProperty('--s',SCALE[size]);
+    tabs.forEach(function(b,i){ b.setAttribute('aria-selected',i===size?'true':'false'); b.disabled=cur.p[i]==null; b.style.opacity=cur.p[i]==null?'.35':''; });
+    pname.textContent=cur.name; psize.textContent=SIZES[size]; pprice.textContent=eur(cur.p[size]);
+  }
+  tabs.forEach(function(b,i){ b.addEventListener('click',function(){ size=i; render(); }); });
+  var rows=[].slice.call(document.querySelectorAll('.row[data-id]'));
+  function choose(r){ var id=r.getAttribute('data-id'); if(!byId[id]) return; cur=byId[id]; render();
+    rows.forEach(function(x){x.classList.remove('on')}); r.classList.add('on');
+    var mini=document.getElementById('mini'), rect=mini.getBoundingClientRect();
+    if(rect.bottom<0||rect.top>innerHeight){ mini.scrollIntoView({behavior:document.documentElement.classList.contains('calm')?'auto':'smooth',block:'center'}); } }
+  rows.forEach(function(r){ r.addEventListener('click',function(){choose(r)}); r.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(r)} }); });
+  render();
+})();
+</script>

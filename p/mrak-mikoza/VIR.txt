@@ -1,0 +1,67 @@
+VIRI – predogled spletne strani za Gostilno in picerijo Mrak Mikoza, Sebastijan Rutar s.p. (Ilirska Bistrica)
+Pripravila AK agencija, 14. 12. 2026. Nič na strani ni izmišljeno; vsako dejstvo ima spodaj vir.
+
+IDENTITETA (AJPES prek bizi.si, 14. 12. 2026)
+- Polno ime: "GOSTILNA IN PICERIJA MRAK MIKOZA, SEBASTIJAN RUTAR S.P.", kratko "SEBASTIJAN RUTAR S.P."
+- Sedež: Vrbovo 43, 6250 Ilirska Bistrica. Matična 8325383000, davčna 22343733. Vpis 3. 12. 2018.
+  https://www.bizi.si/SEBASTIJAN-RUTAR-S-P/
+- Lastnik Sebastijan Rutar: isti vir; potrjeno tudi v agency/sales/calls/klici-2026-12-11-petek.md (vrstica 10).
+
+LOKAL (Googlov profil "Gostilna in picerija MRAK Mikoza SEBASTIJAN RUTAR S.P.", Google Zemljevidi, 14. 12. 2026,
+ https://maps.google.com/?cid=4978845031405384158)
+- Naslov lokala: Bazoviška cesta 32, 6250 Ilirska Bistrica; "Nadstropje 0 · Tuš supermarket Ilirska Bistrica"; Plus koda H66V+MR.
+- Telefon: (05) 714 51 44 – isti na jedilnem listu ("05 71 45 144") in na Facebooku (+386 5 714 51 44). Na strani kot 05 714 51 44 / tel:+38657145144.
+- Ocena 4,6 ★, 146 ocen (lead iz 8. 12. je imel 143). Kategorija "Picerija", cenovni razred 5–10 € na osebo – cenovni razred na strani NI uporabljen.
+- Delovni čas po Googlu ("Mnenja niso preverjena"): pon–sob 7.30–22, nedelja zaprto.
+  NESKLADJE: nalepka na vratih lokala (fotografija gosta na Googlu, "Fotografija 14") navaja pon–čet 7.30–22, pet in sob 7.30–24,
+  nedelja in prazniki 12–22. Stran prikaže Googlov urnik in opozori na nalepko; lastnik potrdi, kateri velja.
+- "Izpostavljeno" na Googlu: Zrezek v smetanovi omaki, Prosciutto Pizza.
+- Druga Googlova točka "Gostilna in picerija Mrak Mikoza, Sebastijan Rutar s.p." (Vrbovo 43, 5,0 ★ / 1 ocena, "Pisarna podjetja") = sedež s.p., ne lokal.
+
+FACEBOOK STRAN (https://www.facebook.com/profile.php?id=100057752105975, 14. 12. 2026; ~1,5 tis. sledilcev)
+- Vizitka: Picerija, Bazoviška 32, Ilirska Bistrica, +386 5 714 51 44.
+- Objava 14. 12. 2026 ob 7.08 (dobesedno): "14.12.2026 na meniju - Juha, svinjska pečenka, ždroc, solata - Juha, pohana piščančja nabodala,
+  testeninska solata, sladica - Koleravna mineštra z mesom, sladica - Pica malica". Na strani v odseku Malice kot današnji primer
+  (prepis; "Koleravna" na strani zapisano kot "Kolerabna" – lastnik potrdi).
+- Objava 23. 4. 2025: "Pomladna pica z domačimi šparglji. Izkoristite sezono špargljev z našo posebno ponudbo." + fotografija pice s
+  tablico sestavin (pelati, sir, kraška panceta, vrbovski šparglji, istrske olive, umešano jajce). Vir za stavek o sezonski pici.
+- Profilna slika 26. 9. 2022 = logotip (črn krog, rdeč napis "Mrak", "GOSTILNA in PICERIJA", "MIKOZA").
+
+JEDILNI LIST (fotografije gostov v Googlovem profilu, zavihek Meni; 7 fotografij)
+- Pice: 2 strani "Jedilni list / PIZZA", zajem slike sep. 2026 – 23 pic s sestavinami in cenami za 4 velikosti
+  (mala, srednja, velika, družinska), Calzone samo srednja/velika. Prepisano v src/data/pice.js 1:1.
+- Dodatki k pizzi, Hlebček testa, Pelati/kečap, Embalaža, vrstica Alergeni: ista fotografija (stran 2), sep. 2026.
+- Pijače (cenik toplih/hladnih in alkoholnih pijač, sep. 2026): NAMERNO NISO na strani. Alkohol: sklep 0043 / ZOPA
+  (no-alcohol-promotion-zopa); brezalkoholne in kava: cene se menjajo, lastnik jih doda sam. Na strani samo nevtralno "dobra kava" iz ocen.
+- Starejši jedilnik (okt. 2024, SL/EN/DE/IT) ni uporabljen; cene so se od takrat spremenile.
+
+"KAR GOSTJE POHVALIJO" – parafraze javnih ocen (Google, 14. 12. 2026), brez dobesednih citatov
+- "pica stare šole", obvezen postanek ob mesečnem obisku Bistrice: ocena Goran Kirjakovic (Lokalni vodnik, ~2 leti).
+- "že vrsto let najboljše pice na bistriškem", "okusne, domače malice": ocena Urška Fila (~2 leti).
+- prijazno osebje, malice: ocena zlatka c (3 mes.); "Odličen natakar. Zelo prijazen.": ocena Brook (3 mes.);
+  "very friendly waiters", "smaller but very welcoming": ocena Nicole (2 leti); "Very nice people": ocena H (3 mes.).
+- dobra kava: ocena Goran Kirjakovic.
+- parkirišče ob lokalu ali spodaj pri Tušu: ocena zlatka c.
+- Negativne ocene (cena družinske pice, olje) obstajajo in niso skrite: povezava "vse ocene" vodi na Googlov profil.
+
+SLIKE (vse v assets/img/; nobena ni AI; vse so označene ob sliki)
+- logo.jpg, logo-240.jpg: profilna slika Facebook strani Mrak Mikoza (26. 9. 2022), zajeta z zaslona (FB je ne da v datoteki),
+  povečana z Real-ESRGAN x4, kazalec miške odstranjen (OpenCV inpaint). Lastnik naj pošlje izvirno datoteko logotipa.
+- spargelj.jpg: fotografija iz objave Facebook strani Mrak Mikoza, 23. 4. 2025 (sezonska pica – šparglji), zajeta z zaslona,
+  Real-ESRGAN x4. Oznaka na strani: "foto: Facebook Mrak Mikoza".
+- pizza-disc.jpg, pizza-disc-600.jpg: fotografija gosta GJ Belder, Google Zemljevidi, sep. 2026 (Google jo označi "4 kazen" = pica 4 siri);
+  izrez v krog. Oznaka: "foto: gost, Google Zemljevidi".
+- calzone.jpg: fotografija gosta, Google Zemljevidi (galerija lokala, fotografija 4; izvirnik 615x461, Real-ESRGAN x4). Calzone na deski z vžganim napisom Mrak.
+- prsut.jpg: fotografija gosta, Google Zemljevidi ("Prosciutto Pizza", fotografija 2).
+- kolenica.jpg: fotografija gosta, Google Zemljevidi (fotografija 5).
+- zrezek.jpg: fotografija gosta, Google Zemljevidi ("Zrezek V Smetanovi Omaki", fotografija 7, feb. 2023).
+- juha.jpg: fotografija gosta, Google Zemljevidi (fotografija 9).
+- Na nobeni uporabljeni fotografiji ni prepoznavnih oseb. Fotografije z osebami (kolektiv, nalepka na vratih z odsevom natakarja) NISO uporabljene.
+- favicon.svg: lasten SVG. Zemljevid: Googlov vdelani zemljevid (iframe) na strani Obisk.
+- Dopolnite (lastnik): izvirni logotip, lastne fotografije lokala/terase/pic, cena malice, e-naslov.
+
+BESEDILA AK AGENCIJE (niso trditve o rezultatih)
+- Naslov "Pica, po kateri se v Bistrici vračajo." je povzetek dveh zgornjih ocen (mesečni obisk, "vračam se"), ne citat.
+- "December: za večjo družbo ali praznično kosilo pokličite vnaprej" je poziv, ne trditev o ponudbi.
+- "Tukaj bo odslej tudi na spletni strani – samodejno": obljuba funkcije ob naročilu (dnevni jedilnik z Facebooka), v predogledu ročno vpisan današnji.
+- Obrazec povpraševanja je v predogledu neaktiven in to pove.

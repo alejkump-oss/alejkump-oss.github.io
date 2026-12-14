@@ -1,0 +1,120 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { TEL, TEL_HREF, DIR, MAPS, ADDR } from "../../../data/site.js";
+const embed = "https://www.google.com/maps?q=" + encodeURIComponent("Gostilna in picerija Mrak Mikoza, Bazoviška cesta 32, 6250 Ilirska Bistrica") + "&z=16&output=embed&hl=sl";
+---
+<Base title="Obisk in rezervacija | Mrak Mikoza, Ilirska Bistrica" description="Kje smo, kdaj smo odprti in kako rezervirate mizo. Gostilna in picerija Mrak Mikoza, Bazoviška cesta 32, Ilirska Bistrica, 05 714 51 44." path="obisk/">
+
+<section class="wrap head">
+  <p class="kicker">Obisk</p>
+  <h1 class="h2">Pridite, pokličite, naročite</h1>
+  <p class="lead" style="margin-top:16px">Lokal je na Bazoviški cesti 32, v pritličju ob supermarketu Tuš. Parkirišče je ob lokalu ali spodaj pri Tušu – tako opisujejo gostje v ocenah.</p>
+</section>
+
+<section class="wrap info">
+  <div class="info__grid">
+    <div data-reveal>
+      <h2 class="h3">Odprto</h2>
+      <dl class="hours">
+        <div><dt>ponedeljek</dt><dd>7.30 – 22.00</dd></div>
+        <div><dt>torek</dt><dd>7.30 – 22.00</dd></div>
+        <div><dt>sreda</dt><dd>7.30 – 22.00</dd></div>
+        <div><dt>četrtek</dt><dd>7.30 – 22.00</dd></div>
+        <div><dt>petek</dt><dd>7.30 – 22.00</dd></div>
+        <div><dt>sobota</dt><dd>7.30 – 22.00</dd></div>
+        <div><dt>nedelja</dt><dd>zaprto</dd></div>
+      </dl>
+      <p class="note">Po Googlovem profilu lokala, 14. 12. 2026. Nalepka na vratih lokala (fotografija gosta na Googlu) navaja drugačen urnik: ponedeljek–četrtek 7.30–22.00, petek in sobota 7.30–24.00, nedelja in prazniki 12.00–22.00. <b>Kateri velja, potrdi lastnik</b> – do takrat preverite po telefonu.</p>
+    </div>
+    <div data-reveal>
+      <h2 class="h3">Naslov</h2>
+      <p class="addr serif">{ADDR}</p>
+      <p class="muted" style="margin-top:6px">Pritličje, ob supermarketu Tuš.<br>Plus koda H66V+MR</p>
+      <div class="cta" style="margin-top:22px">
+        <a class="btn" href={DIR} target="_blank" rel="noopener">Navodila za pot</a>
+        <a class="btn btn--line" href={MAPS} target="_blank" rel="noopener">Odpri v Google Zemljevidih</a>
+      </div>
+      <h2 class="h3" style="margin-top:40px">Telefon</h2>
+      <p class="addr serif"><a href={TEL_HREF}>{TEL}</a></p>
+      <p class="muted" style="margin-top:6px">naročila za prevzem, rezervacije, današnja malica</p>
+    </div>
+  </div>
+</section>
+
+<section class="map">
+  <iframe title="Zemljevid: Gostilna in picerija Mrak Mikoza, Bazoviška cesta 32, Ilirska Bistrica" src={embed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</section>
+
+<!-- Povpraševanje: eno vprašanje naenkrat; v predogledu ne pošilja -->
+<section class="sec wrap ask">
+  <div class="grid2">
+    <div>
+      <p class="kicker" data-reveal>Rezervacija mize</p>
+      <h2 class="h2" data-reveal>Za večjo družbo</h2>
+      <p class="lead muted" data-reveal style="margin-top:14px">Najhitreje po telefonu. Spletno povpraševanje pride na vrsto, ko stran preide na vašo domeno.</p>
+    </div>
+    <form class="steps" id="steps" data-reveal novalidate>
+      <fieldset class="step on" data-step="0">
+        <legend>Za koliko oseb?</legend>
+        <div class="opts">
+          <button type="button" data-val="2–4">2–4</button><button type="button" data-val="5–8">5–8</button><button type="button" data-val="9 in več">9 in več</button>
+        </div>
+      </fieldset>
+      <fieldset class="step" data-step="1">
+        <legend>Kateri dan?</legend>
+        <input type="date" name="dan" aria-label="Dan">
+        <button type="button" class="btn btn--ink next">Naprej</button>
+      </fieldset>
+      <fieldset class="step" data-step="2">
+        <legend>Vaše ime in telefon</legend>
+        <input type="text" name="ime" placeholder="Ime" autocomplete="name">
+        <input type="tel" name="tel" placeholder="Telefon" autocomplete="tel">
+        <button type="button" class="btn btn--ink next">Pošlji povpraševanje</button>
+      </fieldset>
+      <div class="step done" data-step="3">
+        <p class="h3">V predogledu se povpraševanje ne pošlje.</p>
+        <p class="muted" style="margin-top:10px">Ko bo stran na vaši domeni, bo prišlo na vaš e-naslov ali kot SMS. Do takrat: <a class="red" href={TEL_HREF}><b>{TEL}</b></a>.</p>
+        <p class="summary muted small" id="summary"></p>
+      </div>
+      <p class="note" style="margin-top:14px">Podatkov ne shranjujemo; obrazec je v predogledu neaktiven.</p>
+    </form>
+  </div>
+</section>
+
+</Base>
+
+<style>
+.head{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(28px,4vw,56px)}
+.info{padding-bottom:clamp(40px,6vw,80px)}
+.info__grid{display:grid;gap:clamp(32px,5vw,80px)}
+@media (min-width:860px){.info__grid{grid-template-columns:1fr 1.2fr}}
+.hours{margin:16px 0 0}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dotted var(--rule);font-size:17px}
+.hours dt{color:var(--ink-soft)}
+.hours dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.info .note{margin-top:14px}
+.addr{font-size:clamp(24px,2.6vw,36px);line-height:1.15;margin-top:12px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.map iframe{width:100%;height:clamp(300px,50vh,520px);border:0;filter:saturate(.85)}
+.ask{background:var(--paper-2)}
+.steps{display:grid}
+.step{display:none;border:0;padding:0;margin:0}
+.step.on{display:grid;gap:12px}
+.step legend{font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.15;margin-bottom:14px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts button{height:56px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper-3);font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
+.opts button:hover{background:var(--ink);color:var(--white)}
+.steps input{height:52px;padding:0 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper-3);font-size:16px;width:100%}
+.steps input:focus-visible,.opts button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+</style>
+
+<script is:inline>
+(function(){
+  var f=document.getElementById('steps'); if(!f) return;
+  var steps=[].slice.call(f.querySelectorAll('.step')), i=0, ans={};
+  function show(n){ i=n; steps.forEach(function(s,k){ s.classList.toggle('on',k===n); }); if(n===3){ var s=document.getElementById('summary'); s.textContent='Vaš vnos (ni poslan): '+[ans.osebe&&('osebe '+ans.osebe),ans.dan&&('dan '+ans.dan),ans.ime].filter(Boolean).join(', ')+'.'; } }
+  f.querySelectorAll('.opts button').forEach(function(b){ b.addEventListener('click',function(){ ans.osebe=b.getAttribute('data-val'); show(1); }); });
+  f.querySelectorAll('.next').forEach(function(b){ b.addEventListener('click',function(){ var fs=b.closest('.step'); fs.querySelectorAll('input').forEach(function(x){ if(x.value) ans[x.name]=x.value; }); show(i+1); }); });
+  f.addEventListener('submit',function(e){e.preventDefault()});
+})();
+</script>

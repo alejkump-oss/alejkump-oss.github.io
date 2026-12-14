@@ -1,0 +1,263 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { PICE, SIZES, eur } from "../../../data/pice.js";
+import { BASE as base, TEL, TEL_HREF, DIR, MAPS, FB } from "../../../data/site.js";
+const featured = ["sneznik", "kraska", "gozdna", "jagrova", "kmecka", "domaca"].map(id => PICE.find(p => p.id === id));
+const data = PICE.map(p => ({ id: p.id, name: p.name, p: p.p }));
+const defaultPizza = PICE.find(p => p.id === "margerita");
+const img = base + "assets/img/";
+---
+<Base title="Mrak Mikoza – gostilna in picerija, Ilirska Bistrica" description="Gostilna in picerija Mrak Mikoza na Bazoviški cesti 32 v Ilirski Bistrici: 23 pic v štirih velikostih, domače malice, prijazna strežba. Pokličite 05 714 51 44.">
+
+<!-- HERO: jedilni list kot junak. Besedilo + njihova prava pica (foto gosta z Googla), ki se s tapom poveča od male do družinske. -->
+<section class="hero wrap">
+  <div class="hero__a">
+    <p class="kicker">Gostilna in picerija · Ilirska Bistrica</p>
+    <h1 class="h1">Pica, po kateri se v Bistrici <em>vračajo</em>.</h1>
+  </div>
+  <div class="hero__b">
+    <p class="lead">23 pic v štirih velikostih, domače malice in prijazna strežba na Bazoviški cesti 32, v pritličju ob Tušu. Gostje na Googlu: <b>4,6 ★</b> iz 146 ocen.</p>
+    <div class="hero__cta">
+      <a class="btn" href={TEL_HREF}>Pokliči {TEL}</a>
+      <a class="btn btn--line" href={base + "pice/"}>Jedilni list</a>
+    </div>
+    <p class="hero__dec"><span class="fill">December</span> Za večjo družbo ali praznično kosilo pokličite vnaprej.</p>
+  </div>
+
+  <div class="sizer" id="sizer">
+    <div class="sizer__stage">
+      <div class="sizer__plate" aria-hidden="true"></div>
+      <div class="sizer__disc" id="disc" style="--s:.62">
+        <img class="disc-img" src={img + "pizza-disc.jpg"} srcset={img + "pizza-disc-600.jpg 600w, " + img + "pizza-disc.jpg 1000w"} sizes="(max-width:899px) 66vw, 520px" width="1000" height="1000" alt="Pica štirje siri iz picerije Mrak Mikoza, fotografija gosta" fetchpriority="high">
+      </div>
+    </div>
+    <div class="sizer__ui">
+      <div class="sizer__tabs" role="tablist" aria-label="Velikost pice">
+        {SIZES.map((s, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-size={i}>{s.label}</button>)}
+      </div>
+      <label class="sizer__pick">
+        <span class="sr-only">Izberi pico</span>
+        <select id="pick">
+          {PICE.map(p => <option value={p.id} selected={p.id === "margerita"}>{p.name}</option>)}
+        </select>
+      </label>
+      <p class="sizer__price"><span id="pname">Margerita</span> · <span id="psize">mala</span> <b id="pprice">{eur(defaultPizza.p[0])} €</b></p>
+      <p class="credit">foto: gost, Google Zemljevidi · cene: jedilni list, sep. 2026</p>
+    </div>
+    <script type="application/json" id="pice-data" set:html={JSON.stringify(data)}></script>
+  </div>
+</section>
+
+<!-- KAR GOSTJE OMENJAJO: parafraze javnih ocen, brez izmišljenih citatov -->
+<section class="sec wrap praise">
+  <p class="kicker" data-reveal>Iz javnih Googlovih ocen</p>
+  <h2 class="h2" data-reveal>Kar gostje najpogosteje pohvalijo</h2>
+  <p class="note praise__note" data-reveal>Povzetki po javnih ocenah na Googlu (4,6 ★, 146 ocen, 14. 12. 2026) – <b>parafraze, ne dobesedni navedki</b>. <a href={MAPS} target="_blank" rel="noopener"><b>Vse ocene ↗</b></a></p>
+  <ul class="praise__list">
+    <li data-reveal><b class="serif">Pica</b><p>Gost, ki pride v Bistrico približno enkrat na mesec, opiše pico tu kot obvezen postanek in jo imenuje pica stare šole. Domačinka pa piše, da so to po njenem že vrsto let najboljše pice na Bistriškem.</p></li>
+    <li data-reveal><b class="serif">Malice</b><p>Domače malice so v ocenah omenjene posebej – kot dobre in domače.</p></li>
+    <li data-reveal><b class="serif">Natakarji</b><p>Prijazno osebje in prijazen natakar se ponavljata tudi v ocenah iz zadnjih mesecev.</p></li>
+    <li data-reveal><b class="serif">Kava</b><p>Ob pici gostje omenjajo še dobro kavo in to, da je lokal majhen, a gostoljuben.</p></li>
+  </ul>
+</section>
+
+<!-- IZ KUHINJE: njihove prave fotografije (lastna objava na Facebooku + fotografije gostov z Googla) -->
+<section class="sec wrap kitchen">
+  <div class="feat__head">
+    <div>
+      <p class="kicker" data-reveal>Iz kuhinje</p>
+      <h2 class="h2" data-reveal>Pica, calzone, malica</h2>
+    </div>
+    <p class="lead muted" data-reveal>Spomladi tudi sezonska pica z domačimi šparglji iz Vrbovega, kraško panceto in istrskimi olivami – tako jo je picerija predstavila aprila 2025.</p>
+  </div>
+  <ul class="gal">
+    <li class="gal__big" data-reveal><img src={img + "calzone.jpg"} width="1400" height="1049" alt="Calzone na leseni deski z napisom Mrak, s paradižnikom in rukolo" loading="lazy"><span>Calzone na hišni deski · foto: gost, Google Zemljevidi</span></li>
+    <li data-reveal><img src={img + "spargelj.jpg"} width="1200" height="1506" alt="Sezonska pica s šparglji in napisana tablica s sestavinami" loading="lazy"><span>Sezonska pica – šparglji · foto: Facebook Mrak Mikoza</span></li>
+    <li data-reveal><img src={img + "prsut.jpg"} width="1200" height="1600" alt="Pica s pršutom" loading="lazy"><span>Pica s pršutom · foto: gost, Google Zemljevidi</span></li>
+    <li data-reveal><img src={img + "kolenica.jpg"} width="972" height="1296" alt="Pečena kolenica s kruhom in olivami" loading="lazy"><span>Iz gostilne · foto: gost, Google Zemljevidi</span></li>
+    <li data-reveal><img src={img + "juha.jpg"} width="1200" height="1600" alt="Krožnik juhe" loading="lazy"><span>Malica se začne z juho · foto: gost, Google Zemljevidi</span></li>
+  </ul>
+</section>
+
+<!-- IZ JEDILNEGA LISTA: šest pic z domačimi imeni -->
+<section class="sec wrap feat">
+  <div class="feat__head">
+    <div>
+      <p class="kicker" data-reveal>Iz jedilnega lista</p>
+      <h2 class="h2" data-reveal>Snežnik, Kraška, Gozdna, Jagrova …</h2>
+    </div>
+    <p class="lead muted" data-reveal>Pice z domačimi imeni, v štirih velikostih: mala, srednja, velika in družinska. Cene po jedilnem listu iz septembra 2026.</p>
+  </div>
+  <div class="menu-head" data-reveal><span>Pica</span>{SIZES.map(s => <span>{s.label}</span>)}</div>
+  <ol class="feat__list">
+    {featured.map(p => (
+      <li class="row" data-reveal data-id={p.id}>
+        <span class="nm">{p.name}</span>
+        {p.p.map(v => <span class={"pr" + (v == null ? " na" : "")}>{eur(v)}</span>)}
+        <span class="ing">{p.ing}</span>
+        <span class="prs">{p.p.map((v, i) => <span><b>{SIZES[i].short}</b>{eur(v)}</span>)}</span>
+      </li>
+    ))}
+  </ol>
+  <p class="feat__more" data-reveal><a class="arrow" href={base + "pice/"}>Celoten jedilni list, 23 pic in dodatki <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</section>
+
+<!-- MALICE: dnevna ponudba, kot jo picerija vsako jutro objavi na Facebooku -->
+<section class="sec wrap malice">
+  <div class="grid2">
+    <div>
+      <p class="kicker" data-reveal>Gostilna</p>
+      <h2 class="h2" data-reveal>Domače malice, vsak dan druge</h2>
+      <p class="lead" data-reveal style="margin-top:16px">Dnevno ponudbo malic picerija vsako jutro objavi na Facebooku. Tukaj bo odslej tudi na spletni strani – samodejno, isti zapis kot na Facebooku.</p>
+      <figure class="malice__img" data-reveal><img src={img + "zrezek.jpg"} width="1200" height="900" alt="Zrezek v smetanovi omaki s pire krompirjem in zelenjavo" loading="lazy"><figcaption>Zrezek v smetanovi omaki · foto: gost, Google Zemljevidi</figcaption></figure>
+    </div>
+    <div class="malice__txt" data-reveal>
+      <p class="malice__date">Danes, ponedeljek 14. 12. 2026 <small>(objava na Facebooku ob 7.08)</small></p>
+      <ul class="malice__menu">
+        <li>Juha, svinjska pečenka, ždroc, solata</li>
+        <li>Juha, pohana piščančja nabodala, testeninska solata, sladica</li>
+        <li>Kolerabna mineštra z mesom, sladica</li>
+        <li>Pica malica</li>
+      </ul>
+      <p style="margin-top:22px"><a class="btn" href={TEL_HREF}>Rezerviraj malico {TEL}</a></p>
+      <p class="note" style="margin-top:16px">Primer je današnja objava s <a href={FB} target="_blank" rel="noopener"><b>Facebook strani</b></a>, prepisana dobesedno. <b>Dopolnite:</b> cena malice in ura, do katere jo strežete.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OBISK: delovni čas, naslov, parkiranje, pot -->
+<section class="sec wrap visit">
+  <div class="visit__grid">
+    <div data-reveal>
+      <p class="kicker">Obisk</p>
+      <h2 class="h2">Bazoviška cesta 32</h2>
+      <p class="lead" style="margin-top:16px">Pritličje, ob supermarketu Tuš. Parkirišče je ob lokalu ali spodaj pri Tušu – tako opisujejo gostje.</p>
+      <div class="hero__cta" style="margin-top:22px">
+        <a class="btn" href={DIR} target="_blank" rel="noopener">Navodila za pot</a>
+        <a class="btn btn--line" href={base + "obisk/"}>Vse o obisku</a>
+      </div>
+    </div>
+    <div class="hours" data-reveal>
+      <h3 class="h3">Odprto</h3>
+      <dl>
+        <div><dt>ponedeljek – sobota</dt><dd>7.30 – 22.00</dd></div>
+        <div><dt>nedelja</dt><dd>zaprto</dd></div>
+      </dl>
+      <p class="note">Po Googlovem profilu lokala, 14. 12. 2026. Nalepka na vratih (fotografija gosta) navaja drugačen urnik: pon–čet 7.30–22, pet–sob 7.30–24, nedelja in prazniki 12–22. <b>Kateri velja, potrdi lastnik.</b></p>
+    </div>
+  </div>
+</section>
+
+</Base>
+
+<style>
+.hero{display:grid;gap:22px;padding-top:clamp(24px,5vw,72px);padding-bottom:clamp(36px,6vw,96px);grid-template-areas:"a" "s" "b"}
+.hero__a{grid-area:a}.hero__b{grid-area:b}.hero .sizer{grid-area:s}
+@media (min-width:900px){.hero{grid-template-columns:1.05fr 1fr;grid-template-areas:"a s" "b s";gap:0 clamp(28px,5vw,80px);min-height:calc(100svh - 110px);align-content:center}.hero__a{align-self:end}.hero__b{align-self:start}.hero .sizer{align-self:center}}
+.h1{text-wrap:balance;font-family:var(--serif);font-weight:400;font-size:clamp(36px,6.2vw,92px);line-height:1;letter-spacing:-.02em;max-width:12ch}
+.h1 em{font-style:normal;color:var(--red)}
+.hero .lead{margin-top:clamp(18px,2.4vw,30px)}
+@media (max-width:899px){.hero .lead{margin-top:0}.hero__a .kicker{margin-bottom:12px}}
+.hero .lead b{color:var(--red)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3vw,36px)}
+.hero__dec{margin-top:22px;font-size:14px;color:var(--ink-soft);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media (max-width:760px){.hero__cta .btn:first-child{display:none}}
+
+/* Sizer: krožnik + njihova pica, ki se poveča */
+.sizer{display:grid;gap:14px;justify-items:center}
+.sizer__stage{position:relative;width:min(100%,520px);aspect-ratio:1}
+@media (max-width:899px){.sizer__stage{width:min(66vw,300px)}.sizer{gap:10px}}
+.sizer__plate{position:absolute;inset:0;border-radius:50%;background:var(--paper-3);box-shadow:inset 0 0 0 10px var(--paper-2)}
+.sizer__disc{position:absolute;inset:5%;transform:scale(var(--s));transition:transform .7s cubic-bezier(.3,1.4,.4,1);will-change:transform}
+html.calm .sizer__disc{transition:none}
+.disc-img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 18px 40px -18px var(--ink-soft)}
+.sizer__ui{width:min(100%,520px);display:grid;gap:12px}
+.sizer__tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper-2);border-radius:6px;padding:4px;gap:4px}
+.sizer__tabs button{height:44px;border:0;border-radius:4px;background:transparent;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink-soft);transition:background .2s,color .2s}
+.sizer__tabs button[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.sizer__tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.sizer__pick select{width:100%;height:48px;padding:0 44px 0 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper-3) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1512' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 14px center/18px;appearance:none;-webkit-appearance:none;font-weight:600;font-size:16px;cursor:pointer}
+.sizer__price{display:flex;align-items:baseline;gap:8px;font-size:17px;color:var(--ink-soft);justify-content:center}
+.sizer__price b{font-family:var(--serif);font-weight:400;font-size:32px;color:var(--ink);margin-left:6px;font-variant-numeric:tabular-nums}
+.credit{text-align:center;font-size:12px;color:var(--ink-soft)}
+@media (max-width:520px){.sizer__tabs button{font-size:13px;height:42px}.sizer__price b{font-size:28px}}
+
+/* Pohvale */
+.praise{background:var(--paper-2)}
+.praise__note{margin-top:14px;max-width:60ch}
+.praise__list{display:grid;gap:clamp(22px,3vw,40px);margin-top:clamp(28px,4vw,56px)}
+@media (min-width:760px){.praise__list{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.praise__list{grid-template-columns:repeat(4,1fr)}}
+.praise__list b{display:block;font-size:clamp(34px,3.6vw,52px);line-height:1;color:var(--red);margin-bottom:12px}
+.praise__list p{font-size:16px;line-height:1.5;max-width:34ch}
+
+/* Iz kuhinje: galerija njihovih fotografij */
+.gal{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media (min-width:760px){.gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(180px,auto)}.gal__big{grid-column:span 2;grid-row:span 2}}
+.gal li{position:relative;overflow:hidden;border-radius:6px;background:var(--paper-2)}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform 1.2s var(--ease)}
+.gal__big img{aspect-ratio:4/3}
+@media (max-width:759px){.gal__big{grid-column:span 2}.gal__big img{aspect-ratio:16/10}}
+.gal li:hover img{transform:scale(1.03)}
+.gal span{position:absolute;left:10px;right:10px;bottom:8px;font-size:12px;line-height:1.3;color:var(--white);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+
+/* Izpostavljene pice */
+.feat__head{display:grid;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
+@media (min-width:900px){.feat__head{grid-template-columns:1fr 1fr;align-items:end}.feat__head .lead{justify-self:end;max-width:36ch}}
+.feat__more{margin-top:28px}
+
+/* Malice */
+.malice{background:var(--ink);color:var(--white)}
+.malice .kicker{color:var(--cheese)}
+.malice .note{color:var(--on-ink-soft)}
+.malice .note b,.malice .note a{color:var(--cheese)}
+.malice__img{margin-top:26px;max-width:520px}
+.malice__img img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.malice__img figcaption{font-size:12px;color:var(--on-ink-soft);margin-top:8px}
+.malice__date{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.15;color:var(--cheese)}
+.malice__date small{display:block;font-family:var(--sans);font-size:13px;color:var(--on-ink-soft);margin-top:6px}
+.malice__menu{margin-top:18px}
+.malice__menu li{padding:14px 0;border-bottom:1px dotted var(--on-ink-line);font-size:18px;line-height:1.4}
+.malice__menu li::before{content:"–";color:var(--cheese);margin-right:10px}
+
+/* Obisk */
+.visit__grid{display:grid;gap:clamp(28px,5vw,72px)}
+@media (min-width:900px){.visit__grid{grid-template-columns:1.2fr 1fr;align-items:start}}
+.hours dl{margin:18px 0 0;display:grid;gap:0}
+.hours dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dotted var(--rule);font-size:17px}
+.hours dt{color:var(--ink-soft)}
+.hours dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.hours .note{margin-top:14px}
+</style>
+
+<script is:inline>
+(function(){
+  var raw=document.getElementById('pice-data'); if(!raw) return;
+  var data=JSON.parse(raw.textContent), byId={}; data.forEach(function(p){byId[p.id]=p});
+  var SIZES=['mala','srednja','velika','družinska'], SCALE=[.62,.76,.88,1];
+  var disc=document.getElementById('disc'), img=disc.querySelector('img');
+  var pick=document.getElementById('pick'), tabs=[].slice.call(document.querySelectorAll('.sizer__tabs button'));
+  var pname=document.getElementById('pname'), psize=document.getElementById('psize'), pprice=document.getElementById('pprice');
+  var size=0, cur=byId[pick.value]||data[0];
+  function eur(n){return n==null?'–':n.toFixed(2).replace('.',',')+' €'}
+  function render(){
+    if(cur.p[size]==null){ var i=cur.p.findIndex(function(x){return x!=null}); if(i>=0) size=i; }
+    disc.style.setProperty('--s',SCALE[size]);
+    tabs.forEach(function(b,i){ b.setAttribute('aria-selected',i===size?'true':'false'); b.disabled=cur.p[i]==null; b.style.opacity=cur.p[i]==null?'.35':''; });
+    pname.textContent=cur.name; psize.textContent=SIZES[size]; pprice.textContent=eur(cur.p[size]);
+  }
+  tabs.forEach(function(b,i){ b.addEventListener('click',function(){ size=i; render(); }); });
+  pick.addEventListener('change',function(){ cur=byId[pick.value]; render(); });
+  [].slice.call(document.querySelectorAll('.row[data-id]')).forEach(function(r){
+    r.addEventListener('click',function(){ var id=r.getAttribute('data-id'); if(!byId[id]) return; cur=byId[id]; pick.value=id; render();
+      document.querySelectorAll('.row.on').forEach(function(x){x.classList.remove('on')}); r.classList.add('on');
+      document.getElementById('sizer').scrollIntoView({behavior:document.documentElement.classList.contains('calm')?'auto':'smooth',block:'center'}); });
+  });
+  // Počasno vrtenje pice ob drsenju (dela na dotik; v calm mirno)
+  if(!document.documentElement.classList.contains('calm')){
+    var last=-1; function tick(){ var y=window.scrollY||0; if(y!==last){ last=y; img.style.transform='rotate('+(y*0.05)+'deg)'; } requestAnimationFrame(tick); } tick();
+    setTimeout(function(){ size=1; render(); },700);
+  }
+  render();
+})();
+</script>
