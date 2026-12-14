@@ -38,9 +38,30 @@ DOPOLNI LASTNIK: lastne fotografije; ali petek res do 15 (tabla pravi pon–pet)
 tudi pnevmatike/karoserijo; e-poštni naslov za obrazec; potrditev 4 znamk + "druga vozila".
 
 ČESAR NI (zato ni na strani): cen, let izkušenj pred 2014, certifikatov, vulkanizerstva,
-karoserije, lastnih fotografij (fotografije na Googlu so od uporabnikov; nismo jih uporabili).
+karoserije.
 
-MEDIJI
+MEDIJI (posodobljeno 14. 12. 2026, 2. različica: PRAVE FOTOGRAFIJE, AI video umaknjen)
+Lastnik je zahteval prave fotografije podjetja. Vse so z javnega Googlovega profila
+"Avtoservis Stojan" (place_id ChIJUWNgMnJwZUcRFOzlyCm4qKE), prenesene 14. 12. 2026.
+Nobena ne kaže prepoznavne osebe ali registrske tablice (zimski posnetek je obrezan tako,
+da vozila ni več v kadru). Ob vsaki fotografiji na strani je drobna navedba vira.
+- media/foto/tabla.jpg, tabla-810.jpg, og.jpg: tabla na delavnici, OBJAVA LASTNIKA na
+  Googlovem profilu (zavihek "Objave lastnika"), izvirnik 3024x4032 (prenos 1800x2400).
+  Navedba: "foto: Google profil Avtoservis Stojan". Hero na vseh napravah.
+- media/foto/delavnica-1.jpg: notranjost delavnice (modro-bele stene, delovne mize),
+  fotografija uporabnika Googla, izvirnik 2400x1800. Navedba: "foto: Google Zemljevidi".
+- media/foto/delavnica-2.jpg: dvigala v delavnici, fotografija uporabnika Googla,
+  izvirnik 756x1008 -> Real-ESRGAN x4 (realesrgan-x4plus), obrezano zgoraj, 1400 px.
+- media/foto/pisarna.jpg: vrata "SPREJEMNA PISARNA", fotografija uporabnika Googla,
+  izvirnik 480x640 -> Real-ESRGAN x4, 960 px.
+- media/foto/zima.jpg: pročelje pozimi s tablo, fotografija uporabnika Googla, izvirnik
+  2400x1351, obrezan desni del brez vozila (1150 px širine), 1000 px.
+- Opomba: na starejših fotografijah (prejšnja tabla) piše tudi VULKANIZERSTVO; na novejši
+  tabli in v objavi lastnika je namesto tega DIAGNOSTIKA, zato pnevmatik ne obljubljamo ->
+  DOPOLNI LASTNIK. Na tabli ob vhodu je tudi javni e-naslov danilo.stojan@gmail.com.
+- Video iz Google Flowa (spodaj) je od 2. različice UMAKNJEN; zapis ostaja kot zgodovina.
+
+PREJ (1. različica, umaknjeno):
 - media/hero.mp4, media/hero-720.mp4, media/poster.jpg: Google Flow (flow.google.com),
   Veo 3.1 Lite, 720p, 8 s, brezplačni paket, 14. 12. 2026, projekt "dec. 14 - 08:23".
   Prompt: "Cinematic static shot inside a clean modern car repair workshop at night. A dark
