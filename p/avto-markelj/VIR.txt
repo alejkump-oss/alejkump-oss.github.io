@@ -61,6 +61,21 @@ FOTOGRAFIJE (vse javne, nobena ne kaže prepoznavne osebe ali berljive tablice)
   fotografa, promocijski letaki (Falken), posnetek vzmeti/dela.
 - Brez AI slik. Zemljevid: Google embed šele ob kliku; pot na prave koordinate.
 
+KRITIK (ločen agent kot lastnica, 14. 12.): sprejeto -> avtovleka brez "kadarkoli"/"non-stop"
+("pokličite, dogovorimo se"); umaknjeni garancija, obroki, "pri škodi uredimo dokumentacijo",
+"prevoz uredimo mi", "običajno hitro", invalidski dostop, "kmetijsko mehanizacijo še pozna";
+opomba o 18.00 na vratih je zdaj na strani; stacionarna 04 530 93 40 dodana; bel napis čez
+tablo umaknjen; na telefonu manjša fotografija, da se slogan vidi. Zavrnjeno: skrivanje
+celotnega razdelka "Kar pride zraven" (to so lastne navedbe podjetja; omiljene na "po dogovoru").
+
 DOPOLNI LASTNICA: delovni čas (17 ali 18), katera številka je za avtovleko, aktualnost
 "brezplačno nadomestno vozilo / shranjevanje gum / obroki", znamke gum in olj, lastne nove
 fotografije (ekipa, delavnica, trgovina), ali še servisirajo kmetijsko mehanizacijo.
+
+MOTION/MEDIA NADGRADNJA (15. 12. 2026, teden pregleda vseh predlogov):
+Stran je PREGLEDANA za MotionSites ozadje/Google Flow video. Namenoma IZPUŠČENO:
+VIR.txt zgoraj izrecno pravi "Brez AI slik" — nov AI/stock video bi to razveljavil
+brez novega dovoljenja lastnice. Namesto tega: dodan je zelo subtilen, počasen
+zoom/pan (CSS "kenburns", 20 s, brez reza/jump) na OBSTOJEČO pravo fotografijo v
+heroju (media/foto/hisa.jpg) — nobena nova slika ali video, miruje pri
+prefers-reduced-motion. Nič drugega na strani ni spremenjeno.
