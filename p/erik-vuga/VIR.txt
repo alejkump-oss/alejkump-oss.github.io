@@ -1,0 +1,60 @@
+VIR.txt — Regeneracija amortizerjev, dvigal in tesnil, Erik Vuga s.p., predogled (AK agencija, 15. 12. 2026)
+
+ARHETIP: "tehnični list" (risba/prerez kot glavni element; title block v monospace; svetel srebrn
+papir z risalno mrežo, črnilo in ena signalna rdeča, vzeta z rdečega hidravličnega valja na njegovi
+fotografiji). Fonti: Geist (naslovi in besedilo), Geist Mono (oznake). Drugačen od zadnjih avto
+predogledov: Avto Markelj (krem/oranžna, Bricolage Grotesque), Avtoservis Stojan (temno modra, Sora,
+diagnostična konzola), Avtoservis Vodnik (temno, Archivo), Avtotek (temno, Saira Condensed),
+Car Spa (črno, Cormorant), in od zadnjih gradenj (Stanka: revija; Škarjarija; Jordana; Studio IV).
+
+WOW: (1) v heroju živ shematski prerez amortizerja, ki se stisne glede na hitrost listanja in ga je
+mogoče stisniti s prstom (pointer events + scroll, deluje na dotik); (2) pripeta scena "Kako poteka
+regeneracija" s 5 stanji istega prereza (razstavljen, pregled, zamenjava tesnila, polnjenje olja,
+preizkus), ki jih vodi listanje ali tap na korak. Risba je shematska in to piše na strani.
+
+DEJSTVA IN VIRI
+- Ime "REGENERACIJA AMORTIZERJEV, DVIGAL IN TESNIL VUGA ERIK S.P.", Partizanska ulica 2, 5000 Nova
+  Gorica, datum vpisa 18. 5. 1994, SKD popravila in vzdrževanje motornih vozil, dejavnosti po bizi:
+  avtoservis, avtooprema, dvigalne in transportne naprave, avtodeli, vulkanizerstvo:
+  bizi.si/VUGA-ERIK-S-P/ in companywall.si/podjetje/vuga-erik-sp/MMEnzEYR (prebrano 15. 12. 2026).
+  CompanyWall: 3 zaposleni, bonitetna ocena A+ 2025 (ni na strani).
+- Telefon 05 302 20 57: Google Zemljevidi, bizi.si, klicni list 15. 12. (vrstica 11).
+- E-pošta erik.vuga@gmail.com: klicni list 15. 12. 2026 (lastnik jo je dal).
+- Google ocena 4,8 / 29 mnenj, kategorija "Avtomobilski servis": Google Zemljevidi, profil
+  "Regeneracija Amortizerjev, Dvigal In Tesnil Vuga Erik S.P.", plus code XJ6R+P8 (15. 12. 2026).
+- Delovni čas pon–pet 7–15, sob/ned zaprto: Google Zemljevidi (15. 12. 2026).
+- Teme iz mnenj (parafrazirane, brez imen, brez cen): 4 amortizerji + ležaji na limuzini (Volvo),
+  isti dan; zadnja amortizerja na električnem avtu (Tesla), nekaj ur; amortizer motorja, ki je puščal
+  na poti v Italijo, isti dan; prazni amortizerji 30 let starega avta v obnovi; hidravlični valj
+  masažne mize; stalna stranka več let; tri različni avtomobili; snažna delavnica; prijazni po
+  telefonu; ugodne cene (na strani ni cen). Znamke vozil na strani niso navedene.
+- Facebook/Instagram: nista najdena (iskanje 15. 12.; razširitev Chrome ni bila povezana, iskano
+  prek DuckDuckGo). Spletna stran: je ni (klicni list: "specializacija brez strani").
+
+FOTOGRAFIJE
+- media/foto/valj-*.jpg: edina fotografija na Google profilu, objava lastnika ("Regeneracija
+  Amortizerjev, Dvigal In Tesnil Vuga Erik S.P.", objavljeno feb. 2026, zajem jun. 2020), rdeč
+  hidravlični valj s kromirano batnico in dvema tesniloma. Original 1080×1080; Real-ESRGAN
+  (realesrgan-x4plus, 2×, GPU in CPU) je na tem računalniku vrnil razmetane ploščice, zato je
+  uporabljen original, izvožen v 1080/900/720 px. Na strani označeno "foto: Google profil podjetja".
+- Risbe amortizerja in ikone: narisane ročno (SVG) za ta predogled, shematske, niso risbe
+  določenega izdelka. Brez AI slik in brez videa.
+
+KRITIK (ločen agent kot stranka in kot oblikovalec, 15. 12.): sprejeto -> naslov brez primerjave
+s konkurenco ("Regeneracija amortizerjev, dvigal in tesnil." namesto "Obnovimo, kar drugi
+zamenjajo."), brez "ne prodamo vam drugega", brez "ena delavnica, ena specializacija", brez
+obljube o rokih v naslovu ("Isti dan, pravijo stranke" je povzetek mnenj), teme iz mnenj brez
+olepšav, "Dopolnite" kot enotna opomba za lastnika, oznaki "novo tesnilo / obrabljeno" na risbi
+v koraku 3, zemljevid na strani Kontakt (prej je širil stran), prazniki v prikazu "zdaj odprto",
+"MERILO 1:1" zamenjano s "shematsko". Zavrnjeno: odstranitev žiga "srečno 2027" (hišno pravilo:
+december se pozna na prvem zaslonu, žig je majhen in resničen) in prestavitev temne scene
+postopka na svetel papir (en temen odsek daje ritem; naslovna vrstica "Risba 02 · postopek"
+jo veže na list).
+
+ČESAR NI (zato ni na strani): cen, garancij, certifikatov, blagovnih znamk, obljub o rokih,
+vulkanizerstva in avtodelov (bizi jih navaja, mnenja ne), števila zaposlenih, fotografij delavnice
+od zunaj.
+
+DOPOLNI LASTNIK: lastne fotografije delavnice in dela; tipi amortizerjev/vozil, ki jih sprejema;
+največje dimenzije valjev; ali servisira dvigala na terenu; ali prodaja tesnila posamezno;
+ali še dela vulkanizerstvo/avtodele; odmor za malico; praznični urnik.
