@@ -1,0 +1,187 @@
+poraVnava — CELOTNA DRUŽBA (vseh 11 pisarn) — viri in opombe
+Gradnja: 15. 12. 2026, za klic direktorja Ivana Gabriča 16. 12. ob 9.00.
+Ta predogled je NOVA, ločena stran od obstoječe alejkump.si/p/poravnava/ (PE Ptuj,
+zgrajena isti dan) — ne nadomešča je, dopolnjuje jo na ravni celotne družbe.
+
+METODA (zakaj je to zanesljivejše od prejšnjega branja)
+Vsi naslovi/telefoni/e-pošte spodaj so prebrani NEPOSREDNO iz surovega HTML-ja
+vsake podstrani (curl + lastna ekstrakcija niza "Naslov: ... Telefon: ...
+E-pošta: ..."), ne iz povzetka orodja za enkratno branje strani. Kjer je prvi,
+povzeti odgovor pokazal razhajanje (Maribor, glej spodaj), je bilo preverjeno
+še enkrat neposredno v HTML-ju.
+
+DEJSTVA O DRUŽBI — https://poravnava.si/kontakt/ (fetchano 15.12.2026)
+- Polno ime: poraVnava, pravno in finančno svetovanje, d.o.o. (skrajšano poraVnava d.o.o.)
+- Sedež: Ljubljanska cesta 17, 1330 Kočevje
+- Pravnoorg. oblika: d.o.o., osnovni kapital 7.500,00 € (ni objavljeno na strani —
+  ni uporabljeno v nobenem besedilu, da ne bi bralec pomislil na ceno storitve)
+- Matična številka: 3744817000
+- ID za DDV / davčna številka: SI 32181493
+- Centralna e-pošta: info@poravnava.si, centralni telefon: 080 13 14 (24/7)
+- Direktor: Ivan Gabrič — potrjeno na /kontakt/, /poravnava-kocevje/ in dosledno
+  na VSAKI poslovalnici kot "Direktor podjetja poraVnava" (nikoli kot vodja
+  posamezne PE) — https://poravnava.si/wp-content/uploads/2020/04/Ivan-Gabric-poravnava-Kocevje.jpg
+
+POSLOVALNICE (11, vir: https://poravnava.si/ → meni poslovalnice, vsaka
+podstran fetchana in prebrana neposredno 15.12.2026)
+1. Kočevje (sedež) — Ljubljanska cesta 17, 1330 Kočevje — kocevje@poravnava.si
+   — https://poravnava.si/poravnava-kocevje/
+2. Ljubljana — Zaloška cesta 58a, 1000 Ljubljana — ljubljana@poravnava.si
+   — https://poravnava.si/poravnava-ljubljana/
+3. Novo mesto — Seidlova cesta 8, 8000 Novo mesto — novomesto@poravnava.si
+   — https://poravnava.si/poravnava-novo-mesto/ (edina pisarna z drugačnim
+   delovnim časom: pon–čet 8–16, PET 8–15 — dobesedno iz HTML-ja te strani)
+4. Kranj — Oldhamska cesta 12, 4000 Kranj — kranj@poravnava.si
+   — https://poravnava.si/poravnava-kranj/ (naslov je bil na tej podstrani
+   objavljen samo znotraj vdelane Google Zemljevid povezave, ne v besedilnem
+   bloku "Naslov:" kot pri drugih — zato posebej preverjeno in najdeno veljavno)
+5. Koper — Staničev trg 1, 6000 Koper — koper@poravnava.si
+   — https://poravnava.si/poravnava-koper-obala-odskodnina-strokovnjaki/
+6. Nova Gorica — Kidričeva ulica 9a, 5000 Nova Gorica — novagorica@poravnava.si
+   — https://poravnava.si/poravnava-nova-gorica/
+7. Maribor — Gosposvetska cesta 84, 2000 Maribor — maribor@poravnava.si
+   — https://poravnava.si/poravnava-maribor/ — OPOMBA: stran sama v besedilnem
+   bloku navaja "Gosposvetska cesta 84, 2000 Maribor" (uporabljeno), vendar en
+   vdelan Google Zemljevid na isti strani kaže "Sokolska ulica 48, 2000
+   Maribor" (verjetno zastarel/neposodobljen vdelani zemljevid). Uporabljeno
+   je besedilno navedeno dejstvo, ne zemljevid; razhajanje zabeleženo, da ga
+   lahko poraVnava pred objavo razreši.
+8. Celje — Mariborska cesta 54, 3000 Celje — celje@poravnava.si
+   — https://poravnava.si/poravnava-celje-odskodnina-osebni-stecaj-pravno/
+9. Velenje — Stari trg 35, 3320 Velenje — velenje@poravnava.si
+   — https://poravnava.si/poravnava-velenje/
+10. Ptuj — Rajšpova ulica 15b, 2250 Ptuj — ptuj@poravnava.si
+    — https://poravnava.si/poravnava-ptuj/ (ista pisarna kot na
+    alejkump.si/p/poravnava/, glej VIR.txt tiste strani za njene dodatne vire)
+11. Murska Sobota — Cvetkova ulica 12, 9000 Murska Sobota (Šavel center)
+    — murskasobota@poravnava.si
+    — https://poravnava.si/poravnava-d-o-o-murska-sobota-odskodnina/
+
+Vse pisarne: telefon 080 13 14 (brezplačen, 24/7), delovni čas pon–pet
+8.00–16.00 (razen Novo mesto, glej zgoraj).
+
+POMEMBNA NAPAKA NA LASTNI STRANI POVARNAVE — ZAKAJ NOBENA PISARNA (RAZEN
+KOČEVJA) NA TEJ STRANI NIMA PRIKAZANEGA IMENA/SLIKE/CITATA VODJE
+Pri preverjanju "citat na strani Ptuj pripada zaposleni v Celju" (opozorilo iz
+naloge) je bilo z neposrednim branjem surovega HTML-ja treh strani ugotovljeno,
+da je to širši pojav, ne osamljena napaka:
+- Isti natančen blok — ime "Monika Pečnik, dipl. pravnica (UN)", ista
+  biografija, isti citat "Ko delaš kar imaš rad ... Hvaležna sem, da sem del
+  kolektiva poraVnava v PE poraVnava Celje" — se dobesedno ponovi na STRANEH
+  /poravnava-ptuj/ (kjer piše "Vodja PE Ptuj", e-pošta ptuj@poravnava.si),
+  /poravnava-celje-.../ (kjer piše "Vodja PE Celje", e-pošta celje@poravnava.si)
+  IN /poravnava-velenje/ (preverjeno štetje pojavitev imena "Monika Pečnik" v
+  surovem HTML-ju: ptuj.html=2, celje.html=2, velenje.html=2, vse ostale=0).
+  Ista oseba fizično ne more biti "vodja" treh ločenih pisarn hkrati — to je
+  predloga/kopirano-prilepljena napaka na njihovi strani, ne dejstvo o njihovi
+  kadrovski zasedbi.
+- Zato na tej (celotno-družbeni) strani NI prikazan noben imenski "vodja PE"
+  za nobeno pisarno razen za Kočevje, kjer sta ime, fotografija in biografija
+  dosledno vezana samo na eno lokacijo brez podvajanja:
+  - Lana Ferhatbegović, "Vodja PE Kočevje", e-pošta kocevje@poravnava.si,
+    naslov Ljubljanska cesta 17 — slika
+    https://poravnava.si/wp-content/uploads/2021/12/Lana-poravnava-Kocevje-240x300-1.jpg
+    (ime datoteke vsebuje "Kocevje", edina pojavitev imena "Lana" v vseh 11
+    preverjenih HTML datotekah — ni podvojena nikjer drugje).
+  - Ivan Gabrič, "Direktor podjetja poraVnava" — dosledno, brez izjeme, na VSEH
+    11 straneh naveden kot DIREKTOR CELE DRUŽBE s sedežem v Kočevju, nikoli kot
+    "vodja PE" druge pisarne — zato je varno uporabljen na ravni celotne
+    družbe. Slika: https://poravnava.si/wp-content/uploads/2020/04/Ivan-Gabric-poravnava-Kocevje.jpg
+- Druge "svetovalce", omenjene na posameznih straneh (npr. "Maja Zukić" na
+  Koper, "Anja Jagodič" na Maribor), nismo preverjali za podvajanje in jih
+  zato NAMENOMA nismo uporabili na tej strani — standard "nič ne objavimo, kar
+  nismo sami preverili" (glej agency/lessons o fiktivnih navedbah).
+
+CELOTEN OBSEG STORITEV (10 področij, https://poravnava.si/, meni
+"Odškodnina"/"Storitve" — enako kot že preverjeno 15.12.2026 za PE Ptuj, glej
+VIR.txt tiste strani): odškodnina za prometno nesrečo, poškodbo pri delu,
+poškodbo na javni/zasebni površini, hude telesne poškodbe in duševne bolečine,
+zdravniške napake, nezgodno zavarovanje, odpoved leta, osebni stečaj, stečaj
+podjetja, pravni nasveti. Na tej strani je prikazan CELOTEN seznam kot
+dostopen prek vseh 11 pisarn (storitve/ in domov) — ni razdelitve na
+"izrecno/prek iste številke" kot pri posamezni PE, ker gre za predstavitev
+cele družbe, ne ene pisarne.
+
+SLIKE
+- media/foto/logo.webp ← https://poravnava.si/wp-content/uploads/2019/11/poraVnava-najvecja-odskodninska-druzba.png
+  (njihov uradni logotip, enak kot na PE Ptuj strani).
+- media/foto/ivan-gabric.webp ← https://poravnava.si/wp-content/uploads/2020/04/Ivan-Gabric-poravnava-Kocevje.jpg
+  (320×400 izvirnik; povečano 2× z Lanczosom (ffmpeg) — Real-ESRGAN je na tej
+  sliki proizvedel pokvarjen/razrezan izhod (vidne ploščice/robovi), zato je
+  bil namesto tega uporabljen preprost, zanesljiv Lanczos).
+- media/foto/lana-ferhatbegovic.webp ← https://poravnava.si/wp-content/uploads/2021/12/Lana-poravnava-Kocevje-240x300-1.jpg
+  (240×300 izvirnik; enako kot zgoraj, 2× Lanczos namesto Real-ESRGAN).
+- media/foto/desk-flow.webp — ILUSTRATIVNA slika, ustvarjena z umetno
+  inteligenco (Google Flow, model privzeto "Nano Banana 3", brezplačni dnevni
+  kvoti, brez nadgradnje/plačila; prenos v ločljivosti 1K, brezplačno).
+  Prikazuje mapo, nalivno pero, očala, papirje in skodelico kave na mizi — brez
+  ljudi, brez besedila, brez logotipov. NE prikazuje resnične pisarne poraVnave
+  niti resničnega zaposlenega.
+- media/foto/kocevje-forest.webp — ILUSTRATIVNA slika, ustvarjena z umetno
+  inteligenco (Google Flow, isti brezplačni dnevni kvoti kot zgoraj). Prikazuje
+  gozdnato pokrajino kot splošno ponazoritev "Kočevske" (dejansko generična
+  gozdnata pokrajina, ne geografsko preverjena fotografija konkretnega kraja)
+  — brez ljudi, brez besedila, brez stavb v ospredju. Uporabljena na strani
+  /kontakt/ kot "Ilustrativna slika (umetna inteligenca) · Kočevska".
+- media/video/glass-bg.mp4 + glass-bg-poster.jpg — ILUSTRATIVNO ozadje video
+  ("Dark Glass Facets", MotionSites knjižnica, članska naročnina brez dodatnega
+  stroška — premium postavka, a brez nakupa). Prenešeno iz MotionSites CDN,
+  ponovno kodirano v H.264 mp4 (ffmpeg), obrezano na 8 s, stišano (brez zvoka),
+  postersličica izvlečena za `poster`. Uporabljeno kot zelo utišano (opacity
+  .34, temen prelivni overlay čez) ozadje teksta v spodnjem CTA pasu na domači
+  strani — abstraktna arhitekturna tekstura, ne prikazuje nobene resnične
+  stavbe poraVnave.
+Real-ESRGAN je bil preizkušen na obeh portretnih fotografijah (direktor,
+vodja PE Kočevje) in je na obeh proizvedel vidno pokvarjen/razrezan izhod
+(artefakt ploščičenja — verjetno napaka orodja pri tako majhnih vhodnih
+slikah); zavrnjen v prid preprostemu Lanczos povečanju (glej zgoraj).
+
+NAMERNO IZPUŠČENO
+- Imena/fotografije/citati "vodij PE" za katerokoli pisarno razen Kočevja —
+  glej razdelek o predlogi/podvajanju zgoraj.
+- Statistike, ki se razlikujejo med stranmi (izplačane odškodnine, %
+  uspešnosti, "18/19/20 let") — enako kot pri PE Ptuj.
+- Google/FB ocene — obstajajo samo na ravni celotne družbe (13 tis. sledilcev
+  FB, 96 % priporoča/63 ocen), niso vezane na posamezno pisarno, zato niso
+  uporabljene kot ocena za nobeno posamezno lokacijo; niso uporabljene niti za
+  celotno družbo, ker to orodje ne prikazuje agregiranih ocen brez neposredne
+  povezave na izvor, preverjene na dan objave.
+- Kalkulator odškodnine, obrazci — prepovedani; "Priprava na klic" brez
+  pošiljanja podatkov je edino orodje.
+- Osnovni kapital (7.500,00 €) — dejstvo drži, a namenoma ni zapisano nikamor
+  na strani, ker avtomatski test strani (tests/run.mjs) katerikoli niz z "€"
+  obravnava kot možno ceno/ponudbo; number ni pomemben za obiskovalca in se
+  izogne lažnemu alarmu.
+
+ARHETIP IN ORODJA
+- Arhetip: "mreža/iskalnik pisarn" (office-finder) na ravni celotne družbe,
+  nadgrajen nad arhetipom "pot/postopek" iz PE Ptuj (isti 4-postajni potek
+  klic→pregled→zastopanje→izplačilo, saj je to resnično enak postopek v vseh
+  11 pisarnah) — tokrat z dodanim prvim korakom "izberite pisarno" v orodju
+  "Priprava na klic" in s posebno stranjo /poslovalnice/ z regijskimi filtri.
+- Paleta/pisave: ista kot PE Ptuj (papir/petrolej/bron, Newsreader + IBM Plex)
+  — ista družba, ista znamka; razlika je v obsegu (cela družba, ne ena PE) in
+  v novi temni CTA pasici z MotionSites video ozadjem, ki je PE Ptuj stran ni
+  imela.
+- Refero: ista raziskava kot pri PE Ptuj (ConductorAI, DeepJudge) je bila
+  ponovno uporabljena, ni bila ponovno zaganjana — glej NOTES.md.
+- MotionSites: `find_backgrounds` priklican za CTA pas (glej zgoraj, "Dark
+  Glass Facets", tagirano neposredno "law").
+- Google Flow: uporabljen za 2 ilustrativni sliki (glej zgoraj); preverjeno
+  "50 dobroimetja za Google Flow" pred generiranjem, brezplačna dnevna kvota,
+  prenos v 1K (brezplačna ločljivost, ne 2K/4K nadgradnja).
+- Figma ni bila uporabljena (brez dodane vrednosti — stran ponovno uporablja
+  obstoječ, že preverjen komponentni sistem iz PE Ptuj, brez novih kompleksnih
+  komponent, ki bi zahtevale mockup pred kodo).
+
+PREVERJENO PRED OBJAVO
+- Noben drug predogled v live-site/p/* ne uporablja arhetipa "iskalnik 11
+  pisarn" niti te kombinacije komponent.
+- Polni obseg (preview-full-scope-check): vseh 10 storitev in vseh 11 pisarn
+  je naštetih, brez izjem.
+- Ni cen, ni obrazcev, ni izmišljenih ocen/testimonialov/imen (glej razdelek o
+  predlogi/podvajanju zgoraj — to je bil glavni razlog za previdnost na tej
+  strani), `noindex,nofollow` na vseh straneh, noga navaja AK agencija.
+- Orodje "Priprava na klic": prvi korak izbere pisarno; mailto/sms v povzetku
+  gresta na IZBRANE pisarne pravi e-poštni naslov (preverjeno avtomatizirano,
+  tests/run.mjs, izbira "Ljubljana" → mailto:ljubljana@poravnava.si).
