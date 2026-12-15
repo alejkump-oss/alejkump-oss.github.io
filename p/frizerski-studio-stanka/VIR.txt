@@ -1,0 +1,118 @@
+VIR.txt — Frizerski studio Stanka (Kržan Stanka s.p.), Cesta bratov Milavcev 70,
+8250 Brežice; predogled (AK agencija, 15. 12. 2026)
+
+ARHETIP: revija (editorial/magazine). Topla vinsko-rožnata paleta na toplem
+papirju, ozek visoko-kontrasten naslovni serif (Besley) + Mulish za besedilo;
+postavitev kot revijalna reportaža (asimetrični naslovi, citati kot izrezki,
+velik letnik "1998" kot naslovnica obletnice), ne barvni trak kot pri I&V.
+Namerno drugače od vseh obstoječih frizerskih/lepotnih predogledov, preverjeno
+15. 12. 2026 v C:\Users\Miro\Documents\GitHub\live-site\p\:
+- frizerski-studio-iv: Instrument Serif/Hanken Grotesk, oranžna, arhetip
+  "barvna karta" (drsni trak odtenkov, ki spreminja barvo strani).
+- frizerski-studio-ksenija, frizerstvo-eos: stare izbirne strani (5 oz. 3
+  predlogov), ne zgrajena stran; barve vijolična/zlata-indigo.
+- frizerski-salon-slobodanka: arhetip galerija, oranžna, Archivo.
+- salon-dotik: Lora, sivkasto-lila (#f3f1f6).
+- zadnje gradnje (ne frizerski saloni, a preverjeno zaradi palete/pisav):
+  avtoservis-stojan (temna navy, mono), gostilna-jordana (Fraunces/Karla),
+  mrak-mikoza (Young Serif/Figtree), avto-markelj (Bricolage/Source Sans,
+  modra-oranžna). Nobena ne uporablja Besley/Mulish ali vinsko-rožnate barve.
+
+OBLIKOVALSKA RAZISKAVA (owner 15. 12. 2026, "uporabi tudi vsa orodja"):
+- Refero MCP (refero_search_styles, poizvedba "elegant feminine beauty salon
+  warm editorial serif"): referenca "Typewolf — a typographer's sales letter"
+  (dusty rose paper, brown-plum ink, ozek visoko-kontrasten serif) je dala
+  smer za paleto in tipografijo; barve in pisave so lastne, ne kopirane.
+- MotionSites (search_prompts, poizvedba "warm dusty rose vintage feminine
+  beauty salon editorial serif small town"): noben zadetek ni ustrezal bolje
+  kot zgornja smer (zadetki so bili 3D/SaaS predloge); knjižnica ni uporabljena
+  dobesedno, stran je ročno kodirana v Astro.
+- Figma ni bil uporabljen (ni bil potreben za to velikost naloge).
+
+POSEBNOST STRANI (wow ideja, specifična za Stanko): studio posluje od
+1. 6. 1998 (glej spodaj) — skoraj 28 let. Naslovnica in zgodba to obravnavata
+kot obletnico revije: velika številka "1998" / štetje let, namesto cenika ali
+barvnega traku.
+
+DEJSTVA IN VIRI
+- Ime, naslov, telefon: iz seznama klicev (klici-2026-12-15-torek.md, vrstica
+  6: "Frizerski studio Stanka (s.p.), Kržan Stanka s.p., Brežice, 041 726
+  069"); naslov in telefon potrjena na Google Zemljevidih ("Frizerski studio
+  Stanka", Cesta bratov Milavcev 70, 8250 Brežice, 041 726 069) in na
+  Facebook strani ("Frizerski studio Stanka", enak naslov in telefon).
+- Ocena 4,8 (42 mnenj), kategorija "Frizerski salon": Google Zemljevidi,
+  15. 12. 2026.
+- Delovni čas (Google Zemljevidi, "Trenutno odprto", 15. 12. 2026, potrjeno
+  tudi z oznako "Trenutno odprto" na Facebook strani): pon–pet 8–18,
+  sob 7–12, ned zaprto.
+- Ustanovitev 1. 6. 1998: Googlov z AI ustvarjen povzetek odstavka "O strani"
+  na Facebook strani Frizerski studio Stanka navaja dobesedno: "Pozdravljeni
+  in dobrodošli! Bilo je 1.6.1998, ko sem odprla vrata Frizerskega studia
+  v..." (preostanek stavka je bil v povzetku odrezan). Na strani je uporabljen
+  samo nesporni del: da je studio odprla leta 1998 in da letos posluje skoraj
+  28 let. Natančna prvotna lokacija (pred Cesto bratov Milavcev) ni navedena.
+- Ekipa: Facebook stran (javni "Osnovni podatki", povzetek Googlovega AI)
+  navaja ekipo "Stanka, Mateja, Sergeja, Adelisa"; ker gre za AI-generiran
+  povzetek (Google sam opozarja, da se lahko zmoti) in se število ne ujema z
+  eno od mnenj (glej spodaj), na strani ni navedenih imen ekipe, le "manjša,
+  domača ekipa" po dokazih iz mnenj.
+- Storitve (striženje, prameni, trajna, barvanje/balayage): Facebook "Osnovni
+  podatki" ("Storitve: striženje, prameni, trajna") + lastne fotografije
+  studia (balayage/prameni, trajna) + mnenja ("Barvanje pramenov, Balayage").
+  Naročanje: po telefonu, SMS-sporočilu ali zasebnem sporočilu na Facebooku
+  (Facebook "Osnovni podatki").
+- Noben cenik, noben delovni čas razen zgornjega, nobena ocena ni izmišljena.
+
+MNENJA (Google Zemljevidi, 15. 12. 2026; parafrazirano, ne dobesedno kopirano
+razen kjer je navedeno z narekovaji)
+- Katarina Zupančič (5 mnenj, pred 8 meseci, storitev "Barvanje pramenov,
+  Balayage"): "zadovoljna dolgoletna stranka 😊" — dolgoletna zvestoba.
+- cvetka kopinja (lokalni vodnik, 62 mnenj): "Vedno zadovoljna, pa ugodne
+  cene, prijazne obe" — ugodne cene, prijaznost.
+- Andreas Achtmann (107 mnenj, nemško govoreč obiskovalec, prevedeno z
+  Googlom): majhen, prijeten salon z dvema prijaznima zaposlenima; kljub
+  jezikovni oviri odlična frizura, cena več kot ugodna.
+- Ingrid Herakovič (9 mnenj): "so fajn punce in znajo dobro narditi frizuro
+  in svetujejo." Odgovor lastnice (pred 6 leti): "Hvala. Z rednim
+  izobraževanjem in vašim zaupanjem, dosegamo cilje." — uporabljeno kot
+  parafraza (redno izobraževanje ekipe).
+- Lastničin lastni zapis ob fotografiji trajne (5. 6. 2024, všečki: 11):
+  "Včasih sem trajne delala zelo veliko😅 Danes jih je pa manj 😀" —
+  uporabljeno skoraj dobesedno v razdelku Zgodba, z narekovaji.
+- En starejši zapis (pred 7 leti, Mojca Bertole Lokar) omenja menjavo osebja
+  kot moteč dejavnik njej osebno; ni uporabljeno (ni reprezentativno in je
+  staro 7 let).
+
+FOTOGRAFIJE (vse iz zavihka Fotografije na Facebook strani "Frizerski studio
+Stanka", zajete 15. 12. 2026 v lastniškem Chromu s posnetki zaslona
+po slikah (brez prenosa datotek), obrezane na samo sliko, nato povečane
+2× z Real-ESRGAN (model realesrgan-x4plus, lokalno, C:\Users\Miro\tools\
+realesrgan). Surovi (obrezani, povečani) posnetki so v raw/, končne različice
+(1200/640 px) v public/media/foto/. Nobena ne kaže prepoznavnega obraza.
+- balayage-zadaj-*.jpg: balayage/prameni na kodrastem bobu, pogled od zadaj,
+  na prostem; objava 7. 10. 2026 ("Drage dame, si želite čudovitih, sijočih
+  in sveže narejenih pramenov?"). Hero.
+- balayage-bob-*.jpg: ista objava (7. 10. 2026), drug kot/kot.
+- trajna-srebrna-*.jpg: velika srebrna trajna, pogled od zadaj, v studiu;
+  objava 5. 6. 2024, z lastničinim citatom o trajnah (glej Mnenja zgoraj).
+- studio-notranjost-*.jpg: notranjost studia (stoli, pulti, stensko
+  umetniško delo); objava 29. 8. 2022.
+- Vse: "foto: Facebook Frizerski studio Stanka".
+- logo.png / logo-160.png: logotip s profila Facebook strani (objava
+  29. 9. 2026, moška in ženska silhueta s škarjami in napisom "Frizerski
+  studio Stanka"); zajet s posnetkom zaslona, povečan z Real-ESRGAN,
+  belo ozadje odstranjeno (prag >235 na RGB -> prosojno) v sharp.
+- Zavrnjeno: fotografije s prepoznavnim obrazom stranke (npr. objava
+  7. 10. 2026 s pogledom od spredaj); promocijski/prazniki grafični posti
+  brez fotografske vsebine.
+
+ČESAR NI (zato ni na strani): cen, imen zaposlenih (glej zgoraj), natančne
+prvotne lokacije studia pred 1998, odstotkov pri oceni, zasebne e-pošte
+lastnice, prejšnjega naslova "Šentlenart".
+
+DOPOLNI LASTNICA: imena ekipe (če želi objaviti), natančen delovni čas v
+decembru/med prazniki, ali striže tudi moške in otroke, nove fotografije
+(studio od zunaj, več pričesk), potrditev ustanovitvenega leta in prvotne
+lokacije, Instagram (če ga ima), javna e-pošta za spletno stran (krzanssk@
+gmail.com je iz klicnega seznama/TIS; frizerskistudiostanka@gmail.com je iz
+Facebook strani — kateri naj bo na strani).
