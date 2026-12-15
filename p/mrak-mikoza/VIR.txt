@@ -65,3 +65,10 @@ BESEDILA AK AGENCIJE (niso trditve o rezultatih)
 - "December: za večjo družbo ali praznično kosilo pokličite vnaprej" je poziv, ne trditev o ponudbi.
 - "Tukaj bo odslej tudi na spletni strani – samodejno": obljuba funkcije ob naročilu (dnevni jedilnik z Facebooka), v predogledu ročno vpisan današnji.
 - Obrazec povpraševanja je v predogledu neaktiven in to pove.
+
+MOTION/MEDIA NADGRADNJA (15. 12. 2026, teden pregleda vseh predlogov):
+Stran je PREGLEDANA za MotionSites ozadje/Google Flow video. Namenoma IZPUŠČENO:
+NOTES.md izrecno pravi "Nobene AI slike" in glavni wow (rastoča pica na krožniku,
+--s spremenljivka) že nosi vso potrebno gibanje na heroju; dodaten video ali ločena
+"kenburns" animacija na isti fotografiji bi se rezala s to skalirno animacijo.
+Stran ostaja nespremenjena to nadgradnjo; obstoječa interakcija šteje kot motion.
