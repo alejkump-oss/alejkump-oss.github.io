@@ -1,0 +1,100 @@
+poraVnava Ptuj — viri in opombe (prenova, 15. 12. 2026)
+
+Vsi viri preverjeni znova 15. 12. 2026 (prejšnje branje 15. 11. 2026, glej
+AI-AGENCY-shift/agency/sales/previews/poravnava/{1,2,3}/NOTES.md za zgodovino).
+
+DEJSTVA
+- Ime enote, naslov (Rajšpova ulica 15b, 2250 Ptuj), telefon 080 13 14,
+  e-pošta ptuj@poravnava.si, delovni čas pon-pet 8-16, vodja PE Ptuj Monika
+  Pečnik (dipl. pravnica (UN), jeziki SL/EN/HR), njen opis ("pridružila se je
+  kolektivu takoj po pridobljenem nazivu ... ovire vidi kot izzive") — vse
+  https://poravnava.si/poravnava-ptuj/ (fetchano 15.12.2026).
+  OPOMBA: citat "Ko delaš kar imaš rad ... Hvaležna sem, da sem del kolektiva
+  poraVnava v PE poraVnava Celje" na isti strani NI Monikin — besedilo samo
+  pravi "PE poraVnava Celje", torej gre za skupno/napačno predlogo citata
+  nekega drugega zaposlenega. Namenoma izpuščen, da ne bi napačno pripisali
+  citata Moniki ali Ptuju (glej agency/lessons o fiktivnih navedbah).
+- Sedež družbe, matična št. 3744817000, direktor Ivan Gabrič:
+  https://poravnava.si/kontakt/, https://poravnava.si/ (vsebuje splošno sliko
+  "Ivan Gabrič Poravnava Kočevje" na vsake podstrani — gre za splošno predlogo
+  strani, ne za ptujsko vsebino; zato Ivan Gabrič ni predstavljen kot oseba v
+  pisarni Ptuj, je naveden le v nogi kot direktor matične družbe).
+- Brezplačen začetni pregled, brez predplačil, strošek šele po izplačilu,
+  izplačilo posredovano v 24 urah: https://poravnava.si/cenik/,
+  https://poravnava.si/vprasanja-in-odgovori/, https://poravnava.si/o-nas/.
+- Celoten obseg storitev družbe (za preverbo polnega obsega, preview-full-scope-check):
+  odškodnina za prometno nesrečo, poškodbo pri delu, poškodbo na javni/zasebni
+  površini, hude telesne poškodbe in duševne bolečine, zdravniške napake,
+  nezgodno zavarovanje, odpoved leta, osebni stečaj, stečaj podjetja, pravni
+  nasveti — https://poravnava.si/ (meni "Odškodnina", "Storitve").
+  Področja, ki jih izrecno navaja PE Ptuj: osebni stečaj, pravni nasveti,
+  odškodnina pri prometni nesreči/delu/javni-zasebni površini — ostale
+  storitve so na strani označene kot dostopne "prek iste številke", ne kot
+  ptujska posebnost.
+- Druge poslovalnice (brez trditve o številu, ker se navedbe na strani
+  razlikujejo): Ljubljana, Novo mesto, Kočevje (sedež), Koper, Murska Sobota,
+  Velenje, Maribor, Celje, Kranj, Nova Gorica — https://poravnava.si/.
+- Google Zemljevidi: "poraVnava.si Ptuj - Strokovnjaki za odškodnine",
+  Rajšpova ulica 15b, 080 1314, kategorija "Pravne storitve", BREZ ocen/mnenj
+  (0 Google ocen na 15.12.2026) — zato na strani ni navedenih ocen za PE Ptuj.
+  Fotografije v Google albumu "Notranjost"/"Objave lastnika" so iz skupnega
+  sestanka podjetja (napis "SESTANEK MAREC 2023, Žalec" na zaslonu) oz.
+  skupinska fotografija celotne ekipe (podjetje, junij 2020) — niso posnete v
+  pisarni Ptuj, zato niso uporabljene kot "njihova pisarna".
+- Facebook "PoraVnava.si - Strokovnjaki za odškodnine" (13 tis. sledilcev,
+  96 % priporoča / 63 ocen) in Instagram @poravnava_z_velikim_v: podatki za
+  CELO družbo, ne za PE Ptuj, zato niso predstavljeni kot ptujske ocene.
+  Facebook razkriva obstoj njihovega lastnega orodja "Preverite koliko
+  odškodnine vam pripada" (kalkulator/obrazec na poravnava.si) in video-objavo
+  o "prvi odškodninski asistentki, ustvarjeni z umetno inteligenco" — ta
+  orodja NISO kopirana; naše orodje "Priprava na klic" je namenoma drugačno:
+  brez obrazca, brez pošiljanja podatkov kamorkoli, deluje samo v brskalniku
+  obiskovalca (glej src/scripts/priprava.js).
+- bizi.si/PORAVNAVA-D-O-O/ vrača 404 (enako kot 15.11.2026); companywall ni
+  preverjan ponovno, ni bil potreben (direktor je potrjen neposredno na
+  poravnava.si/kontakt/).
+
+SLIKE
+- media/foto/logo.webp ← https://poravnava.si/wp-content/uploads/2019/11/poraVnava-najvecja-odskodninska-druzba.png
+  (njihov logotip; skalirano na 640 px širine, WebP).
+- media/foto/monika-pecnik.webp ← https://poravnava.si/wp-content/uploads/2021/09/IMG-1892-scaled.jpg
+  (njihova fotografija vodje PE Ptuj, s podstrani poravnava.si/poravnava-ptuj/;
+  izvirnik 1920×2560, obrezano/pomanjšano na 900×1200, WebP ~60 KB).
+- media/foto/ptuj.webp ← https://images.unsplash.com/photo-1589445615542-c670bdcf5e69
+  (Unsplash, avtor brut carniollus, https://unsplash.com/photos/EZOs1KERIhw,
+  Unsplash License; ilustrativna fotografija starega mestnega jedra Ptuja ob
+  Dravi — NE njihova pisarna, označeno na strani kot "Ilustrativna fotografija").
+  Obrezano na 4:3, pomanjšano na 1200×900, WebP ~58 KB.
+- Real-ESRGAN ni bil potreben: Monikin izvirnik (1920×2560) in fotografija
+  Ptuja (1600×994) sta bila dovolj visoke ločljivosti za uporabljene velikosti;
+  logotip je nizko-ločljiv original (556×189 PNG) brez teksture, zato je bil
+  samo povečan z Lanczos (ni fotografske vsebine, kjer bi AI-nadgradnja nekaj
+  prispevala).
+
+NAMERNO IZPUŠČENO (enako kot v predlogih 1–3, ponovno preverjeno 15.12.2026)
+- Statistike, ki se razlikujejo med stranmi (izplačane odškodnine, % uspešnosti,
+  število primerov/poslovalnic, "18/19/20 let").
+- Certifikati/pečati (Platinasta odličnost D&B, Excellent SME) — objavljeni, a
+  brez preverjanja vsebine.
+- Kalkulator odškodnine (obrazec na poravnava.si) — obrazci so prepovedani;
+  nadomeščen z orodjem "Priprava na klic" brez pošiljanja podatkov.
+- Google/FB ocene — obstajajo samo na ravni celotne družbe, ne PE Ptuj.
+- Ivan Gabrič kot oseba "v pisarni Ptuj" — naveden samo v nogi kot direktor
+  matične družbe (dejstvo, ne prikaz, da dela na Ptuju).
+
+ARHETIP IN ORODJA (sites-must-look-different, previews-show-what-is-special)
+- Arhetip: zemljevid-pot (pot/postopek) — drugačen od treh prejšnjih predlogov
+  za to stranko (1 = pogovor, 2 = velika-tipografija, 3 = revija) in od
+  nedavnih gradenj (loko-design = dark/amber conversation+wizard).
+- Palete, pisave in referenčni slogi: glej NOTES.md v tem direktoriju.
+- Refero: iskanje stilov "law firm legal services trust document process
+  timeline navy paper professional" → ConductorAI (modra načrtovalna pisarna,
+  tehnični diagrami procesa) in DeepJudge (topel papir, "credible before
+  clever", mono indeksiranje) uporabljena kot izhodišče; barve/pisave niso
+  kopirane 1:1, sintetizirane v lasten sistem (glej NOTES.md).
+- MotionSites: find_designs priklican (orodje uporabljeno); knjižnica ni
+  vsebovala nič bolj ustreznega za pravno-dokumentno témo kot Refero, zato
+  dizajn ni temeljil na MotionSites predlogi. Google Flow (hero video) ni bil
+  uporabljen — statičen portret vodje PE in dokumentna estetika bolje
+  ustrezata zaupanja vredni pravni storitvi kot animiran video, in se s tem
+  izogne tveganju, da bi AI-video deloval kot "njihov prostor".
