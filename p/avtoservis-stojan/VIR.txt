@@ -60,6 +60,11 @@ da vozila ni več v kadru). Ob vsaki fotografiji na strani je drobna navedba vir
   tabli in v objavi lastnika je namesto tega DIAGNOSTIKA, zato pnevmatik ne obljubljamo ->
   DOPOLNI LASTNIK. Na tabli ob vhodu je tudi javni e-naslov danilo.stojan@gmail.com.
 - Video iz Google Flowa (spodaj) je od 2. različice UMAKNJEN; zapis ostaja kot zgodovina.
+- 15. 12. 2026 (teden motion/media nadgradnje): stran je PREGLEDANA za MotionSites/Google
+  Flow ozadje, a NAMENOMA IZPUŠČENA. Lastnik je pri 2. različici izrecno zahteval prave
+  fotografije namesto AI videa (glej zgoraj); dodajanje novega MotionSites ozadja bi to
+  odločitev razveljavilo brez novega dovoljenja lastnika. Realne fotografije ostajajo edini
+  medij na strani.
 
 PREJ (1. različica, umaknjeno):
 - media/hero.mp4, media/hero-720.mp4, media/poster.jpg: Google Flow (flow.google.com),
