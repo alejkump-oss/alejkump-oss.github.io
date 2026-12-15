@@ -51,3 +51,11 @@ kjer je bil v ogledalu viden obraz, je zgornji rob obrezan)
 DOPOLNI LASTNICA: delovni čas, ali striže moške in otroke, cene ali vsaj "od", nove fotografije
 (studio od zunaj, notranjost, nove pričeske), potrditev imena (I&V ali Ivka kot glavno), e-pošta
 za povpraševanja, Instagram (če ga ima).
+
+MOTION/MEDIA NADGRADNJA (15. 12. 2026, teden pregleda vseh predlogov):
+Stran je PREGLEDANA za MotionSites ozadje/Google Flow video. Namenoma IZPUŠČENO:
+VIR.txt zgoraj izrecno pravi "Brez AI slik" — nov AI/stock video bi to razveljavil
+brez novega dovoljenja lastnice. Namesto tega: dodan je zelo subtilen, počasen
+zoom/pan (CSS "kenburns", 20 s) na OBSTOJečo pravo fotografijo v heroju
+(media/foto/baker-valovi-*.jpg) — nobena nova slika ali video, miruje pri
+prefers-reduced-motion. Barvni drsni trak (wow element) ni spremenjen.
