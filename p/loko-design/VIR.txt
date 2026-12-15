@@ -35,3 +35,12 @@ KAJ NI NAVEDENO (ni vira, torej ni na strani)
 
 OPOMBA O FUNKCIJI "MOJA ŽELJA"
 Naročnik (lastnik agencije) je prvotno naročil SMS/WhatsApp rezervacijski pripomoček; po spremembi navodila 15. 12. 2026 je ta funkcija ODSTRANJENA in nadomeščena z orodjem "Moja želja" (priprava na posvet, brez pošiljanja podatkov kamorkoli). Ker za smer stila ni bilo mogoče najti njegovih resničnih fotografij različnih frizur (edina javna fotografija je notranjost salona), so kartice smeri narejene kot preproste sheme/ilustracije (SVG), jasno označene kot shematski prikaz in NE kot njegovo delo — v skladu s pravilom, da se slike nikoli ne prikazujejo kot resnične, če to niso.
+
+MOTION/MEDIA NADGRADNJA (15. 12. 2026, teden pregleda vseh predlogov):
+Dodano: MotionSites ozadje-video (id 5f6c6d6a, "Red Yarn Ribbon" — mehka rdeča
+tekstilna panta na kremni podlagi) kot atmosfera za zadnjim odsekom "Delovni čas"
+tik pred nogo; ne hero, ne orodje "Moja želja" (glavni wow, nespremenjeno), ne
+zamenjava fotografije studia. H.264 mp4 (~207 KB, 6 s zanka, 1280 px), poster
+slika, muted/autoplay/loop/playsinline, pri prefers-reduced-motion se video
+skrije. Na strani drobna navedba "ozadje: MotionSites (ponazoritveno), ni
+fotografija salona". Google Flow ni bil uporabljen za to stran.
