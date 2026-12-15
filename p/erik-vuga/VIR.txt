@@ -58,3 +58,12 @@ od zunaj.
 DOPOLNI LASTNIK: lastne fotografije delavnice in dela; tipi amortizerjev/vozil, ki jih sprejema;
 največje dimenzije valjev; ali servisira dvigala na terenu; ali prodaja tesnila posamezno;
 ali še dela vulkanizerstvo/avtodele; odmor za malico; praznični urnik.
+
+MOTION/MEDIA NADGRADNJA (15. 12. 2026, teden pregleda vseh predlogov):
+Stran je PREGLEDANA za MotionSites ozadje/Google Flow video. Namenoma IZPUŠČENO:
+VIR.txt zgoraj izrecno pravi "Brez AI slik in brez videa" — spoštovano v celoti,
+poleg tega bi stock video kazil namenoma netehnično/nekinematsko "tehnični list"
+estetiko. Namesto tega: dodan je zelo subtilen, počasen zoom/pan (CSS "kenburns",
+20 s) na OBSTOJEČO pravo fotografijo hidravličnega valja (media/foto/valj-*.jpg)
+— nobena nova slika ali video, miruje pri prefers-reduced-motion. Interaktivni
+prerez amortizerja (glavni wow) ni spremenjen.
