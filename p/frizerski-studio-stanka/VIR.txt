@@ -120,3 +120,12 @@ decembru/med prazniki, ali striže tudi moške in otroke, nove fotografije
 lokacije, Instagram (če ga ima), javna e-pošta za spletno stran (krzanssk@
 gmail.com je iz klicnega seznama/TIS; frizerskistudiostanka@gmail.com je iz
 Facebook strani — kateri naj bo na strani).
+
+MOTION/MEDIA NADGRADNJA (15. 12. 2026, teden pregleda vseh predlogov):
+Dodano: MotionSites ozadje-video (id 6988cca6, "Rose Headphones" — ženska z vrtnicami
+ob megleni obali) kot atmosfera za temnim odsekom "Kako do termina" (id #termin);
+ne hero, ne zamenjava nobene prave fotografije studia. H.264 mp4 (~396 KB, 6 s zanka,
+1280 px), poster slika, muted/autoplay/loop/playsinline, pri prefers-reduced-motion
+se video skrije in ostane samo statični poster. Na strani je drobna navedba
+"ozadje: MotionSites (ponazoritveno), ni fotografija studia". Google Flow ni bil
+uporabljen (brez dnevnega omejenega kredita ta teden ni bil preverjen za to stran).
