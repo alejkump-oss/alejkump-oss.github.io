@@ -140,3 +140,15 @@ DOPOLNI LASTNICA: delovni čas (če ga želi objaviti), dovoljenje za morebitno
 uporabo fotografij z obrazom (lastničinim ali s pisnim dovoljenjem stranke),
 nove fotografije studia od zunaj/znotraj, potrditev e-pošte
 beautystudiokalis@gmail.com za spletno stran.
+
+MOTION/MEDIA NADGRADNJA (15. 12. 2026, teden pregleda vseh predlogov):
+Zgornja raziskava je namerno izključila Refero/MotionSites za SAM DIZAJN strani
+(lastničino brand gradivo je bogatejši vir). Ta nadgradnja je LOČEN, manjši korak:
+dodano je eno MotionSites ozadje-video (id 9971b8e4, "Floating Blossom" — bel
+cvet na temno smaragdni vodi, ujema se z žajbelj/temno paleto studia) kot
+atmosfera za zaključnim temnim odsekom "Rezervirajte svoj termin" (.band-dark);
+ne hero, ne prej/po drsnik (glavni wow), ne zamenjava nobene njene fotografije.
+H.264 mp4 (~1,0 MB, 6 s zanka, 1280 px), poster slika, muted/autoplay/loop/
+playsinline, pri prefers-reduced-motion se video skrije. Na strani drobna
+navedba "ozadje: MotionSites (ponazoritveno), ni fotografija studia". Google
+Flow ni bil uporabljen za to stran.
