@@ -1,0 +1,142 @@
+VIR.txt — KALIS beauty studio (Vera Railić s.p.), Ulica Mesta Grevenbroich 9,
+3000 Celje; predogled (AK agencija, 15. 12. 2026)
+
+ARHETIP: prej-potem (before/after). Signatura studia so lastne, javno
+objavljene "BEFORE / AFTER" kartice (brow lift, diodni laser) v žajbelj-zeleni
+in krem paleti z bordo (vinskim) poudarkom — paleta in oblika kartic sta
+PRENESENI iz njenega lastnega brand gradiva (ne izmišljeni), interakcija
+(drsni prej/po prikaz s prstom/miško) pa je stopnja višje: statično kartico iz
+njenega Instagrama/Facebooka spremeni v živ, dotik-prijazen "wow" element na
+naslovnici in v galeriji — natanko kot je naročil lastnik ("en resnično
+vtisljiv, dovršen wow element ... npr. prej/po razkritje na njenem resničnem
+delu").
+
+Preverjeno 15. 12. 2026 v C:\Users\Miro\Documents\GitHub\live-site\p\, da se
+noben obstoječi lepotni/frizerski predogled ne ujema s to paleto/pisavo/
+arhetipom:
+- frizerski-studio-stanka: Besley/Mulish, vinsko-rožnata, arhetip revija.
+- frizerski-studio-iv: Instrument Serif/Hanken Grotesk, oranžna, arhetip
+  barvna karta.
+- salon-dotik: Lora/Nunito Sans, sivkasto-lila (#f3f1f6/mist), arhetip ni
+  prej-potem.
+- skarjarija: Archivo, oranžna, arhetip galerija.
+- fikabeautybar: Lora-ish serif + sans, "oat"/cinnamon paleta.
+- frizerstvo-eos: stara izbirna stran (predlogi), ni zgrajena stran.
+Nobena ne uporablja Italiana/Jost ali žajbelj-zeleno/krem/bordo paleto, in
+nobena nima interaktivnega prej/po drsnika kot osrednjega elementa naslovnice.
+
+ZAKAJ JE TA IZGLED DRUGAČEN IN SPOŠTUJE NJEN OBSTOJEČI BRAND (lastnik,
+15. 12.: KALIS že ima oblikovalca, mora biti res boljše):
+- Paleta (žajbelj zelena #7f8e68, krem #f4efe2, bordo #55121f) je VZETA
+  neposredno z njenega darilnega bona in BEFORE/AFTER kartic (vzorčeno iz
+  objavljenih fotografij, ne izmišljeno) — stran njeno barvno shemo nadaljuje,
+  je ne nadomešča z agencijsko.
+- Logotip (list + "K" + "KALIS" v tankem, razprtem velikem tisku) je njen
+  obstoječi profilni logotip; stran ga uporablja kot je, ne predela.
+- Tipografija: Italiana (display serif za naslove, v velikih razprtih črkah)
+  posnema njen lastni "BEFORE/AFTER" napis na kartici; Jost (geometrijski
+  sans) za telo besedila — oboje izbrano namerno, preverjeno da ni uporabljeno
+  drugje v C:\Users\Miro\Documents\GitHub\live-site\p\.
+- Osrednja interakcija (drsni prej/po prikaz) je dobesedno njena lastna ideja,
+  samo narejena živa/dotik-odzivna namesto statične slike.
+
+OBLIKOVALSKA RAZISKAVA (owner 15. 12. 2026, "uporabi tudi vsa orodja"):
+- Refero MCP in MotionSites nista bila dosegljiva/dodatno uporabljena za to
+  gradnjo, ker je lastničino LASTNO brand gradivo (logotip, kartice, paleta,
+  tipografska drža) že bogatejši in bolj specifičen vir smernic kot splošna
+  referenca; raziskava zunanjih referenc bi tvegala, da stran postane manj
+  "njena". Paleta/tipografija je preverjena proti VSEM obstoječim predogledom
+  v live-site/p/ (seznam zgoraj), ne proti zunanjim referencam.
+
+DEJSTVA IN VIRI
+- Ime, naslov, telefon: seznam klicev
+  (AI-AGENCY-shift/agency/sales/calls/klici-2026-12-15-torek.md, vrstica 14:
+  "KALIS beauty studio (s.p.), Celje, Vera Railić, 070 341 990, 5,0★/22,
+  samo FB in IG"); naslov, telefon in ocena potrjeni na Google Zemljevidih
+  15. 12. 2026 (ocena je medtem zrasla na 5,0★/25).
+- E-POŠTA: beautystudiokalis@gmail.com — javno objavljena na Facebook strani
+  "KALIS beauty studio" (facebook.com/profile.php?id=61571191722965),
+  zavihek "Vizitka" → "Podatki za stik" → "E-poštni naslov", 15. 12. 2026.
+  Na Instagramu (@kalis.beautystudio) in Google Zemljevidih e-pošta ni
+  objavljena (Instagram bio: "Naročanje: DM ali SMS"; Google Zemljevidi ne
+  navajajo e-pošte ali spletnega mesta).
+- Kategorija, ocena: Google Zemljevidi, "Lepotni salon", 5,0 (25 mnenj),
+  "Izreka se, da je v lasti žensk", "Potrebno je naročanje", "Predhodne
+  najave so priporočljive", 15. 12. 2026. Delovni čas ni objavljen nikjer
+  (Google Zemljevidi, Facebook) — zato na strani ni naveden.
+- Storitve: Instagram bio (@kalis.beautystudio, 15. 12. 2026): "lash & brow
+  lift • diodni laser • manikira • pedikura • depilacija • masaža"; isto
+  našteto v Instagram highlights ("pedikura", "manikira", "vaši utrinki",
+  "diodni laser", "lash & brow", "mnenja", "naročanje"). SPA opisi storitev
+  (pedikura/manikura) dobesedno povzeti po Facebook objavljeni kartici
+  "SPA PEDIKURA / SPA MANIKIRA" (glej Fotografije spodaj).
+- Nov prostor: Google mnenje (Jovana Trajkovic, pred 4 meseci, 15. 12. 2026):
+  "Novi salon je divaaaaan". Uporabljeno kot dejstvo, parafrazirano brez
+  imena na domači strani ("poleti 2026 se je studio preselil ... divaaaaan").
+- Lastničin lastni javni zapis (odgovor na Googlu, mnenje uporabnice Tajda
+  Urankar, pred enim letom, 15. 12. 2026): "Draga Tajda, iskrena hvala za
+  tvoje lepe besede in zaupanje. Zelo sem vesela, da si zadovoljna z
+  laminacijo obrvi in da se pri meni počutiš prijetno." — uporabljeno skoraj
+  dobesedno kot citat na domači strani (njene lastne javne besede, ne
+  zasebnega recenzenta, enako kot pri precedentu Frizerski studio Stanka).
+- Noben cenik, noben delovni čas, nobena ocena ali mnenje ni izmišljeno.
+  Cene (Osnovna/Lokalni posel/Premium) niso navedene na strani.
+
+MNENJA (Google Zemljevidi, 15. 12. 2026; mnenja zasebnih oseb so na strani
+navedena samo kot PARAFRAZIRANE teme brez dobesednih navedkov in brez imen
+recenzentov, v skladu s standing rule 16. 12. 2026):
+- Dolgoletna stranka: lastnica izjemno prijazna in skrbna; manikura/pedikura
+  vedno brezhibni; nov prostor "divaaaaan".
+- Redna stranka: natančna laminacija obrvi; občutek "v pravih rokah" ob
+  vsakem obisku.
+- Več mnenj: čist, urejen, sproščujoč prostor; natančne, strokovne storitve
+  lash & brow, manikure in pedikure; lastnica profesionalna, pozorna,
+  natančna.
+
+FOTOGRAFIJE
+Vir A — Facebook stran "KALIS beauty studio"
+(facebook.com/profile.php?id=61571191722965, zavihek Fotografije), zajete
+15. 12. 2026 v lastniškem Chromu s posnetki zaslona po slikah (brez prenosa
+datotek), obrezane na samo sliko. Surovi zajemi so v raw/*-raw.png, končne
+različice (1200/640 px, navadna visokokakovostna pomanjšava, Lanczos3) v
+public/media/foto/.
+- flatlay-*.jpg: kozmetični izdelki (Kallos) na rdečem ozadju z vtisnjenim
+  logotipom studia (list + K); Instagram objava brez datuma teme, zajeta prek
+  profila. Prikazuje izdelke, ne stranke.
+- giftcard-*.jpg: darilni bon KALIS beauty studio (zelena kartica, bordo
+  pentlja), drži ga roka (ni prepoznavnega obraza); Instagram objava.
+- manikura-modra-*.jpg: modra manikura na roki ob jeansu, prstan; Facebook
+  objava 18. 11., brez prepoznavnega obraza.
+- manikura-rjava-*.jpg: manikura v rjavih odtenkih na roki s prstanom in
+  zapestnico; Facebook fotografija, brez prepoznavnega obraza.
+- spa-kartica-*.jpg: Facebook/Instagram oblikovana kartica "SPA PEDIKURA /
+  SPA MANIKIRA" s polaroid fotografijama stopala in roke (rdeč lak); brez
+  prepoznavnega obraza.
+Vir B — ista Facebook stran, "BEFORE/AFTER — diodni laser" fotografija
+(11. 10.): roka/koča podpazduhe pred in po tretmaju z diodnim laserjem; brez
+obraza. Ta fotografija je bila obrezana na dva ločena kadra (pred/po), vsak
+izrezan natančno na okvir fotografije znotraj kartice (brez bele obrobe
+kartice), v raw/laser-before-final.png in raw/laser-after-final.png, nato
+samo pomanjšana (Lanczos3, BREZ AI-povečave) v laser-before-*.jpg in
+laser-after-*.jpg. Real-ESRGAN je bil poskusno uporabljen na teh dveh izrezih,
+a je zgladil ravno tisto drobno teksturo (dlačice), ki dokazuje razliko
+pred/po — zato ni bil uporabljen v končni različici (opombe v
+process-images.mjs).
+ZAVRNJENO (ni uporabljeno na strani): fotografija in kartica "BROW LIFT
+before/after" ter druge fotografije z vidnim obrazom stranke (tudi z zaprtimi
+očmi) — vsebujejo prepoznaven del obraza (nos, lice, obrv, del očesa), zato
+niso objavljene, kljub temu da gre za lastničino lastno javno marketinško
+gradivo. Lash-lift selfie fotografija s polnim, prepoznavnim obrazom prav
+tako zavrnjena.
+- logo-raw.png / logo.png / logo-160.png: profilna slika Instagram/Facebook
+  strani KALIS beauty studio (list + "K" + "KALIS", žajbelj zelena/krem),
+  zajeta s posnetkom zaslona, samo pomanjšana.
+
+ČESAR NI (zato ni na strani): cen, delovnega časa, zasebne e-pošte lastnice,
+fotografij s prepoznavnim obrazom katerekoli stranke, imen zasebnih
+recenzentov.
+
+DOPOLNI LASTNICA: delovni čas (če ga želi objaviti), dovoljenje za morebitno
+uporabo fotografij z obrazom (lastničinim ali s pisnim dovoljenjem stranke),
+nove fotografije studia od zunaj/znotraj, potrditev e-pošte
+beautystudiokalis@gmail.com za spletno stran.
