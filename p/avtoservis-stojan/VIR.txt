@@ -82,3 +82,16 @@ PREJ (1. različica, umaknjeno):
   Avto je generiran, ni resnično vozilo stranke.
 - favicon.svg: lastna izdelava (črki AS).
 - Zemljevid: Google Maps embed, naloži se šele ob kliku; pot: maps/dir na prave koordinate.
+
+POPRAVEK (16. 12. 2026, owner approved): zgornja opomba iz 15. 12. je razumela
+"prave fotografije namesto AI videa" preveč dobesedno. Lastnik je 16. 12.
+pojasnil: resnične fotografije ostajajo PRIMARNE in se jih ne nadomešča — to
+drži naprej; dodatek enega MotionSites ozadja-videa v ločenem, novem odseku
+pa je bil izrecno odobren. Dodano: MotionSites ozadje-video (id 20cb665e,
+"Blue Ribbon" — modra svetlobna pentlja na črnem, ujema se z navy/modro paleto)
+kot atmosfera za povsem NOVIM odsekom "Najprej diagnostika. Šele nato
+predračun." med mnenji in lokacijo; hero (prava fotografija table) in
+diagnostični readout nista spremenjena. H.264 mp4 (~375 KB, 6 s zanka,
+1280 px), poster slika, muted/autoplay/loop/playsinline, pri
+prefers-reduced-motion se video skrije. Na strani drobna navedba
+"ozadje: MotionSites (ponazoritveno), ne posnetek delavnice".
