@@ -98,3 +98,16 @@ ARHETIP IN ORODJA (sites-must-look-different, previews-show-what-is-special)
   uporabljen — statičen portret vodje PE in dokumentna estetika bolje
   ustrezata zaupanja vredni pravni storitvi kot animiran video, in se s tem
   izogne tveganju, da bi AI-video deloval kot "njihov prostor".
+
+MOTION/MEDIA NADGRADNJA (16. 12. 2026, owner approved): lastnik je 16. 12. izrecno
+odobril MotionSites ozadje-video tudi za to stran (prejšnja odločitev "Google Flow
+ni bil uporabljen" je ostala v veljavi, a MotionSites video je zdaj namenoma dodan
+kot NOVA, ločena, zaprta zaključna sekcija). Dodano: MotionSites ozadje-video (id
+e3b3eccc, "Misty Trail" — meglena pot skozi zeleno dolino, ujema se z motivom
+"pot/postopek") kot atmosfera za povsem NOVIM zaključnim odsekom "05 · Naprej" na
+dnu strani, za odsekom "Kje in kdaj", pred nogo; ne hero (foto Monike Pečnik), ne
+orodje "Priprava na klic" (glavna posebnost, nespremenjeno), ne zamenjava
+nobene fotografije pisarne. H.264 mp4 (~258 KB, 6 s zanka, 1280 px), poster
+slika, muted/autoplay/loop/playsinline, pri prefers-reduced-motion se video
+skrije. Na strani drobna navedba "ozadje: MotionSites (ponazoritveno), ni
+fotografija pisarne".
