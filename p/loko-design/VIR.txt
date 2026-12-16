@@ -45,10 +45,18 @@ slika, muted/autoplay/loop/playsinline, pri prefers-reduced-motion se video
 skrije. Na strani drobna navedba "ozadje: MotionSites (ponazoritveno), ni
 fotografija salona". Google Flow ni bil uporabljen za to stran.
 
-POPRAVEK (16. 12. 2026, owner approved): odpravljen WebKit/iPhone hrošč, kjer je
-hero fotografija ob hladnem nalaganju ostala nevidna (IntersectionObserver ni
-sprožil prvega preverjanja za element, ki je bil že v pogledu). site.js zdaj ob
-zagonu takoj označi elemente, ki so že v pogledu, namesto da čaka na observer;
-dodano je tudi varnostno preverjanje po "load" dogodku. Preverjeno z A/B testom
-proti stari gradnji (hrošč je obstajal že prej, ni ga povzročila ta nadgradnja).
-Drugi odsevi (reveals) niso spremenjeni.
+POPRAVEK (16. 12. 2026, owner approved): odpravljen WebKit/iPhone hrošč, kjer
+en odsev (data-rv) ni nikoli postal viden. Pravi vzrok, najden s testiranjem
+(A/B proti stari gradnji, lokalni statični strežnik, sledenje dogodkom scroll):
+(1) na strani s <video> elementom WebKit nezanesljivo sproži prve
+IntersectionObserver preverbe za elemente, ki so že v pogledu ob nalaganju;
+(2) pri hitrem/skokovitem scrollanju WebKit zna združiti ("coalesce") več
+dogodkov "scroll" v enega in preskočiti pošiljanje dogodka za vmesni položaj,
+v katerem je bil element kratek čas povsem viden — potrjeno s sledenjem, kjer
+je scrollY preskočil s 3600 naravnost na 4400 brez dogodka za 4000, prav tam,
+kjer je bil element 100 % viden. site.js zdaj: (a) ob zagonu takoj označi
+elemente, ki so že v pogledu, namesto da čaka na observer; (b) poleg
+scroll/resize/load poslušalcev teče kratkotrajno (do 8 s) preverjanje vsakih
+40 ms, ki ne more zamuditi takega okna, in se samo ustavi, ko so vsi odsevi
+razkriti. Preverjeno trikrat zapored lokalno (0 obtičanih), nato v živo.
+Drugi odsevi in njihov čas/slog animacije niso spremenjeni.
