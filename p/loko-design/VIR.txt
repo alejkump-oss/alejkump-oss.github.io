@@ -44,3 +44,11 @@ zamenjava fotografije studia. H.264 mp4 (~207 KB, 6 s zanka, 1280 px), poster
 slika, muted/autoplay/loop/playsinline, pri prefers-reduced-motion se video
 skrije. Na strani drobna navedba "ozadje: MotionSites (ponazoritveno), ni
 fotografija salona". Google Flow ni bil uporabljen za to stran.
+
+POPRAVEK (16. 12. 2026, owner approved): odpravljen WebKit/iPhone hrošč, kjer je
+hero fotografija ob hladnem nalaganju ostala nevidna (IntersectionObserver ni
+sprožil prvega preverjanja za element, ki je bil že v pogledu). site.js zdaj ob
+zagonu takoj označi elemente, ki so že v pogledu, namesto da čaka na observer;
+dodano je tudi varnostno preverjanje po "load" dogodku. Preverjeno z A/B testom
+proti stari gradnji (hrošč je obstajal že prej, ni ga povzročila ta nadgradnja).
+Drugi odsevi (reveals) niso spremenjeni.
