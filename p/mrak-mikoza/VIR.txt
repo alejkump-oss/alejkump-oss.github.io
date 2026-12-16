@@ -72,3 +72,17 @@ NOTES.md izrecno pravi "Nobene AI slike" in glavni wow (rastoča pica na krožni
 --s spremenljivka) že nosi vso potrebno gibanje na heroju; dodaten video ali ločena
 "kenburns" animacija na isti fotografiji bi se rezala s to skalirno animacijo.
 Stran ostaja nespremenjena to nadgradnjo; obstoječa interakcija šteje kot motion.
+
+MOTION/MEDIA NADGRADNJA (16. 12. 2026, owner approved): popravek prejšnje opombe
+(15. 12.) — lastnik je 16. 12. izrecno odobril MotionSites ozadje-video tudi za
+to stran. "Nobene AI slike" iz NOTES.md velja naprej za FOTOGRAFIJE jedi (ostajajo
+izključno prave, gostov/lastnika); MotionSites video je dodan kot ločena,
+ponazoritvena ATMOSFERA, ne kot slika hrane. Dodano: MotionSites ozadje-video
+(id 507cbb4a, "Ember Streaks" — zamegljena oranžna žarnica na črnem, ujema se z
+motivom pečice/ognja) kot zelo podtalna ambienta ZA odsekom "Domače malice, vsak
+dan druge" (edina temna cona strani); zasenčenje je namerno močno (86-95 %
+temno), da prava fotografija zrezka in današnji jedilnik ostaneta popolnoma
+berljiva — video je komaj viden žar na robovih, ne ospredje. Hero (krožnik z
+rastočo pico, glavni wow) ni spremenjen. H.264 mp4 (~93 KB, 6 s zanka, 1280 px),
+poster slika, muted/autoplay/loop/playsinline, pri prefers-reduced-motion se
+video skrije. Na strani drobna navedba "ozadje: MotionSites (ponazoritveno)".
