@@ -1,0 +1,90 @@
+VIR.txt — VEND, keramičarstvo in slikopleskarstvo, predogled (AK agencija, 18. 12. 2026)
+
+ARHETIP: "Apno in glina" — svetla, topla, materialna paleta (apneno bela/paper,
+zažgana glina/clay, zemeljski žajbelj) + Fraunces (serif) + IBM Plex Sans/Mono.
+Namenoma drugačen od zadnjih treh gradenj v ak-previews-src: loko-design (črno/
+jantar, Inter), marko-franc (antracit/cinkova siva, Oswald+Space Mono),
+avtobolanta (črno/rdeča, Space Grotesk+Inter+JetBrains Mono) — vse tri temne;
+ta je edina svetla, krem/glina paleta, s serifnim naslovnim fontom.
+
+OSNOVNI PODATKI IN VIRI
+- Pravno ime, naslov, DŠ 67893929, MŠ 9323058000, datum vpisa 11. 2. 2023,
+  SKD 43.330 (Oblaganje tal in sten): bizi.si/VEND-VERNAD-MUJICIC-S-P/ in
+  companywall.si/podjetje/vend-vernad-mujicic-sp/MMBjbDJq (prebrano 18.12.2026).
+- Telefon 031 252 537: Google Zemljevidi (profil podjetja), bizi.si,
+  companywall.si.
+- E-pošta vernadmujicic88@gmail.com: companywall.si (javni poslovni register/
+  lastni izvori), 18.12.2026. Ni najdena na Googlovih zemljevidih, bizi.si,
+  Instagramu ali mojmojster.net povzetku — companywall.si je bil edini javni
+  vir, zato je navedena z njim kot virom.
+- Ime lastnika "Vernad Mujičić" (ne "Vernard", kot ga je zapisal lastnik po
+  telefonu): soglasno na Google Zemljevidih, bizi.si/AJPES, companywall.si in
+  Instagramu (@keramicarstvo_vend, bio "Keramicarstvo Vend, Vernad Mujicic
+  s.p."). Uporabljen uradni zapis.
+- Google ocena 5,0 / 6 mnenj, kategorija "Pogodbenik za polaganje ploščic":
+  Google Zemljevidi, profil "Vend, keramičarstvo in slikopleskarstvo, Vernad
+  Mujičić s.p.", 18.12.2026. Mnenja niso citirana (brez imen, brez navedka).
+- Storitve (polaganje ploščic/keramičarska dela, laminat, parket, talne obloge
+  vinil/tekstil, suhomontažna dela): Google AI-pregled nad Mojmojster.net
+  imeniki (Keramičar/Keramičarstvo in Pleskar/Slikopleskarstvo, Velenje/
+  Šoštanj/Prebold/Laško/Griže/Stranice/Loče/Rimske Toplice), 18.12.2026.
+  Neposredni profil na mojmojster.net je bil medtem umaknjen iz sistema
+  ("tega izvajalca ni več v sistemu Mojmojster") — zato je uporabljen samo
+  povzetek, ne dobesedno besedilo profila.
+- Fasaderstvo (izdelava in obnova fasade): nudim.si, zadetek v Google iskanju
+  (prikazan izsek), 18.12.2026 — profila nismo odprli neposredno, naveden kot
+  sekundarni vir.
+- Območje delovanja (Velenje, Šoštanj, Prebold, Laško, Griže, Stranice, Loče,
+  Rimske Toplice): izpeljano iz imenikov Mojmojster.net po krajih, kjer se
+  podjetje pojavlja v Top 15 seznamih za keramičarstvo/slikopleskarstvo,
+  18.12.2026.
+- Instagram @keramicarstvo_vend, "Keramicarstvo Vend, Vernad Mujicic s.p.",
+  39 objav, 76 sledilcev: instagram.com/keramicarstvo_vend/, 18.12.2026.
+  Objave kažejo zaključene projekte (kopalnice, keramika, tlakovanje terase,
+  suhomontaža) in družinske fotografije (niso uporabljene na strani).
+
+KRITIK (lastna presoja pred objavo, 18.12.): brez citiranih mnenj z imeni;
+brez cen/cenika/paketov (preverjeno s testnim skriptom); brez izmišljenih let
+izkušenj (uporabljen samo uradni datum vpisa 11.2.2023); brez trditve o
+delovnem času, ker ni bil najden noben uradni tedenski urnik (Google je
+pokazal le dinamični status "Odprto · zapre se ob 17", kar ni zanesljivo kot
+statični podatek) — zato na strani piše "po dogovoru".
+ZAVRNJENO: primerjalni drsnik ("Primerjaj") NE prikazuje iste kopalnice pred
+in po delu — gre za dve ločeni resnični naročili (priprava s ploščicami in
+nivelirnim sistemom / zaključena prha iz drugega objekta). Oba napisa na
+drsniku to izrecno povesta ("Med polaganjem" / "Zaključeno · drug objekt"),
+dodana je tudi pojasnjevalna opomba pod drsnikom, da se zavaja ne bi zgodilo.
+
+DOPOLNI LASTNIK: natančen cenik in garancijski pogoji; potrditev e-pošte
+(najdena le prek companywall.si, ne neposredno od lastnika); uradni delovni
+čas; dodatne fotografije zaključenih del (imamo jih 5, lastnik jih ima vsaj
+39 na Instagramu); morebitne dodatne storitve (vodovodna/električna dela ob
+keramiki).
+
+ČESAR NI (zato ni na strani): cen, citiranih mnenj z imeni, izmišljenih let
+izkušenj, fiksnega tedenskega urnika, trditev o garancijah.
+
+MEDIJI (prenešeno 18.12.2026 z javnega Googlovega profila "Vend, keramičarstvo
+in slikopleskarstvo, Vernad Mujičić s.p.", zavihek "Objave lastnika" — vse
+fotografije je torej naložil sam lastnik, ne naključni obiskovalec)
+- media/foto/rezultat-kad.jpg (+ -1100.jpg, og.jpg): zaključena podstrešna
+  kopalnica s prostostoječo kadjo, velikoformatne svetlo sive ploščice tal in
+  sten, cvetlična stenska tapeta. Izvirnik 1600x1200 (Picasa EXIF, avg. 2023).
+  Hero fotografija in OG slika.
+- media/foto/proces-marmor.jpg (+ -900.jpg): priprava ploščic z marmornim
+  videzom in lesno rebrasto oblogo, nivelirni sistem (sponke/klini) še ni
+  odstranjen. Izvirnik 1200x1600 (Picasa EXIF, avg. 2023).
+- media/foto/proces-les.jpg (+ -900.jpg): polaganje ploščic z lesnim dekorjem
+  v vgrajeni niši, marmorne stene, nivelirni sistem viden. Izvirnik 1200x1600.
+- media/foto/proces-kamen.jpg: polaganje sivih kamnitih ploščic na tla in
+  rebraste lesne obloge na steni, viseča žarnica. Izvirnik 1200x1600.
+- media/foto/rezultat-prha.jpg: zaključena prha — sive kamnite stene, lesni
+  dekor na tleh prhe, steklena pregrada, vgrajeno pohištvo. Izvirnik samo
+  480x640 (najmanjša med petimi fotografijami), zato uporabljena manjša na
+  strani (galerijska kartica, ne hero).
+- Izločena fotografija: med istimi "Objave lastnika" je bila tudi fotografija
+  avtomehanične delavnice z dvema vozilom (Audi na dvigalu) — očitno ne gre za
+  delo podjetja VEND (keramičarstvo/slikopleskarstvo), zato NI uporabljena na
+  strani. Verjetno napačno združena objava na Googlovem profilu.
+- Vse fotografije so bile obrezane/pomanjšane s sharp (resize, mozjpeg), brez
+  spreminjanja vsebine. Nobena ne kaže prepoznavne osebe.
