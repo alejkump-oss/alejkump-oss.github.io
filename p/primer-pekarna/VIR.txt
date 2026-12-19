@@ -1,0 +1,24 @@
+Maison Levain - primer strani "scroll film" (AK agencija, 19.-20. 12. 2026)
+Pekarna, naslov, cene in podatki so IZMIŠLJENI. Stran je predstavitveni primer.
+
+Vizualni viri (vsi: AI-generirano (Higgsfield), predstavitveni primer)
+CDN: https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/
+(slike se nalagajo prek images.higgs.ai resizerja; CORS odprt - Access-Control-Allow-Origin: *, preverjeno 19. 12. 2026)
+
+- hf_20261216_070327_a440d569-421d-4d66-9f86-f1d23a33a8c0.png - pariške strehe ob sončnem vzhodu (hero, okvir 0) - AI-generirano (Higgsfield), predstavitveni primer
+- hf_20261216_070433_d44be296-bb60-4963-9717-322e9ae9c174.png - izložba "MAISON LEVAIN" (rezervna slika, okvir 105) - AI-generirano (Higgsfield), predstavitveni primer
+- hf_20261216_070333_b79da4aa-c9e2-4828-8d96-78a5784b8f02.png - notranjost, sedež ob oknu (sekcija Obisk) - AI-generirano (Higgsfield), predstavitveni primer
+- hf_20261216_070342_04dfb40b-2795-4d22-acd5-f20b4a17b9de.png - raztrgan rogljiček od blizu (sekcija Pekarna, okvir 211) - AI-generirano (Higgsfield), predstavitveni primer
+- hf_20261216_070548_3c087914-d487-4108-8b15-658b5e24a856.mp4 - film A, strehe -> ulica -> izložba (okvirji 0-105) - AI-generirano (Higgsfield, MAGI-2), predstavitveni primer
+- hf_20261216_070551_0752598b-fc9d-4f76-a667-813e73c2f9f7.mp4 - film B, izložba -> pult -> rogljiček (okvirji 106-211) - AI-generirano (Higgsfield, MAGI-2), predstavitveni primer
+
+Pisave (self-host, SIL Open Font License, Google Fonts)
+- fonts/archivo-var-latin.woff2, fonts/archivo-var-latin-ext.woff2 - Archivo variable (wdth 62-125, wght 100-900)
+- fonts/figtree-var-latin.woff2, fonts/figtree-var-latin-ext.woff2 - Figtree variable (wght 300-900)
+
+Knjižnice (CDN)
+- Lenis 1.1.20 - https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js (MIT)
+- mp4box.js 0.5.2 - https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js (BSD-3), nalaga ga web worker
+
+Specifikacija: SPEC-original-en.md (lastnikov prompt). Vsa vidna besedila so prirejena v slovenščino.
+Testni parametri: ?debug=1 (prekrivni panel: način, dekodirani okvirji, trenutni okvir), ?fallback=1 (prisili rezervni način s tremi slikami).
