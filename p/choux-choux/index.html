@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choux Choux · Čisto, rahlo, lahko</title>
+<meta name="description" content="Choux Choux je majhna pekarna za razkošna jutra: kruh z drožmi, brioši in rogljički, pečeni še isti dan. Koncept, izmišljeno podjetje.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ece6df">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23b8894c'/%3E%3Cpath d='M8 18a8 6 0 0 1 16 0z' fill='%23fff9f0'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-ext.woff2" crossorigin>
+<style>
+@font-face{font-family:"DM Sans";font-weight:400 600;font-display:swap;src:url(assets/fonts/dm-sans-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Sans";font-weight:400 600;font-display:swap;src:url(assets/fonts/dm-sans.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bodoni Moda";font-weight:600;font-display:swap;src:url(assets/fonts/bodoni-moda-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bodoni Moda";font-weight:600;font-display:swap;src:url(assets/fonts/bodoni-moda.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --set:#ece6df;--ink:#2a211c;--ink-2:#5b4e45;--cream:#f4f0ea;--page:#efe9e2;--card:#e3d9cc;
+  --cherry:#9a6b35;--gold:#b8894c;--band:#241b16;--line:#2a211c26;--accent:var(--cherry);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --sans:"DM Sans",system-ui,sans-serif;--serif:"Bodoni Moda","Didot","Times New Roman",serif;
+}
+:root.dk{--ink:#f4f0ea;--ink-2:#e3d6c8;--cream:#2a211c;--line:#f4f0ea33;--accent:#e7c18f}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--set);transition:background-color .6s linear;scrollbar-width:none}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+/* clip, ne hidden: body ne sme postati drsnik, sicer sticky ne deluje */
+body{overflow-x:clip;font:400 16px/1.55 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+::selection{background:var(--ink);color:var(--cream)}
+h1,h2,h3,p{margin:0;font-weight:400}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.serif,.num{font-family:var(--serif);font-weight:600;font-optical-sizing:none;font-variation-settings:"opsz" 26}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* glava */
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:44px;padding:24px clamp(16px,4.6vw,66px);color:var(--ink);transition:color .5s}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--page) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #2a211c14;opacity:0;transition:opacity .4s}
+.bar.solid::before{opacity:1}
+.logo{width:min-content;font:600 15px/.95 var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.nav{display:flex;gap:30px;font-weight:500;font-size:14px}
+.nav a{position:relative;opacity:.85;transition:opacity .3s;white-space:nowrap}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav a:hover{opacity:1}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.tag{margin-left:auto;font-size:11px;line-height:1.25;letter-spacing:.02em;opacity:.78}
+.cart{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff9f0;border-radius:99px;padding:9px 14px 9px 16px;font-size:13px;line-height:18px;font-weight:500;white-space:nowrap}
+.bar .cart{margin-left:-16px}
+.cart svg{width:16px;height:16px;fill:currentColor;display:block}
+.count{display:none;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--cream);color:var(--ink);font-size:11px;line-height:18px;font-weight:600;text-align:center}
+.count.on{display:block}
+
+/* film */
+#process{height:1000vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--set)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
+.stage canvas.on{opacity:1}
+.beat{--o:0;--dir:1;--s:34px;position:absolute;inset:0;opacity:var(--o);visibility:hidden;pointer-events:none}
+.beat a{pointer-events:auto}
+.beat.r::before,.beat.l::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--side),var(--set) 0%,color-mix(in srgb,var(--set) 82%,transparent) 20%,color-mix(in srgb,var(--set) 40%,transparent) 34%,color-mix(in srgb,var(--set) 0%,transparent) 48%)}
+.beat.r{--side:to left}.beat.l{--side:to right}
+.block{position:absolute;--t:calc((1 - var(--o))*var(--dir)*var(--s));transform:translateY(var(--t))}
+.beat.r .block,.beat.end .block{right:clamp(16px,6.6vw,96px);width:min(24vw,350px);top:50%;transform:translateY(calc(-50% + var(--t)))}
+.beat.l .block{left:clamp(16px,4.6vw,66px);width:min(28vw,430px);top:31%;transform:translateY(calc(-50% + var(--t)))}
+.num{position:absolute;left:clamp(16px,4.6vw,66px);bottom:clamp(26px,6.5vh,60px);font-size:clamp(44px,5.4vw,80px);line-height:1;letter-spacing:-.02em;color:var(--ink);transition:color .5s}
+.kick{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);transition:color .5s}
+.head{font:600 clamp(36px,4.2vw,64px)/.92 var(--sans);letter-spacing:-.035em;text-transform:uppercase;margin:16px 0 18px;color:var(--ink);transition:color .5s}
+.head span{display:block;white-space:nowrap;transform:translateY(calc((1 - var(--o))*var(--dir)*var(--l)))}
+.head span:nth-child(1){--l:18px}.head span:nth-child(2){--l:30px}.head span:nth-child(3){--l:42px}.head span:nth-child(4){--l:54px}
+.sub{font-size:clamp(20px,1.9vw,30px);line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin:-4px 0 14px;transition:color .5s}
+.para{font-size:15px;line-height:1.5;max-width:34ch;color:var(--ink-2);transition:color .5s}
+.fr{font-weight:500;font-size:12px;line-height:1.4;letter-spacing:.06em;color:var(--ink-2);opacity:.85;margin-top:12px;transition:color .5s}
+.btn{display:inline-flex;align-items:center;gap:14px;border:0;cursor:pointer;background:var(--gold);color:#fff9f0;font:500 12.5px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border-radius:99px;padding:13px 20px 13px 22px;margin-top:22px;transition:transform .45s var(--ease)}
+.btn svg{width:13px;height:10px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .45s var(--ease)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}.btn:hover svg{transform:translateX(4px)}}
+.b1 .top{top:clamp(120px,17vh,160px);left:clamp(16px,4.6vw,66px)}
+.b1 .head{font-size:clamp(54px,7.6vw,120px);line-height:.9;margin:22px 0 0}
+.b1 .sub{font-size:clamp(24px,2.5vw,40px);margin:14px 0 0}
+.b1 .copy{right:clamp(16px,6vw,88px);bottom:clamp(60px,14vh,128px);width:min(25vw,340px)}
+.b1 .para{color:var(--ink)}
+.beat.end .block{width:min(17vw,260px)}
+.end .head{font-size:clamp(32px,2.9vw,52px)}
+.end .para{max-width:30ch}
+
+.slip{position:absolute;width:clamp(128px,11.2vw,172px);padding:18px 16px 16px;background:#f6f2ec;color:#2a211c;border-radius:4px;box-shadow:0 22px 44px -22px #2a211c4d,0 2px 6px -2px #2a211c22;opacity:0}
+.slip h3{font-size:19px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase}
+.slip svg{display:block;width:76%;margin:12px 0 14px;fill:none;stroke:var(--cherry);stroke-width:1.4;stroke-linecap:round}
+.slip p{font-size:12.5px;line-height:1.35}
+
+.rail{position:absolute;top:clamp(170px,24vh,230px);right:clamp(18px,3.4vw,52px);display:flex;flex-direction:column;align-items:center;font:500 11px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);transition:color .5s}
+.rail div{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.38;transition:opacity .4s}
+.rail i{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease),background-color .4s}
+.rail hr{width:1px;height:16px;margin:6px 0;border:0;background:var(--line)}
+.rail .on{opacity:1}
+.rail .on i{background:var(--accent);transform:scale(1.35)}
+
+/* izbor */
+#shop{--ink:#2a211c;--ink-2:#5b4e45;--accent:var(--cherry);position:relative;z-index:2;margin-top:-28px;background:var(--page);color:#2a211c;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -40px #2a211c4d;padding:clamp(96px,14vh,150px) clamp(16px,4.6vw,66px) clamp(64px,9vh,96px)}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(36px,5vh,56px)}
+#shop h2{font:600 clamp(44px,5.6vw,86px)/.9 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
+.row .txt{font-size:15px;line-height:1.5;max-width:31ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.1vw,32px)}
+.item{background:var(--card);border-radius:6px;overflow:hidden;padding-bottom:30px}
+.photo{aspect-ratio:432/331;overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+@media (hover:hover){.item:hover .photo img{transform:translateY(-1.5%) scale(1.05)}}
+.info{padding:20px clamp(18px,2.2vw,32px) 0}
+.info h3{font-weight:500;font-size:18px;line-height:1.3}
+.info .fr{margin-top:4px}
+.price{font-size:16px;margin-top:8px}
+.info .btn{padding:12px 20px 12px 22px;margin-top:20px}
+.info .btn:active{transform:scale(.96)}
+.note{font-size:12px;color:var(--ink-2);margin-top:22px}
+.fly{position:fixed;z-index:30;margin:0;pointer-events:none;overflow:hidden;will-change:transform}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease) var(--d,0ms),transform 1.2s var(--ease) var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* naročnina */
+#subscribe{--accent:#e7c18f;position:relative;z-index:2;background:var(--band);color:#f4f0ea;text-align:center;padding:clamp(72px,11vh,120px) 16px clamp(80px,12vh,128px)}
+#subscribe h2{font:600 clamp(40px,4.6vw,72px)/.9 var(--sans);letter-spacing:-.035em;text-transform:uppercase}
+#subscribe h2 span,#shop h2 span{display:block}
+.lead{font-size:15px;margin:22px auto 30px;max-width:60ch}
+.lead span{opacity:.85}
+form{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+form input{width:min(330px,100%);padding:13px 22px;border:1px solid #f4f0ea99;border-radius:99px;background:none;color:#f4f0ea;font-size:16px;line-height:1.2;outline:0;-webkit-appearance:none;appearance:none;transition:border-color .3s}
+form input::placeholder{color:#f4f0ea;opacity:.7}
+form input:focus{border-color:#f4f0ea}
+form .btn{margin:0}
+.msg{min-height:40px;margin-top:16px;font-size:13px;line-height:1.5}
+.concept{position:absolute;left:16px;right:16px;bottom:24px;font-size:12px;color:#f4f0eabf}
+.concept a{text-decoration:underline;text-underline-offset:3px;color:#f4f0ea}
+
+@media (max-width:1020px){
+  .row{flex-direction:column;align-items:flex-start}
+  .bar{gap:28px}.bar .cart{margin-left:0}.nav{gap:20px}
+}
+@media (max-width:900px){.tag span{display:block}}
+@media (max-width:760px){
+  .bar{justify-content:space-between;gap:12px;padding:18px 16px}
+  .nav{display:none}
+  .tag{margin:0;text-align:center;font-size:10.5px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+/* ožji ležeči zasloni: krajši napisi; ob razmerju 4:3 in na nizkih zaslonih zastor, da besedilo ne pade na film */
+.btn .xt{margin-left:-14px}
+@media (max-width:1240px) and (min-aspect-ratio:6/5) and (min-width:761px),(max-height:520px) and (min-aspect-ratio:6/5){.xt{display:none}}
+@media (max-aspect-ratio:155/100) and (min-aspect-ratio:6/5),(max-height:520px) and (min-aspect-ratio:6/5){.beat.end::before,.b1::before{content:"";position:absolute;inset:0;background:linear-gradient(to left,var(--set) 24%,color-mix(in srgb,var(--set) 0%,transparent) 42%)}}
+/* telefon in pokončni zasloni; ista poizvedba je v JS */
+@media (max-aspect-ratio:6/5),(max-width:760px) and (min-height:521px){
+  .beat{--s:24px}
+  .beat::before,.rail,.slip{display:none!important}
+  .beat.r .block,.beat.l .block,.beat.end .block,.b1 .copy{left:16px;right:16px;top:auto;bottom:7vh;width:auto;transform:translateY(var(--t))}
+  .head,.b1 .head,.end .head{font-size:clamp(40px,9vw,64px);margin:12px 0 10px}
+  .sub{margin-top:0}
+  .b1 .top{left:16px;right:16px;top:auto;bottom:calc(7vh + 196px)}
+  .b1 .head{margin:14px 0 0}
+  .b1 .sub{font-size:22px;margin-top:10px}
+  .num{left:auto;bottom:auto;top:76px;right:16px;font-size:36px}
+}
+/* besedilo 01 je pri teh širinah nižje, zato naslov spustimo, da ne leze na košarico */
+@media (max-aspect-ratio:6/5) and (min-width:380px){.b1 .top{bottom:calc(7vh + 164px)}}
+/* nizki ležeči zasloni (telefon postrani) */
+@media (max-height:520px) and (min-aspect-ratio:6/5){
+  .rail,.slip,.num{display:none}
+  .b1 .top{top:84px}.b1 .head{font-size:46px;margin-top:14px}.b1 .sub{font-size:20px}
+  .b1 .copy{bottom:22px;width:min(28vw,300px)}.b1 .copy .fr{display:none}
+  .beat.r .block,.beat.l .block,.beat.end .block{width:min(29vw,300px);top:56%}
+  .head,.end .head{font-size:30px;margin:10px 0 12px}.sub{font-size:18px;margin-bottom:8px}
+  .para{font-size:13px;line-height:1.4}.btn{margin-top:12px;padding:9px 16px}.kick{font-size:10px;letter-spacing:.12em}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 13 10"><path d="M0 5h12M8 1l4 4-4 4"/></symbol></svg>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="Choux Choux, na vrh strani">Choux Choux</a>
+  <nav class="nav" aria-label="Glavna navigacija">
+    <a href="#shop">Trgovina</a><a href="#process">Naš kruh</a><a href="#shop">Izbor</a><a href="#subscribe">Obisk</a>
+  </nav>
+  <p class="tag"><span>Koncept · </span><span>izmišljeno podjetje</span></p>
+  <a class="cart" id="cart" href="#shop" aria-label="Košarica, prazna">Košarica
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M.6 1.2h1.9c.4 0 .7.3.8.6l.3 1.4h10.9c.5 0 .9.5.8 1l-1.2 5c-.1.5-.5.8-1 .8H5.3c-.5 0-.9-.3-1-.8L2.2 2.4H.6z"/><circle cx="5.9" cy="13" r="1.5"/><circle cx="12" cy="13" r="1.5"/></svg>
+    <b class="count" id="count">0</b>
+  </a>
+</header>
+
+<main id="top">
+<section id="process" aria-label="Od moke do pečenega hlebca">
+  <div class="stage">
+    <canvas id="film" role="img" aria-label="Film peke: moka, testo, vzhajanje, zarez, peka v pečici in narezan kruh z briošem in rogljičkom"></canvas>
+
+    <div class="beat b1">
+      <div class="block top">
+        <p class="kick">Razkošna jutra<span class="xt"> · <span lang="fr">Matins luxuriants</span></span></p>
+        <h1 class="head"><span>Čisto,</span><span>rahlo,</span><span>lahko.</span></h1>
+        <p class="sub serif">Svež kruh, nič odveč.</p>
+      </div>
+      <div class="block copy">
+        <p class="para">Moka, voda, sol in žive droži. Nič drugega in nič na hitro. Kruh, kakršnega si zaslužijo jutra.</p>
+        <p class="fr" lang="fr">Léger, net, suspendu · fraîchement cuit, sans excès.</p>
+        <a class="btn" href="#shop">Poskusite danes<span class="xt">&nbsp;· À goûter</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+      <p class="num" aria-hidden="true">01</p>
+    </div>
+
+    <div class="beat r">
+      <div class="block">
+        <p class="kick">Gnetenje · <span lang="fr">Pétrir</span></p>
+        <h2 class="head"><span>Gladko</span><span>testo.</span></h2>
+        <p class="sub serif">Moč pridnih rok.</p>
+        <p class="para">Na kamnu mleta moka in droži. Testo prepogibamo in obračamo, dokler ni gladko, svilnato in prožno.</p>
+      </div>
+      <p class="num" aria-hidden="true">02</p>
+    </div>
+
+    <div class="beat l">
+      <div class="block">
+        <p class="kick">Vzhajanje · <span lang="fr">Fermenter</span></p>
+        <h2 class="head"><span>Naj</span><span>vzhaja.</span></h2>
+        <p class="sub serif">Naravno, z drožmi.</p>
+        <p class="para">Osemnajst počasnih ur v hladnem prostoru. Divje kvasovke opravijo svoje, sredica pa se odpre sama od sebe.</p>
+      </div>
+      <p class="num" aria-hidden="true">03</p>
+    </div>
+
+    <div class="beat r">
+      <div class="block">
+        <p class="kick">Oblika in rez · <span lang="fr">Façonner</span></p>
+        <h2 class="head"><span>En čist</span><span>rez.</span></h2>
+        <p class="sub serif">Čista struktura.</p>
+        <p class="para">Hlebec zvrnemo iz košarice, potresemo z moko in zarežemo z enim samim gibom, da se v pečici lepo odpre.</p>
+      </div>
+      <p class="num" aria-hidden="true">04</p>
+    </div>
+
+    <div class="beat r">
+      <div class="block">
+        <p class="kick">Peka · <span lang="fr">Cuire</span></p>
+        <h2 class="head"><span>Temna</span><span>skorja.</span></h2>
+        <p class="sub serif">Ravno prav zapečeno.</p>
+        <p class="para">Na kamnu, pri dvesto štiridesetih stopinjah in s&nbsp;paro, da skorja hrusta, sredica pa ostane mehka in zračna.</p>
+      </div>
+      <p class="num" aria-hidden="true">05</p>
+    </div>
+
+    <div class="beat end">
+      <div class="block">
+        <p class="kick" lang="fr">Sélection de pains</p>
+        <h2 class="head"><span>Pečeno</span><span>vsak dan.</span><span>Rahlo</span><span>vzhajano.</span></h2>
+        <p class="sub serif">Izbor · 5,50&nbsp;€</p>
+        <p class="para">Kruh z drožmi, brioši in rogljički, danes zjutraj iz pečice. <span lang="fr">Cuit le jour même.</span></p>
+        <a class="btn" href="#shop">Poskusite danes<span class="xt">&nbsp;· À goûter</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+      </div>
+      <div class="slip" data-r="-6" style="top:58%;left:4.6%"><h3 class="serif">Droži</h3><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M2 17C9 5 16 5 20 15s10 11 16 0 12-10 17 0 11 10 17-1 12-9 17 1 10 9 15 1 9-7 14-4"/></svg><p>Naravno<br>vzhajano</p></div>
+      <div class="slip" data-r="-4" style="top:61%;left:15.2%"><h3 class="serif">Peka</h3><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M2 14c8 12 14 11 19 1s11-9 15 1 11 11 17 0 11-11 17 0 12 9 16-1 11-8 15 1 10 6 17-3"/></svg><p>Vsak dan sveže<br><span lang="fr">cuit le jour même</span></p></div>
+      <div class="slip" data-r="-5" style="top:58%;left:25.8%"><h3 class="serif">Okus</h3><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M2 19C8 8 15 6 21 15s12 9 17-2 11-8 16 2 12 10 18-1 10-10 16 0 11 9 16 1 8-6 14-5"/></svg><p>Uravnotežen<br><span lang="fr">finale maîtrisée</span></p></div>
+      <p class="num" aria-hidden="true">06</p>
+    </div>
+
+    <div class="rail" id="rail" aria-hidden="true"><div>01<i></i></div><hr><div>02<i></i></div><hr><div>03<i></i></div><hr><div>04<i></i></div><hr><div>05<i></i></div><hr><div>06<i></i></div></div>
+  </div>
+</section>
+
+<section id="shop" aria-labelledby="shop-h">
+  <div class="row">
+    <h2 class="rv" id="shop-h"><span>Izbor</span><span>kruha.</span></h2>
+    <div class="txt rv" style="--d:120ms"><p>Tri peke, eno pravilo: sveže in nič odveč. Vse spečemo zjutraj in do večera poide.</p><p class="fr" lang="fr">Sélection de pains · cuit le jour même.</p></div>
+  </div>
+  <div class="grid">
+    <article class="item rv"><div class="photo"><img src="assets/boule.webp" width="1000" height="747" loading="lazy" alt="Okrogel hlebec s temno, pomokano skorjo"></div><div class="info"><h3>Hlebec z drožmi</h3><p class="fr" lang="fr">Pain au levain</p><p class="price">5,50&nbsp;€</p><button class="btn add" type="button" aria-label="V košarico: hlebec z drožmi">V košarico<svg aria-hidden="true"><use href="#arr"/></svg></button></div></article>
+    <article class="item rv" style="--d:110ms"><div class="photo"><img src="assets/brioche.webp" width="1000" height="747" loading="lazy" alt="Trije sijoči zlati brioši, eden odprt"></div><div class="info"><h3>Brioši</h3><p class="fr" lang="fr">Brioche · trio</p><p class="price">5,50&nbsp;€</p><button class="btn add" type="button" aria-label="V košarico: brioši">V košarico<svg aria-hidden="true"><use href="#arr"/></svg></button></div></article>
+    <article class="item rv" style="--d:220ms"><div class="photo"><img src="assets/croissant.webp" width="1000" height="747" loading="lazy" alt="Dva zlata listnata rogljička"></div><div class="info"><h3>Masleni rogljički</h3><p class="fr" lang="fr">Croissant au beurre · deux</p><p class="price">5,50&nbsp;€</p><button class="btn add" type="button" aria-label="V košarico: masleni rogljički">V košarico<svg aria-hidden="true"><use href="#arr"/></svg></button></div></article>
+  </div>
+  <p class="note">Košarica je predstavitvena, nakup ni mogoč.</p>
+</section>
+</main>
+
+<section id="subscribe" aria-labelledby="sub-h">
+  <h2 class="rv" id="sub-h"><span>Razkošna</span><span>jutra,</span><span>vsak teden.</span></h2>
+  <p class="lead rv" style="--d:100ms"><span>Tedenska škatla svežega kruha, pečenega še isto jutro. <span lang="fr" style="opacity:1">Une boîte, chaque semaine.</span></span></p>
+  <div class="rv" style="--d:200ms">
+    <form id="form">
+      <label class="sr" for="mail">Vaš e-naslov</label>
+      <input id="mail" type="email" required autocomplete="off" placeholder="Vaš e-naslov">
+      <button class="btn" type="submit">Naročite se<svg aria-hidden="true"><use href="#arr"/></svg></button>
+    </form>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+  <p class="concept">Koncept · izmišljeno podjetje · <a href="https://alejkump.si/">AK agencija</a></p>
+</section>
+<p class="sr" id="live" role="status"></p>
+
+<script src="assets/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const root = document.documentElement, sec = $('#process'), bar = $('#bar'), cv = $('#film'), ctx = cv.getContext('2d');
+  const N = 361, LAST = N - 1;
+  const phone = matchMedia('(max-aspect-ratio:6/5),(max-width:760px) and (min-height:521px)');
+
+  /* ---------- sličice: najprej grobo (vsaka 32.), nato vse gosteje, vedno najprej najbližje trenutnemu mestu ---------- */
+  const small = innerWidth <= 760 || Math.min(innerWidth, innerHeight) <= 480;
+  const dir = small ? 'assets/film-m/' : 'assets/film/';
+  const imgs = new Array(N), tries = new Uint8Array(N), queued = new Uint8Array(N);
+  const levels = [32, 16, 8, 4, 2, 1].map(s => [...Array(N).keys()].filter(i => i % s === 0 || (s === 32 && i === LAST)));
+  let level = 0, cur = 0, busy = 0;
+  const poster = new Image(); poster.src = 'assets/poster.webp';
+
+  function next() {
+    while (level < levels.length) {
+      let best = -1, d = 1e9;
+      for (const i of levels[level]) if (!queued[i]) { const q = Math.abs(i - cur); if (q < d) { d = q; best = i; } }
+      if (best >= 0) return best;
+      level++;
+    }
+    return -1;
+  }
+  function pump() {
+    while (busy < 8) {
+      const i = next(); if (i < 0) return;
+      queued[i] = 1; busy++;
+      const im = new Image(); im.decoding = 'async';
+      im.onload = () => { imgs[i] = im; busy--; pump(); };
+      im.onerror = () => { busy--; if (++tries[i] < 3) { queued[i] = 0; level = 0; } setTimeout(pump, 400 * tries[i]); };
+      im.src = dir + String(i).padStart(3, '0') + '.webp';
+    }
+  }
+  pump();
+
+  function pick(i) {
+    if (imgs[i]) return imgs[i];
+    for (let k = 1; k < 32; k++) { if (imgs[i - k]) return imgs[i - k]; if (imgs[i + k]) return imgs[i + k]; }
+    return poster.complete && poster.naturalWidth ? poster : null;
+  }
+
+  /* ---------- risanje ---------- */
+  const tiny = document.createElement('canvas'); tiny.width = tiny.height = 8;
+  const tc = tiny.getContext('2d', { willReadFrequently: true }); tc.imageSmoothingQuality = 'high';
+  let rgb = [236, 230, 223], dark = false, shown = null, dirty = true, W = 0, H = 0;
+
+  function measure() {
+    const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r);
+    if (w !== W || h !== H) { cv.width = W = w; cv.height = H = h; dirty = true; }
+  }
+  function backdrop(im) {
+    try {
+      tc.drawImage(im, 0, 0, 8, 8);
+      const d = tc.getImageData(0, 0, 8, 8).data, c = [0, 28, 224, 252];
+      rgb = [0, 1, 2].map(k => Math.round(c.reduce((a, o) => a + d[o + k], 0) / 4));
+    } catch (e) { return; }
+    root.style.setProperty('--set', `rgb(${rgb})`);
+    const lum = (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]) / 255;
+    const was = dark; if (lum < .4) dark = true; else if (lum > .5) dark = false;
+    if (dark !== was) root.classList.toggle('dk', dark);
+  }
+  function fade(x0, y0, x1, y1, x, y, w, h) {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  }
+  function draw(im) {
+    if (im !== shown) backdrop(im);
+    ctx.fillStyle = `rgb(${rgb})`; ctx.fillRect(0, 0, W, H);
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    if (!phone.matches) {
+      const s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s;
+      ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+    } else {
+      const h = H * .5, w = h * iw / ih, x = (W - w) / 2, y = H * .32 - h / 2, e = h * .14;
+      ctx.drawImage(im, x, y, w, h);
+      fade(0, y, 0, y + e, 0, y - 1, W, e + 1);
+      fade(0, y + h, 0, y + h - e, 0, y + h - e, W, e + 1);
+      if (x > 0) { const f = w * .14; fade(x, 0, x + f, 0, x - 1, y, f + 1, h); fade(x + w, 0, x + w - f, 0, x + w - f, y, f + 1, h); }
+    }
+    shown = im; dirty = false; cv.classList.add('on');
+  }
+
+  /* ---------- besedila ---------- */
+  const SEG = [[0, .1], [.103, .236], [.239, .375], [.378, .419], [.422, .697], [.7, 1]];
+  const WIN = [[0, .5], [.2, .85], [.2, .85], [.12, .9], [.25, .85], [.5, 9]];
+  const beats = $$('.beat').map((el, i) => {
+    const [a, b] = SEG[i], from = a + (b - a) * WIN[i][0], to = a + (b - a) * WIN[i][1];
+    /* četrti odsek je krajši od dveh prehodov po .025, zato se prehod tam skrajša, da besedilo doseže polno vidnost */
+    return { el, from, to, ramp: Math.min(.025, (to - from) * .35), o: -1 };
+  });
+  const railItems = $$('#rail div'), slips = $$('.slip').map(el => ({ el, r: +el.dataset.r }));
+  let seg = -1;
+  function text(E) {
+    beats.forEach((b, i) => {
+      const inn = i === 0 ? 1 : clamp((E - b.from) / b.ramp), out = i === 5 ? 1 : clamp((b.to - E) / b.ramp);
+      const o = Math.min(inn, out), key = o + (inn <= out ? 2 : 0);
+      if (key === b.o) return; b.o = key;
+      b.el.style.setProperty('--o', o.toFixed(4));
+      b.el.style.setProperty('--dir', inn <= out ? 1 : -1);
+      b.el.style.visibility = o < .002 ? 'hidden' : 'visible';
+    });
+    let s = 0; SEG.forEach((g, i) => { if (E >= g[0]) s = i; });
+    if (s !== seg) { seg = s; railItems.forEach((d, i) => d.classList.toggle('on', i === s)); }
+    slips.forEach((c, i) => {
+      const n = 1 - (1 - clamp((E - beats[5].from - i * .012) / .05)) ** 3;
+      if (n === c.n) return; c.n = n;
+      c.el.style.opacity = n;
+      c.el.style.transform = `translateY(${(1 - n) * 60}px) rotate(${c.r * n}deg) scale(${.92 + .08 * n})`;
+    });
+  }
+
+  /* ---------- zanka ---------- */
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const lenis = window.Lenis ? new Lenis({ lerp: .09, smoothWheel: !calm, syncTouch: false }) : null;
+  let lastY = -1, still = 0, lastN = -1;
+  function tick(t) {
+    if (lenis) lenis.raf(t);
+    const r = sec.getBoundingClientRect(), y = scrollY;
+    still = y === lastY ? still + 1 : 0; lastY = y;
+    let target = clamp(-r.top / (r.height - innerHeight)) * LAST;
+    if (still > 8) target = Math.round(target);
+    cur += (target - cur) * .14;
+    if (Math.abs(target - cur) < .01) cur = target;
+    const n = Math.round(cur), im = pick(n);
+    if (im && (im !== shown || dirty)) draw(im);
+    if (n !== lastN) { const d = n > lastN ? 1 : -1; lastN = n; for (let k = 1; k < 4; k++) { const p = imgs[n + d * k]; if (p) p.decode().catch(() => {}); } }
+    text(cur / LAST);
+    bar.classList.toggle('solid', r.bottom < 70);
+    requestAnimationFrame(tick);
+  }
+  addEventListener('resize', measure); new ResizeObserver(measure).observe(cv);
+  phone.addEventListener('change', () => { dirty = true; });
+  measure(); requestAnimationFrame(tick);
+
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); e.preventDefault();
+    const to = id === '#top' ? 0 : id;
+    if (lenis) lenis.scrollTo(to, { immediate: calm }); else scrollTo(0, to ? $(to).offsetTop : 0);
+  }));
+
+  /* ---------- prikaz odsekov ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.rv').forEach(el => io.observe(el));
+
+  /* ---------- košarica (samo predstavitev) ---------- */
+  const cart = $('#cart'), count = $('#count'), live = $('#live'); let items = 0;
+  function added() {
+    count.textContent = ++items; count.classList.add('on');
+    cart.setAttribute('aria-label', `Košarica, izdelkov: ${items}`); live.textContent = `V košarici je izdelkov: ${items}.`;
+    count.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
+    cart.animate([{ transform: 'none' }, { transform: 'scale(1.14,.88)', offset: .35 }, { transform: 'scale(.95,1.06)', offset: .65 }, { transform: 'none' }], { duration: 500 });
+  }
+  $$('.add').forEach(b => b.addEventListener('click', () => {
+    if (calm) return added();
+    const src = $('.photo', b.closest('.item')), p = src.getBoundingClientRect(), c = cart.getBoundingClientRect(), f = src.cloneNode(true);
+    f.classList.add('fly'); f.setAttribute('aria-hidden', 'true');
+    Object.assign(f.style, { left: p.left + 'px', top: p.top + 'px', width: p.width + 'px', height: p.height + 'px' });
+    document.body.append(f);
+    const s = 34 / p.width, dx = c.left + c.width / 2 - p.left - p.width / 2, dy = c.top + c.height / 2 - p.top - p.height / 2;
+    f.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1, borderRadius: '0%' },
+      { transform: `translate(${dx * .45}px,${dy * .45 - 90}px) scale(${.5 + s / 2})`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx}px,${dy}px) scale(${s})`, opacity: .2, borderRadius: '40%' }
+    ], { duration: 820, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).finished.then(() => { f.remove(); added(); });
+  }));
+
+  /* ---------- naročnina: ničesar ne pošlje ---------- */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault(); e.target.reset();
+    $('#msg').innerHTML = 'Merci. Vaša prva škatla se peče v petek.<br>To je samo predstavitev, nič ni bilo poslano.';
+  });
+})();
+</script>
+</body>
+</html>

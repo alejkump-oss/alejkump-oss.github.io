@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Stack: smash burgerji, pečeni po naročilu</title>
+<meta name="description" content="Koncept spletne strani za izmišljeno burgernico Maison Stack. Izdelala AK agencija.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120f0d">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/fonts/BodoniModa-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/poster.webp" as="image">
+<style>
+@font-face{font-family:"Bodoni Moda";font-weight:400 900;font-display:swap;src:url(assets/fonts/BodoniModa-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bodoni Moda";font-weight:400 900;font-display:swap;src:url(assets/fonts/BodoniModa-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-weight:400 600;font-display:swap;src:url(assets/fonts/DMSans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Sans";font-weight:400 600;font-display:swap;src:url(assets/fonts/DMSans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--set:#120f0d;--ink:#f3e8d2;--ink-2:#d8cbb3;--cream:#16120f;--page:#16120f;--card:#221c17;--cherry:#f6b71e;--band:#f6b71e;--line:#f3e8d226;--ease:cubic-bezier(.2,.7,.1,1);--serif:"Bodoni Moda","Didot","Times New Roman",serif;--sans:"DM Sans",system-ui,sans-serif}
+:root.dk{--ink:#f3e8d2;--ink-2:#d8cbb3;--cream:#16120f;--line:#f3e8d226;--cherry:#f6b71e}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--set);transition:background-color .6s linear}
+html{overflow-x:hidden;scrollbar-width:none;-webkit-text-size-adjust:100%}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body{overflow-x:clip;color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+html.lenis,html.lenis body{height:auto}
+::selection{background:#f6b71e;color:#1a1512}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+.serif,h1,h2,.logo,.num,.cards h3{font-family:var(--serif);font-optical-sizing:none;font-variation-settings:"opsz" 26}
+h1,h2{font-weight:800;text-transform:uppercase}
+h1 span,h2 span{display:block}
+
+/* glava */
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:44px;padding:24px clamp(16px,4.6vw,66px);pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--page) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);opacity:0;transition:opacity .4s;pointer-events:none}
+.bar.on::before{opacity:1}
+.logo{font-weight:600;font-size:28px;line-height:1;letter-spacing:-.015em;white-space:nowrap}
+.bar nav{display:flex;gap:30px;font-weight:500;font-size:14px}
+.bar nav a{position:relative;opacity:.85;transition:opacity .3s}
+.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.bar nav a:hover{opacity:1}
+.bar nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.cart{margin-left:auto;display:flex;align-items:center;gap:8px;background:#f3e8d2;color:#16120f;font-weight:500;font-size:13px;line-height:18px;border-radius:99px;padding:9px 14px 9px 16px}
+.cart svg{width:16px;height:16px}
+.cart b{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#16120f;color:#f3e8d2;font-size:11px;font-weight:600;line-height:18px;text-align:center}
+.cart b[hidden]{display:none}
+.toast{position:fixed;z-index:21;top:78px;right:clamp(16px,4.6vw,66px);max-width:min(290px,calc(100vw - 32px));padding:12px 16px;border-radius:10px;background:#f3e8d2;color:#1a1512;font-size:13px;line-height:1.4;box-shadow:0 20px 40px -16px #000c;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .4s var(--ease),visibility 0s .3s}
+.toast.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+
+/* film */
+#process{position:relative;height:1100vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--set)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+.stage canvas.on{opacity:1}
+.concept{position:absolute;z-index:3;top:72px;left:clamp(16px,4.6vw,66px);font-size:11px;line-height:1.4;color:var(--ink-2);opacity:.8}
+.concept a{text-decoration:underline;text-underline-offset:2px;padding:6px 0}
+.beat{position:absolute;inset:0;z-index:2;opacity:var(--o);visibility:hidden;pointer-events:none;--o:0;--dir:1}
+.beat a{pointer-events:auto}
+.beat.r::before,.beat.l::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--a),var(--set) 0,color-mix(in srgb,var(--set) 82%,transparent) 20%,color-mix(in srgb,var(--set) 40%,transparent) 34%,transparent 48%)}
+.beat.r::before{--a:270deg}.beat.l::before{--a:90deg}
+.txt{position:absolute;transform:translateY(calc((1 - var(--o))*var(--dir)*34px))}
+.txt h1 span,.txt h2 span{transform:translateY(calc((1 - var(--o))*var(--dir)*var(--d)))}
+.txt span:nth-child(1){--d:18px}.txt span:nth-child(2){--d:30px}.txt span:nth-child(3){--d:42px}.txt span:nth-child(4){--d:54px}
+.kick{font-weight:500;font-size:12px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--cherry)}
+.num{position:absolute;left:clamp(16px,4.6vw,66px);bottom:clamp(26px,6.5vh,60px);font-weight:600;font-size:clamp(44px,5.4vw,80px);line-height:1;letter-spacing:-.02em}
+.txt h2{font-size:clamp(36px,4.2vw,64px);line-height:.9;letter-spacing:-.015em;margin:16px 0 18px}
+.txt p:not(.kick){font-size:15px;line-height:1.5;color:var(--ink-2);max-width:34ch}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:13px 20px 13px 22px;border-radius:99px;background:var(--ink);color:var(--cream);font-weight:500;font-size:14px;line-height:1.55;white-space:nowrap;transition:transform .45s var(--ease)}
+.btn i{font-style:normal;transition:transform .45s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover i{transform:translateX(4px)}
+.r .txt{right:clamp(16px,6.6vw,96px);width:min(24vw,350px);top:50%;translate:0 -50%}
+.l .txt{left:clamp(16px,4.6vw,66px);width:min(28vw,430px);top:31%}
+.b1 .head{top:clamp(120px,17vh,160px);left:clamp(16px,4.6vw,66px)}
+.b1 h1{font-size:clamp(56px,8.4vw,132px);line-height:.87;letter-spacing:-.012em;margin-top:16px}
+.b1 .copy{right:clamp(16px,6vw,88px);bottom:clamp(60px,14vh,128px);width:min(25vw,340px)}
+.b1 .copy::before{content:"";position:absolute;z-index:-1;inset:-64px -60px -44px -80px;background:radial-gradient(closest-side,#120f0de6,#120f0dc7 62%,transparent);filter:blur(6px)}
+.b1 .copy p{color:var(--ink);text-shadow:0 0 14px #120f0d,0 0 28px #120f0d,0 1px 3px #120f0dcc}
+.b6 .txt{width:min(21vw,310px)}
+.b6.r::before{content:none}
+.b6 .txt h2{font-size:clamp(42px,4.3vw,72px);line-height:.88;margin-top:0}
+.b6 .txt p{max-width:30ch}
+.cards>div{position:absolute;width:clamp(128px,11.2vw,172px);padding:18px 16px 16px;border-radius:4px;background:#f3e8d2;color:#1a1512;box-shadow:0 26px 50px -20px #000000cc,0 2px 6px -2px #00000066;opacity:0}
+.cards h3{font-weight:600;font-size:19px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase}
+.cards svg{display:block;width:76%;margin:12px 0 14px;overflow:visible}
+.cards p{font-size:12.5px;line-height:1.35}
+.cards p::first-line{font-family:var(--serif);font-weight:600;font-size:22px}
+.rail{position:absolute;z-index:3;top:clamp(170px,24vh,230px);right:clamp(18px,3.4vw,52px);margin:0;padding:0;list-style:none;font-weight:500;font-size:11px;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.rail li{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rail li+li::before{content:"";width:1px;height:16px;margin-top:6px;background:var(--line)}
+.rail span,.rail i{opacity:.38;transition:opacity .4s,transform .4s var(--ease),background-color .4s}
+.rail i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.rail .on span,.rail .on i{opacity:1}
+.rail .on i{background:var(--cherry);transform:scale(1.35)}
+
+/* ponudba */
+#shop{position:relative;z-index:4;margin-top:-28px;padding:clamp(96px,14vh,150px) clamp(16px,4.6vw,66px) clamp(64px,9vh,96px);background:var(--page);color:#f3e8d2;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -40px #000000b3}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:clamp(36px,6vh,64px)}
+.top h2{font-size:clamp(44px,5.6vw,86px);line-height:.9;letter-spacing:-.015em}
+.top p{font-size:15px;max-width:31ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.1vw,32px);scroll-margin-top:100px}
+.card{background:var(--card);border-radius:10px;box-shadow:inset 0 0 0 1px #f3e8d212;overflow:hidden;padding-bottom:30px}
+.ph{aspect-ratio:432/331;background:#0f0c0a;overflow:hidden}
+.ph div{height:100%;background:center/cover no-repeat;transition:transform 1.2s var(--ease)}
+.card:hover .ph div{transform:translateY(-1.5%) scale(1.05)}
+.info{padding:20px clamp(18px,2.2vw,32px) 0}
+.info h3{font-weight:500;font-size:18px}
+.info p{font-weight:600;font-size:16px;color:var(--cherry)}
+.add{display:inline-flex;gap:14px;margin-top:16px;padding:12px 20px 12px 22px;border-radius:99px;background:#f3e8d2;color:#1a1512;font-weight:500;font-size:14px;white-space:nowrap;transition:transform .3s var(--ease)}
+.add:active{transform:scale(.96)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease) var(--w,0ms),transform 1.2s var(--ease) var(--w,0ms)}
+.rv.in{opacity:1;transform:none}
+.fly{position:fixed;z-index:30;margin:0;pointer-events:none}
+
+/* prijava */
+#subscribe{position:relative;z-index:4;background:var(--band);color:#1a1512;text-align:center;padding:clamp(72px,11vh,120px) 16px clamp(80px,12vh,128px)}
+#subscribe h2{font-size:clamp(40px,4.6vw,72px);line-height:.9;letter-spacing:-.012em}
+#subscribe .lead{font-size:15px;opacity:.85;margin:20px auto 28px;max-width:52ch}
+#subscribe form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#subscribe input{width:min(330px,100%);padding:13px 22px;border:1px solid #1a151299;border-radius:99px;background:none;color:#1a1512;font-size:16px;line-height:22px}
+#subscribe input::placeholder{color:#1a1512;opacity:1}
+#subscribe .btn{margin:0;background:#1a1512;color:#f6b71e}
+#subscribe :focus-visible{outline-color:#1a1512}
+#msg{font-size:13px;min-height:20px;margin-top:16px}
+.made{position:absolute;inset:auto 16px 20px;font-size:12px}
+.made a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
+
+@media (max-width:1020px){.top{flex-direction:column;align-items:flex-start}}
+@media (max-width:760px){
+  .bar{padding:18px 16px}.bar nav{display:none}.logo{font-size:24px}
+  .grid{grid-template-columns:1fr}.concept{top:60px}.toast{top:64px}
+}
+@media (max-width:760px),(max-aspect-ratio:6/5){
+  .beat.r::before,.beat.l::before,.b1 .copy::before,.rail,.cards{display:none}
+  .r .txt,.l .txt,.b1 .copy{left:16px;right:16px;top:auto;bottom:7vh;width:auto;translate:none}
+  .txt h2,.b6 .txt h2{font-size:clamp(40px,9vw,64px)}
+  .b1 .head{top:auto;left:16px;right:16px;bottom:calc(7vh + 150px)}
+  .b1 h1{font-size:clamp(52px,13vw,96px)}
+  .num{left:auto;bottom:auto;top:76px;right:16px;font-size:36px}
+}
+@media (max-width:760px) and (max-height:700px){
+  .b1 .head{bottom:calc(7vh + 138px)}.b1 h1{font-size:44px;margin-top:10px}
+  .txt h2,.b6 .txt h2{font-size:34px;margin:10px 0 12px}.txt p:not(.kick){font-size:14px;max-width:none}.btn{margin-top:14px}
+}
+/* telefon v ležečem položaju: prenizko za kartice in kazalo */
+@media (max-height:500px) and (min-width:761px) and (min-aspect-ratio:6/5){
+  .cards,.rail,.num{display:none}
+  .concept{top:60px}.bar{padding-top:16px;padding-bottom:16px}
+  .b1 .head{top:104px}.b1 h1{font-size:52px}.b1 .copy{bottom:28px}
+  .l .txt{top:96px}.r .txt{width:min(27vw,350px);top:56%}
+  .txt h2,.b6 .txt h2{font-size:34px;margin:10px 0 12px}.txt p:not(.kick){font-size:14px}.btn{margin-top:14px;padding:9px 16px 9px 18px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#process">Maison Stack</a>
+  <nav aria-label="Glavni meni"><a href="#shop">Ponudba</a><a href="#process">Zgodba</a><a href="#burgerji">Burgerji</a><a href="#subscribe">Obisk</a></nav>
+  <button class="cart" type="button" aria-label="Košarica">Košarica
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 2h2l1.6 8h7.6L14 4.6H3.6"/><circle cx="5.8" cy="13" r="1"/><circle cx="11.2" cy="13" r="1"/></svg>
+    <b hidden>0</b></button>
+</header>
+<div class="toast" role="status"></div>
+
+<main>
+<section id="process" aria-label="Kako nastane burger">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <p class="concept">Koncept · izmišljeno podjetje · <a href="https://alejkump.si/">AK agencija</a></p>
+
+    <div class="beat b1" style="--o:1;visibility:visible">
+      <div class="txt head"><p class="kick">Smash burgerji · po naročilu</p><h1><span>Stisk.</span><span>Cvrk.</span><span>Slast.</span></h1></div>
+      <div class="txt copy"><p>Sveže meso, razbeljena plošča in en močan pritisk. Tanki polpeti, hrustljava skorja, brez bližnjic.</p><a class="btn" href="#shop">Naročite zdaj <i>→</i></a></div>
+      <span class="num">01</span>
+    </div>
+    <div class="beat r"><div class="txt"><p class="kick">Zapečeno</p><h2><span>Skorja,</span><span>ki</span><span>hrusta.</span></h2><p>Devetdeset sekund na vsaki strani, da robovi postanejo čipkasti, vrh pa temno rjav.</p></div><span class="num">02</span></div>
+    <div class="beat l"><div class="txt"><p class="kick">Sir</p><h2><span>Počasi</span><span>se</span><span>stopi.</span></h2><p>Ena rezina naravnost na vročino. Potem jo pustimo pri miru, dokler ne steče čez rob.</p></div><span class="num">03</span></div>
+    <div class="beat r"><div class="txt"><p class="kick">Sestava</p><h2><span>Plast</span><span>na</span><span>plast.</span></h2><p>Brioš, solata, paradižnik, kumarice, meso, omaka. Vsaka plast si svoje mesto zasluži.</p></div><span class="num">04</span></div>
+    <div class="beat l"><div class="txt"><p class="kick">Hišni recept</p><h2><span>Omaka</span><span>brez</span><span>mere.</span></h2><p>Zmešamo jo vsako jutro in z njo nikoli ne skoparimo.</p></div><span class="num">05</span></div>
+    <div class="beat r b6">
+      <div class="cards" aria-hidden="true">
+        <div style="top:17%;left:7.6%" data-r="-6"><h3>Enojni</h3><svg viewBox="0 0 100 8" fill="none" stroke="#c98a00" stroke-width="1.4" stroke-linecap="round"><path d="M1 5c8-6 13-4 18 0s11 3 17-1 12-3 17 1 12 3 17-1 12-4 29 1"/></svg><p>9&nbsp;€<br>en polpet, en sir</p></div>
+        <div style="top:20%;left:22.4%" data-r="-4"><h3>Dvojni</h3><svg viewBox="0 0 100 8" fill="none" stroke="#c98a00" stroke-width="1.4" stroke-linecap="round"><path d="M1 4c7 4 12 4 18 0s12-3 17 1 12 2 18-2 11-2 16 2 13 3 29-2"/></svg><p>12&nbsp;€<br>hišni favorit</p></div>
+        <div style="top:50%;left:8.4%" data-r="-5"><h3>Trojni</h3><svg viewBox="0 0 100 8" fill="none" stroke="#c98a00" stroke-width="1.4" stroke-linecap="round"><path d="M1 5c9-5 14-4 19 0s10 2 16-2 13-1 18 2 11 1 17-2 12-2 28 2"/></svg><p>15&nbsp;€<br>za zelo lačne</p></div>
+      </div>
+      <div class="txt"><h2><span>Burger,</span><span>vreden</span><span>vsake</span><span>lakote.</span></h2><p>Stisnjeni polpeti, stopljen sir, prave sestavine. Težko se mu boste uprli.</p><a class="btn" href="#shop">Poglejte ponudbo <i>→</i></a></div>
+      <span class="num">06</span>
+    </div>
+
+    <ol class="rail" aria-hidden="true"><li class="on"><span>01</span><i></i></li><li><span>02</span><i></i></li><li><span>03</span><i></i></li><li><span>04</span><i></i></li><li><span>05</span><i></i></li><li><span>06</span><i></i></li></ol>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="top"><h2 class="rv"><span>Tri višine,</span><span>isti</span><span>okus.</span></h2><p class="rv" style="--w:120ms">Isto meso, ista plošča, ista omaka. Izberite, kako visok naj bo, za ostalo poskrbimo mi.</p></div>
+  <div class="grid" id="burgerji">
+    <article class="card rv"><div class="ph" role="img" aria-label="Enojni burger z enim polpetom in sirom"><div style="background-image:url(assets/img/enojni.webp)"></div></div><div class="info"><h3>Enojni</h3><p>9&nbsp;€</p><button class="add" type="button">Dodajte v košarico <span>→</span></button></div></article>
+    <article class="card rv" style="--w:110ms"><div class="ph" role="img" aria-label="Dvojni burger z dvema polpetoma in dvema rezinama sira"><div style="background-image:url(assets/img/dvojni.webp)"></div></div><div class="info"><h3>Dvojni</h3><p>12&nbsp;€</p><button class="add" type="button">Dodajte v košarico <span>→</span></button></div></article>
+    <article class="card rv" style="--w:220ms"><div class="ph" role="img" aria-label="Trojni burger s tremi polpeti na lesenem nabodalu"><div style="background-image:url(assets/img/trojni.webp)"></div></div><div class="info"><h3>Trojni</h3><p>15&nbsp;€</p><button class="add" type="button">Dodajte v košarico <span>→</span></button></div></article>
+  </div>
+</section>
+
+<section id="subscribe">
+  <h2><span>Ne zamudite</span><span>dobrega</span><span>burgerja.</span></h2>
+  <p class="lead">Nove ponudbe, skriti burgerji in kakšna priloga na račun hiše, naravnost v vaš e-poštni predal.</p>
+  <form><input type="email" required autocomplete="off" placeholder="Vaš e-naslov" aria-label="Vaš e-naslov"><button class="btn" type="submit">Prijavite se <i>→</i></button></form>
+  <p id="msg" role="status"></p>
+  <p class="made">Koncept · izmišljeno podjetje. Stran je izdelala <a href="https://alejkump.si/">AK agencija</a>.</p>
+</section>
+</main>
+
+<script src="assets/lib/lenis-1.1.13.min.js"></script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const narrow = matchMedia('(max-width:760px),(max-aspect-ratio:6/5)');
+const section = $('#process'), stage = $('.stage'), canvas = $('canvas'), ctx = canvas.getContext('2d', { alpha: false });
+const bar = $('.bar'), N = 919, LAST = N - 1;
+
+/* ---------- nalaganje sličic ----------
+   film.json: barva ozadja vsake sličice + kazalo paketov [sličica, velikost, ...].
+   Paket 0 vsebuje vsako 8. sličico celega filma, paketi 1-6 preostale sličice posnetkov. */
+const phone = innerWidth <= 760 || Math.min(screen.width, screen.height) <= 500;
+const SET = phone ? 'm' : 'd', STEP = phone ? 2 : 1, THUMB = phone ? 360 : 640;
+const blobs = new Array(N), bg = new Array(N).fill('#120f0d');
+const sharp = new Map(), thumbs = new Map(), busy = new Set(), thumbQ = [];
+let version = 0, active = 0, thumbActive = 0, thumbsOk = 'createImageBitmap' in window;
+
+async function decode(blob, width) {
+  if ('createImageBitmap' in window) {
+    return width ? createImageBitmap(blob, { resizeWidth: width, resizeHeight: Math.round(width * 9 / 16), resizeQuality: 'medium' }) : createImageBitmap(blob);
+  }
+  const im = new Image(), url = URL.createObjectURL(blob);
+  im.src = url;
+  try { await im.decode(); } finally { URL.revokeObjectURL(url); }
+  return im;
+}
+async function loadPack(i, index) {
+  const list = index[i]; let total = 0;
+  for (let k = 1; k < list.length; k += 2) total += list[k];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(`assets/film/${SET}-${i}.bin`);
+      if (!res.ok) throw new Error(res.status);
+      const buf = new Uint8Array(total); let got = 0, k = 0, at = 0;
+      const emit = () => {
+        while (k < list.length && at + list[k + 1] <= got) {
+          const g = list[k], end = at + list[k + 1];
+          if (!blobs[g]) { blobs[g] = new Blob([buf.subarray(at, end)], { type: 'image/webp' }); if (!i) thumbQ.push(g); }
+          at = end; k += 2;
+        }
+      };
+      if (res.body && res.body.getReader) {
+        const rd = res.body.getReader();
+        for (;;) { const { done, value } = await rd.read(); if (done) break; buf.set(value, got); got += value.length; emit(); }
+      } else { const a = new Uint8Array(await res.arrayBuffer()); buf.set(a); got = a.length; emit(); }
+      if (got !== total) throw new Error('nepopoln paket');
+      return;
+    } catch (e) {
+      if (attempt >= 4) throw e;
+      await new Promise(r => setTimeout(r, 800 * 2 ** attempt));
+    }
+  }
+}
+async function loadFilm() {
+  const meta = await (await fetch('assets/film/film.json')).json();
+  for (let i = 0; i < N; i++) bg[i] = '#' + meta.bg.substr(i * 6, 6);
+  drawn = null;
+  const index = meta[SET];
+  await loadPack(0, index);
+  const left = [0, 1, 2, 3, 4, 5]; let ok = true;
+  const next = async () => {
+    while (left.length) {
+      const c = cur / 153 - .5;                       /* najprej posnetek, ki ga obiskovalec gleda */
+      left.sort((a, b) => Math.abs(a - c) - Math.abs(b - c));
+      try { await loadPack(left.shift() + 1, index); } catch { ok = false; }
+    }
+  };
+  await Promise.all([next(), next()]);
+  window.__filmReady = ok;
+}
+const poster = new Image();
+poster.onload = () => { version++; };
+poster.src = 'assets/img/poster.webp';
+
+/* Odkodirane slike hranimo samo v oknu okoli trenutne sličice, da telefonu ne zmanjka pomnilnika. */
+const AHEAD = phone ? 16 : 12, BEHIND = 5, KEEP = phone ? 30 : 22;
+function pump(want, dir) {
+  const start = g => {
+    if (active >= 5 || g < 0 || g > LAST || !blobs[g] || sharp.has(g) || busy.has(g)) return;
+    busy.add(g); active++;
+    decode(blobs[g]).then(b => { if (Math.abs(g - cur) > KEEP + 4) b.close && b.close(); else { sharp.set(g, b); version++; } })
+      .catch(() => {}).finally(() => { busy.delete(g); active--; });
+  };
+  const base = want - want % STEP;
+  for (let i = 0; i <= AHEAD; i += STEP) { start(base + i * dir); if (i && i <= BEHIND) start(base - i * dir); }
+  while (thumbsOk && thumbQ.length && thumbActive < 2) {
+    const g = thumbQ.shift(); thumbActive++;
+    decode(blobs[g], THUMB).then(b => { if (b.width > THUMB) { thumbsOk = false; b.close(); } else { thumbs.set(g, b); version++; } })
+      .catch(() => { thumbsOk = false; }).finally(() => { thumbActive--; });
+  }
+  for (const [g, b] of sharp) if (Math.abs(g - want) > KEEP) { b.close && b.close(); sharp.delete(g); }
+}
+function pick(want) {
+  let best = null, score = 1e9;
+  for (const [g, b] of sharp) { const s = Math.abs(g - want); if (s < score) { score = s; best = { g, b, k: 's' + g }; } }
+  for (const [g, b] of thumbs) { const s = Math.abs(g - want) + 3; if (s < score) { score = s; best = { g, b, k: 't' + g }; } }
+  return best || (poster.naturalWidth ? { g: 0, b: poster, k: 'p' } : null);
+}
+
+/* ---------- risanje ---------- */
+let W = 0, H = 0, cur = 0, drawn = null, seen = -1, lastSet = '';
+function measure() {
+  const d = Math.min(devicePixelRatio || 1, 2), r = stage.getBoundingClientRect();
+  const w = Math.round(r.width * d), h = Math.round(r.height * d);
+  if (w !== W || h !== H) { canvas.width = W = w; canvas.height = H = h; drawn = null; }
+}
+const rgba = (hex, a) => `rgba(${parseInt(hex.substr(1, 2), 16)},${parseInt(hex.substr(3, 2), 16)},${parseInt(hex.substr(5, 2), 16)},${a})`;
+function feather(x0, y0, x1, y1, rx, ry, rw, rh, c) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  g.addColorStop(0, c); g.addColorStop(1, rgba(c, 0));
+  ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh);
+}
+function draw(want) {
+  if (drawn !== null && seen === want + ':' + version) return;
+  seen = want + ':' + version;
+  const p = pick(want); if (!p || p.k === drawn) return;
+  drawn = p.k;
+  const c = bg[p.g];
+  ctx.fillStyle = c; ctx.fillRect(0, 0, W, H);
+  if (!narrow.matches) {
+    const s = Math.max(W / 16, H / 9) * 1.006,   /* posnetek ima ob robu 2 px temne črte */
+          w = s * 16, h = s * 9;
+    ctx.drawImage(p.b, (W - w) / 2, (H - h) / 2, w, h);
+  } else {
+    const h = Math.round(H * .5), w = Math.round(h * 16 / 9), x = Math.round((W - w) / 2), y = Math.round(H * .32 - h / 2), v = h * .3, q = w * .16;
+    ctx.drawImage(p.b, x, y, w, h);
+    feather(0, y, 0, y + v, 0, y - 1, W, v + 1, c);
+    feather(0, y + h, 0, y + h - v, 0, y + h - v, W, v + 1, c);
+    if (w < W) { feather(x, 0, x + q, 0, x - 1, y, q + 1, h, c); feather(x + w, 0, x + w - q, 0, x + w - q, y, q + 1, h, c); }
+  }
+  canvas.classList.add('on');
+  if (c !== lastSet) {
+    lastSet = c; root.style.setProperty('--set', c);
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255);
+    root.classList.toggle('dk', .2126 * r + .7152 * g + .0722 * b < .4);
+  }
+}
+
+/* ---------- besedila, kartice, kazalo ---------- */
+const WIN = [[0, 0, .5], [1, .2, .85], [2, .2, .85], [3, .2, .9], [4, .3, .9], [5, .5, 9]].map(([s, a, b]) => [(s + a) / 6, (s + b) / 6]);
+const beats = $$('.beat').map((el, i) => ({ el, i, o: i ? 0 : 1 })), rail = $$('.rail li'), cards = $$('.cards>div');
+let seg = 0, lastE = -1;
+function overlays(E) {
+  if (E === lastE) return; lastE = E;
+  for (const b of beats) {
+    const [from, to] = WIN[b.i];
+    const i = b.i === 0 ? 1 : clamp((E - from) / .025), out = clamp((to - E) / .025), o = Math.min(i, out);
+    if (o !== b.o) {
+      b.o = o; const s = b.el.style;
+      s.setProperty('--o', o.toFixed(4)); s.setProperty('--dir', out < i ? -1 : 1);
+      s.visibility = o < .002 ? 'hidden' : 'visible';
+    }
+  }
+  cards.forEach((el, i) => {
+    const n = 1 - (1 - clamp((E - WIN[5][0] - i * .012) / .05)) ** 3;
+    el.style.opacity = n;
+    el.style.transform = `translateY(${(1 - n) * 60}px) rotate(${el.dataset.r * n}deg) scale(${.92 + .08 * n})`;
+  });
+  const k = Math.min(5, Math.floor(E * 6 + 1e-6));
+  if (k !== seg) { rail[seg].classList.remove('on'); rail[seg = k].classList.add('on'); }
+}
+
+/* ---------- glavna zanka ---------- */
+let lenis = null, past = 0;
+if (window.Lenis && !reduce) lenis = new Lenis({ lerp: .09, smoothWheel: true, syncTouch: false });
+function tick(now) {
+  const dt = Math.min(100, now - past || 16.7); past = now;
+  if (lenis) lenis.raf(now);
+  const r = section.getBoundingClientRect();
+  const target = clamp(-r.top / (r.height - stage.offsetHeight)) * LAST, dir = target < cur ? -1 : 1;
+  cur += (target - cur) * (1 - Math.pow(.86, dt / 16.667));      /* .14 na sličico pri 60 Hz, enako hitro pri 120 Hz */
+  if (Math.abs(target - cur) < .01) cur = target;
+  if (r.bottom > 0 || drawn === null) { const f = Math.round(cur); pump(f, dir); draw(f); overlays(cur / LAST); }
+  bar.classList.toggle('on', r.bottom < 70);
+  requestAnimationFrame(tick);
+}
+measure();
+new ResizeObserver(measure).observe(stage);
+addEventListener('resize', measure);
+narrow.addEventListener('change', () => { drawn = null; });
+requestAnimationFrame(tick);
+loadFilm().catch(() => { window.__filmReady = false; });
+
+/* ---------- vmesnik ---------- */
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); const t = $(a.getAttribute('href'));
+  if (lenis) lenis.scrollTo(t, { offset: t.id === 'burgerji' ? -100 : 0 }); else t.scrollIntoView();
+}));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+$$('.rv').forEach(el => io.observe(el));
+
+const cart = $('.cart'), badge = $('b', cart), toast = $('.toast'); let count = 0, tt;
+const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3600); };
+cart.addEventListener('click', () => say((count ? `Izdelkov v košarici: ${count}. ` : 'Košarica je prazna. ') + 'To je predstavitvena stran, naročila ni mogoče oddati.'));
+$$('.add').forEach(btn => btn.addEventListener('click', () => {
+  const ph = $('.ph', btn.closest('.card')), a = ph.getBoundingClientRect(), c = cart.getBoundingClientRect();
+  const land = () => {
+    badge.hidden = false; badge.textContent = ++count; cart.setAttribute('aria-label', `Košarica, izdelkov: ${count}`);
+    if (reduce) return;
+    badge.animate([{ transform: 'scale(.4)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
+    cart.animate([{ transform: 'none' }, { transform: 'scale(1.14,.88)', offset: .35 }, { transform: 'scale(.95,1.06)', offset: .65 }, { transform: 'none' }], { duration: 500, easing: 'ease-out' });
+  };
+  if (reduce) return land();
+  const f = ph.cloneNode(true); f.classList.add('fly'); f.setAttribute('aria-hidden', 'true');
+  Object.assign(f.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+  document.body.append(f);
+  const dx = c.left + c.width / 2 - a.left - a.width / 2, dy = c.top + c.height / 2 - a.top - a.height / 2, s = 34 / a.width;
+  f.animate([
+    { transform: 'none', opacity: 1, borderRadius: '10px' },
+    { transform: `translate(${dx * .45}px,${dy * .45 - 90}px) scale(${.5 + s / 2})`, opacity: 1, offset: .45 },
+    { transform: `translate(${dx}px,${dy}px) scale(${s})`, opacity: .2, borderRadius: '40%' }
+  ], { duration: 820, easing: 'cubic-bezier(.45,0,.2,1)' }).onfinish = () => { f.remove(); land(); };
+}));
+$('#subscribe form').addEventListener('submit', e => {
+  e.preventDefault(); e.target.reset();
+  $('#msg').textContent = 'Hvala, se vidimo ob plošči! To je predstavitvena stran: nič ni bilo poslano ali shranjeno.';
+});
+})();
+</script>
+</body>
+</html>
