@@ -1,17 +1,18 @@
 // J3 Spirits catalogue — data from j3spirits.com (WooCommerce store, Dec 2026) and J3's labels.
-// Each product groups its sizes; every variant is one SKU (17 in total).
+// Each product groups its sizes; every variant is one SKU (18 in total).
 //
-// LEGAL (ZZUZIS 15, pregled 12. 12. 2026): every drink here is above 15 % vol., so nothing on these pages may
-// advertise it. Product texts are label facts only: name, legal type, volume, % vol., producer, origin,
+// LEGAL (ZZUZIS 15, pregled 12. 12. 2026): every drink here except Lemon Crown Limonce (14,5 % vol.) is above
+// 15 % vol., so nothing on these pages may advertise it. Limonce is described by label facts only too, and is
+// never called a "liker" (that name starts at 15 % vol., Uredba 2019/787). Product texts are label facts only: name, legal type, volume, % vol., producer, origin,
 // contents of a set. No taste notes, no serving tips, no "gift" or lifestyle copy. Where a fact is not on a
-// label we have (allergens, Herbi % vol.), the field is null and the page says the producer will confirm it.
+// label we have (allergens, for example), the field is null and the page says the producer will confirm it.
 // Open items for J3 are listed in ZA-POTRDITEV.md.
 
 export const CATEGORIES = [
   {
     id: 'gin', no: '01', name: 'Gin',
     title: 'Štirje gini.',
-    text: 'J3GIN Classic, Ruby, Azure in Amber. 40 % vol., 0,7 L in 100 ml.',
+    text: 'J3GIN Classic, Ruby (malina), Azure (robida) in Amber (pasijonka). 40 % vol., 0,7 L in 100 ml.',
   },
   {
     id: 'viljamovka', no: '02', name: 'Viljamovka',
@@ -24,7 +25,12 @@ export const CATEGORIES = [
     text: 'Zlati J3 Pelinkov’c in J3 Herbi. 0,7 L in 100 ml.',
   },
   {
-    id: 'darila', no: '04', name: 'Darilni paketi',
+    id: 'limonce', no: '04', name: 'Limonce',
+    title: 'Limonce.',
+    text: 'Lemon Crown Limonce. 14,5 % vol., 0,7 L.',
+  },
+  {
+    id: 'darila', no: '05', name: 'Darilni paketi',
     title: 'Darilni paketi.',
     text: 'Kompleti treh 100 ml stekleničk in lesena škatla z J3 Viljamovko 0,7 L. Za podjetja: tisk logotipa na škatlo.',
   },
@@ -33,18 +39,26 @@ export const CATEGORIES = [
 export const PRODUCER = 'JAKŠIČ CENTER d.o.o., Pot čez gmajno 109, 1000 Ljubljana';
 // Shown wherever a label fact is missing; never invented.
 export const TBC = 'Podatek potrdi proizvajalec';
+// Shown wherever a price is missing (variant.price === null): no add-to-cart, an enquiry instead.
+export const PRICE_TBC = 'Cena po potrditvi proizvajalca';
 
 const IMG_COUNT = {
   'j3-darilna-lesena-skatla-viljamovka-07l': 3, 'j3-medeni-liker-iz-hrusk-viljamovk-100ml': 3, 'j3-viljamovka-100ml': 3,
   'j3gin-amber-100ml': 3, 'j3gin-azure-100ml': 3, 'j3gin-ruby-100ml': 4, 'j3-zlati-pelinkovec-100ml': 4,
   'j3-zlati-pelinkovec-07l': 3, 'j3-herbi-07l': 3, 'j3-darilni-paket-zanjo-for-her': 4, 'j3-darilni-paket-zanj-for-him': 4,
   'j3gin-ruby-07l': 3, 'j3gin-azure-07l': 3, 'j3gin-amber': 3, 'j3gin-classic': 3, 'j3-viljamovka': 3, 'j3-medena-viljamovka': 3,
+  'j3-lemon-crown-limonce-07l': 1,
 };
 const img = slug => Array.from({ length: IMG_COUNT[slug] || 2 }, (_, i) => `assets/products/${slug}__${i}.webp`);
 // bottle on the bar counter (Blender render) — first photo for the 0,7 L gins; cards use the __bar-sm size
 const withBar = slug => [`assets/products/${slug}__bar.webp`, ...img(slug)];
-export const isScene = src => /__bar(-sm)?\.webp$/.test(src || '');
+// full-bleed pictures (bar photo or the 3D model in the dark studio): no stone tile, no multiply blend
+export const isScene = src => /(__bar(-sm)?|\/3d\/[^/]+)\.webp$/.test(src || '');
+// picture of the 3D model, 720x900; pages fall back to the photo when the file is missing
+export const shot3d = sku => `assets/products/3d/${sku}.webp`;
 
+// `flavour` + `labelName`: the bottles say "z okusom Maline / Robide / Pasijonke", the shop says Ruby / Azure / Amber.
+// fullName(p) shows both ("J3GIN Ruby · malina"); the product names themselves stay as they are.
 // Facts per product. `kind` = legal / label name of the drink. `label` = the sentence on the product page,
 // built from label facts only. `allergens` null = not on the label we have (J3 confirms).
 export const PRODUCTS = [
@@ -57,7 +71,7 @@ export const PRODUCTS = [
     variants: [{ sku: 'j3gin-classic', size: '0,7 L', price: 29.9, images: withBar('j3gin-classic') }],
   },
   {
-    id: 'ruby', category: 'gin', name: 'J3GIN Ruby', note: 'Gin z okusom maline', abv: 40, tint: '#e0407e',
+    id: 'ruby', category: 'gin', name: 'J3GIN Ruby', flavour: 'malina', labelName: 'J3GIN z okusom maline', note: 'Gin z okusom maline', abv: 40, tint: '#e0407e',
     kind: 'Gin z okusom maline',
     label: 'J3GIN Ruby. Gin z okusom maline, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
@@ -67,7 +81,7 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: 'azure', category: 'gin', name: 'J3GIN Azure', note: 'Gin z okusom robide', abv: 40, tint: '#5b45d6',
+    id: 'azure', category: 'gin', name: 'J3GIN Azure', flavour: 'robida', labelName: 'J3GIN z okusom robide', note: 'Gin z okusom robide', abv: 40, tint: '#5b45d6',
     kind: 'Gin z okusom robide',
     label: 'J3GIN Azure. Gin z okusom robide, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
@@ -77,7 +91,7 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: 'amber', category: 'gin', name: 'J3GIN Amber', note: 'Gin z okusom pasijonke', abv: 40, tint: '#f2b200',
+    id: 'amber', category: 'gin', name: 'J3GIN Amber', flavour: 'pasijonka', labelName: 'J3GIN z okusom pasijonke', note: 'Gin z okusom pasijonke', abv: 40, tint: '#f2b200',
     kind: 'Gin z okusom pasijonke',
     label: 'J3GIN Amber. Gin z okusom pasijonke, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
@@ -121,11 +135,22 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: 'herby', category: 'likerji', name: 'J3 Herbi', note: 'Zeliščni liker', abv: null, tint: '#6f9a2e',
+    // % vol. 35 read from the label photo; J3 confirms
+    id: 'herby', category: 'likerji', name: 'J3 Herbi', note: 'Zeliščni liker', abv: 35, tint: '#6f9a2e',
     kind: 'Zeliščni liker',
-    label: 'J3 Herbi. Zeliščni liker. Vsebnost alkohola in sestavine po etiketi potrdi proizvajalec. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'J3 Herbi. Zeliščni liker, 35 % vol. Sestavine po etiketi potrdi proizvajalec. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [{ sku: 'j3-herbi-07l', size: '0,7 L', price: 23.9, images: img('j3-herbi-07l') }],
+  },
+  // ---- limonce: label facts only (owner's photo of the bottle, 3. 12. 2026). Legal name, ingredients, origin
+  // and price are not known yet, J3 confirms.
+  {
+    id: 'limonce', category: 'limonce', name: 'Lemon Crown Limonce', note: 'Limonce', abv: 14.5, tint: '#e3c84a',
+    kind: 'Limonce', kindFact: null, origin: null,
+    label: 'Lemon Crown Limonce, 14,5 % vol., 0,7 L. Vrsto pijače, sestavine in poreklo po etiketi potrdi proizvajalec.',
+    warning: 'Minister za zdravje opozarja: Prekomerno pitje alkohola škoduje zdravju!',
+    allergens: null, caps: ['Spredaj', 'Etiketa'],
+    variants: [{ sku: 'j3-lemon-crown-limonce-07l', size: '0,7 L', price: null, images: img('j3-lemon-crown-limonce-07l') }],
   },
   // ---- darilni paketi (contents as listed in J3's store; no gift copy, see the legal note above)
   {
@@ -136,9 +161,9 @@ export const PRODUCTS = [
     variants: [{ sku: 'j3-darilni-paket-zanj-for-him', size: '3 × 100 ml', price: 29.9, images: img('j3-darilni-paket-zanj-for-him') }],
   },
   {
-    id: 'zanjo', category: 'darila', name: 'Darilni paket Zanjo', sub: 'For Her', note: 'J3GIN Azure · Ruby · Amber', tint: '#e48ad0',
+    id: 'zanjo', category: 'darila', name: 'Darilni paket Zanjo', sub: 'For Her', note: 'J3GIN Azure (robida) · Ruby (malina) · Amber (pasijonka)', tint: '#e48ad0',
     kind: 'Darilni paket, 3 × 100 ml',
-    label: 'Vsebina: J3GIN Azure 100 ml, J3GIN Ruby 100 ml in J3GIN Amber 100 ml (vsi 40 % vol.). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'Vsebina: J3GIN Azure (robida) 100 ml, J3GIN Ruby (malina) 100 ml in J3GIN Amber (pasijonka) 100 ml (vsi 40 % vol.). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [{ sku: 'j3-darilni-paket-zanjo-for-her', size: '3 × 100 ml', price: 29.9, images: img('j3-darilni-paket-zanjo-for-her') }],
   },
@@ -157,6 +182,12 @@ export const SKUS = Object.fromEntries(
 );
 
 export const productUrl = (id, i = 0) => `izdelek.html?p=${id}${i ? `&s=${i}` : ''}`;
+
+export const fullName = p => (p.flavour ? `${p.name} ·\u00a0${p.flavour}` : p.name) /* no-break: never a lone dot at the line end */;
+export const abvText = p => (p.abv ? `${String(p.abv).replace('.', ',')} % vol.` : '');
+// only products with a confirmed price can be put in the cart
+export const canBuy = sku => typeof SKUS[sku]?.price === 'number';
+export const priceText = v => (typeof v.price === 'number' ? eur.format(v.price) : PRICE_TBC);
 
 export const eur = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR' });
 

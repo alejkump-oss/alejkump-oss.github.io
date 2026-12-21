@@ -14,7 +14,7 @@
 
 /* ---------- holiday information bar above the menu (sale conditions, not an offer) ---------- */
 .xbar {
-  position: fixed; inset: 0 0 auto; z-index: 25; height: 30px; display: flex; align-items: center; justify-content: center;
+  position: fixed; inset: 0 0 auto; z-index: 25; min-height: 30px; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(90deg, #06100b, var(--pine) 30%, var(--pine) 70%, #06100b);
   border-bottom: 1px solid rgba(205, 182, 149, .35);
 }
@@ -24,17 +24,19 @@
 .xbar i { font-style: normal; color: var(--gold); }
 .xbar button { position: absolute; right: 14px; top: 50%; translate: 0 -50%; width: 24px; height: 24px; color: rgba(239,230,210,.7); font-size: 16px; line-height: 1; }
 .xbar button:hover { color: #fff; }
-html.has-xbar .nav { top: 30px; }
-html.has-xbar.nav-hidden .nav, html.has-xbar .nav-hidden .nav { transform: translateY(calc(-100% - 30px)); }
-html.has-xbar body:not(.nav-hidden) .sh-filter-bar { top: 112px; }
-html.has-xbar body.nav-hidden .sh-filter-bar { top: 30px; }
-html.has-xbar .pdp__gallery { top: 122px; }
-html.has-xbar .page-head, html.has-xbar .g-head, html.has-xbar .pdp, html.has-xbar .lg-head, html.has-xbar .or-head, html.has-xbar .ab-head { margin-top: 30px; }
-html.has-xbar .menu { top: 92px; }
+html.has-xbar .nav { top: var(--xbar, 30px); }
+html.has-xbar.nav-hidden .nav, html.has-xbar .nav-hidden .nav { transform: translateY(calc(-100% - var(--xbar, 30px))); }
+html.has-xbar body:not(.nav-hidden) .sh-filter-bar { top: calc(82px + var(--xbar, 30px)); }
+html.has-xbar body.nav-hidden .sh-filter-bar { top: var(--xbar, 30px); }
+html.has-xbar .pdp__gallery { top: calc(92px + var(--xbar, 30px)); }
+html.has-xbar .page-head, html.has-xbar .g-head, html.has-xbar .pdp, html.has-xbar .lg-head, html.has-xbar .or-head, html.has-xbar .ab-head { margin-top: var(--xbar, 30px); }
+html.has-xbar .menu { top: calc(62px + var(--xbar, 30px)); }
 @media (max-width: 820px) {
-  .xbar p { font-size: 8.5px; letter-spacing: .12em; gap: 8px; }
-  .xbar p b { overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - 110px); }
-  html.has-xbar body:not(.nav-hidden) .sh-filter-bar { top: 92px; }
+  /* phones: the whole sentence, on two lines (never cut) */
+  .xbar { padding: 6px 44px 6px 16px; }
+  .xbar p { white-space: normal; text-align: center; letter-spacing: .05em; line-height: 1.5; }
+  .xbar p span { display: none; }
+  html.has-xbar body:not(.nav-hidden) .sh-filter-bar { top: calc(62px + var(--xbar, 30px)); }
 }
 
 /* ---------- hero: frost at the edges, a cooler night, the company greeting ---------- */

@@ -7,6 +7,7 @@ const count = id => PRODUCTS.filter(p => !id || p.category === id).reduce((n, p)
 const filter = document.getElementById('filter');
 const cats = document.getElementById('cats');
 
+document.querySelector('.g-head h1 sup').textContent = count(); // always the real number of products
 filter.innerHTML = [{ id: '', name: 'Vse' }, ...CATEGORIES].map(c =>
   `<a href="#${c.id || 'top'}" data-f="${c.id}">${c.name}<sup>${count(c.id)}</sup></a>`).join('');
 
@@ -19,7 +20,12 @@ bindAdds(cats);
 
 // highlight the category in view; "Vse" while above the first one
 const links = [...filter.querySelectorAll('a')];
-const mark = id => links.forEach(a => a.classList.toggle('on', a.dataset.f === id));
+const mark = id => links.forEach(a => {
+  const on = a.dataset.f === id, was = a.classList.contains('on');
+  a.classList.toggle('on', on);
+  // phones: the row scrolls sideways, keep the current category in view
+  if (on && !was && filter.scrollWidth > filter.clientWidth) filter.scrollTo({ left: a.offsetLeft - filter.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+});
 mark('');
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
 cats.querySelectorAll('[data-cat]').forEach(s => spy.observe(s));

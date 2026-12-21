@@ -14,7 +14,6 @@
     <div class="gate__inner">
       <img class="gate__logo" src="assets/brand/j3-logo-white.png" alt="J3 Spirits" width="545" height="376">
       <div class="gate__panel" data-step="ask">
-        <p class="gate__eyebrow">Slovensko plemenito žganje</p>
         <h2 class="gate__q" id="gate-q">Ali ste stari<br>18 let ali več?</h2>
         <div class="gate__actions">
           <button class="btn btn--solid" data-age="yes"><span>Da, vstopi</span></button>

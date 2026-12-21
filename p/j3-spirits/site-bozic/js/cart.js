@@ -1,7 +1,8 @@
 // Shared cart: localStorage state, nav counter, slide-in drawer.
 // Any element with data-add="<sku>" adds to the cart; [data-cart-open] opens the drawer.
-// No "gift" suggestions in the drawer: every drink here is above 15 % vol. (ZZUZIS 15, see products.js).
-import { SKUS, eur, CONDITIONS } from './products.js';
+// No "gift" suggestions in the drawer: almost every drink here is above 15 % vol. (ZZUZIS 15, see products.js).
+// Products without a confirmed price (canBuy) never enter the cart.
+import { SKUS, eur, CONDITIONS, canBuy, fullName, abvText, productUrl } from './products.js';
 
 const KEY = 'j3-cart';
 let items = load();
@@ -9,7 +10,7 @@ let items = load();
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY)) || {};
-    return Object.fromEntries(Object.entries(raw).filter(([sku, q]) => SKUS[sku] && q > 0));
+    return Object.fromEntries(Object.entries(raw).filter(([sku, q]) => canBuy(sku) && q > 0));
   } catch { return {}; }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(items)); render(); }
@@ -19,7 +20,7 @@ export const total = () => Object.entries(items).reduce((s, [sku, q]) => s + SKU
 export const lines = () => Object.entries(items).map(([sku, qty]) => ({ sku, qty, ...SKUS[sku] }));
 
 export function add(sku, qty = 1) {
-  if (!SKUS[sku]) return;
+  if (!canBuy(sku)) return;
   items[sku] = (items[sku] || 0) + qty;
   lastAdded = sku; clearTimeout(lastAddedTimer);
   lastAddedTimer = setTimeout(() => { lastAdded = null; list.querySelector('.is-new')?.classList.remove('is-new'); }, 2200);
@@ -64,17 +65,19 @@ drawer.innerHTML = `
 document.body.appendChild(drawer);
 const list = drawer.querySelector('.drawer__list');
 const panel = drawer.querySelector('.drawer__panel');
+panel.inert = true; // closed: its buttons must not take keyboard focus off-screen
 let lastFocus = null, lastAdded = null, lastAddedTimer;
 
 export function open() {
-  lastFocus = document.activeElement;
+  if (!drawer.classList.contains('is-open')) lastFocus = document.activeElement;
+  panel.inert = false;
   drawer.classList.add('is-open', 'is-anim');
   setTimeout(() => drawer.classList.remove('is-anim'), 1400); // stagger only on open, not on every qty change
   document.documentElement.classList.add('no-scroll');
   setTimeout(() => panel.focus(), 50);
 }
 export function close() {
-  drawer.classList.remove('is-open');
+  drawer.classList.remove('is-open'); panel.inert = true;
   document.documentElement.classList.remove('no-scroll');
   lastFocus && lastFocus.focus && lastFocus.focus();
 }
@@ -87,10 +90,10 @@ function render() {
   drawer.classList.toggle('is-empty', n === 0);
   list.innerHTML = lines().map((l, i) => `
     <li class="cline${l.sku === lastAdded ? ' is-new' : ''}" style="--tint:${l.product.tint}; --i:${i}">
-      <a class="cline__thumb" href="izdelek.html?p=${l.product.id}"><img src="${l.images[0]}" alt="" width="90" height="120"></a>
+      <a class="cline__thumb" href="${productUrl(l.product.id, l.product.variants.findIndex(v => v.sku === l.sku))}" aria-label="${fullName(l.product)}"><img src="${l.images[0]}" alt="" width="90" height="120"></a>
       <div class="cline__info">
-        <p class="cline__name">${l.product.name}</p>
-        <p class="cline__meta">${l.size}${l.product.abv ? ` · ${l.product.abv} % vol.` : ''}</p>
+        <p class="cline__name">${fullName(l.product)}</p>
+        <p class="cline__meta">${l.size}${l.product.abv ? ` · ${abvText(l.product)}` : ''}</p>
         <div class="cqty" aria-label="Količina">
           <button data-qty="${l.sku}" data-d="-1" aria-label="Manj">−</button>
           <span>${l.qty}</span>
@@ -113,7 +116,15 @@ document.addEventListener('click', e => {
   else if (t.dataset.qty) setQty(t.dataset.qty, (items[t.dataset.qty] || 0) + Number(t.dataset.d));
   else if (t.dataset.remove) setQty(t.dataset.remove, 0);
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) close(); });
+document.addEventListener('keydown', e => {
+  if (!drawer.classList.contains('is-open')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'Tab') { // keep focus inside the open cart
+    const f = [...panel.querySelectorAll('button, a[href]')].filter(x => x.offsetParent), i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+});
 addEventListener('storage', e => { if (e.key === KEY) { items = load(); render(); } });
 
 render();

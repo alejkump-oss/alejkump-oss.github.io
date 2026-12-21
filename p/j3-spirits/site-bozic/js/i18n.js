@@ -19,7 +19,8 @@
     [/^0,7 L$/, () => '0.7 L'],
     [/^Fotografija (\d+)$/, (m, n) => `Photo ${n}`],
     [/^Dodaj (.+)$/, (m, x) => `Add ${tr(x)}`],
-    [/^(.+) | J3 Spirits$/, (m, x) => `${tr(x)} | J3 Spirits`],
+    [/^(\d+),(\d+) % vol\.$/, (m, a, b) => `${a}.${b} % vol.`],
+    [/^(.+) \| J3 Spirits$/, (m, x) => `${tr(x)} | J3 Spirits`],
     [/^(.+?) (3 × 100 ml|0,7 L|100 ml)$/, (m, x, s) => `${tr(x)} ${tr(s)}`],
   ];
   function tr(s) {

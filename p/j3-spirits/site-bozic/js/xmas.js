@@ -18,7 +18,9 @@
       : 'Naročila potrdimo vsak dan med 7. in 21. uro <i>·</i> dostava samo v Sloveniji <i>·</i> samo za polnoletne';
     bar.innerHTML = `<p><span aria-hidden="true">✦</span><b>${text}</b><span aria-hidden="true">✦</span></p>`
       + '<button aria-label="Zapri obvestilo">×</button>';
-    const mount = () => { document.body.prepend(bar); root.classList.add('has-xbar'); };
+    // the text wraps on phones; everything below it is placed by the bar's real height (--xbar)
+    const measure = () => { if (bar.isConnected) root.style.setProperty('--xbar', `${bar.offsetHeight}px`); };
+    const mount = () => { document.body.prepend(bar); root.classList.add('has-xbar'); measure(); new ResizeObserver(measure).observe(bar); };
     document.body ? mount() : document.addEventListener('DOMContentLoaded', mount);
     bar.querySelector('button').addEventListener('click', () => {
       root.classList.remove('has-xbar'); bar.remove();
