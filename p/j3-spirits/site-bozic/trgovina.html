@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/brand/j3-favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/xmas.css">
 <script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
@@ -21,10 +21,10 @@
 <script src="js/i18n.js" defer></script>
 
 </head>
-<body class="page is-ready sh-g">
+<body class="page has-hero sh-g">
   <a class="skip" href="#main">Preskoči na vsebino</a>
 
-  <header class="nav nav--solid">
+  <header class="nav" data-reveal style="--d:1.6s">
     <a class="nav__logo" href="index.html" aria-label="J3 Spirits, domov">
       <img src="assets/brand/j3-logo-white.png" alt="J3" width="545" height="376">
     </a>
@@ -47,11 +47,61 @@
   </div>
 
   <main id="main">
+    <!-- the homepage gin scene, also on top of the shop (owner, 21. 12. 2026) -->
+    <section class="hero" aria-label="J3GIN">
+      <div class="hero__stage" id="stage" aria-hidden="true"></div>
+      <img class="hero__fallback" src="assets/img/fallback.webp" alt="" aria-hidden="true">
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="xfrost" aria-hidden="true"></div>
+
+      <!-- Hero copy = label facts of the shown gin (ZZUZIS 15: no slogans for drinks above 15 % vol.) -->
+      <div class="hero__copy" data-hero-copy>
+        <p class="hero__season" data-reveal style="--d:1.15s">Prazniki 2026 · Ljubljana</p>
+        <p class="hero__title">
+          <span class="line"><span data-reveal style="--d:1.25s">Mirne in svetle</span></span>
+          <span class="line"><span data-reveal style="--d:1.38s">praznike.</span></span>
+        </p>
+        <p class="hero__greet" data-reveal style="--d:1.5s">želi ekipa J3 Spirits, JAKŠIČ CENTER d.o.o., Ljubljana.</p>
+        <p class="hero__lede" data-reveal style="--d:1.6s">J3GIN <span class="swap" id="gin-word">Classic</span> · <span class="swap" id="gin-lede">Klasični gin · 40 % vol. · 0,7 L · Slovenski proizvod</span></p>
+        <div class="hero__actions" data-reveal style="--d:1.75s">
+          <a class="btn" href="#izdelki"><span>Vsi izdelki</span></a>
+          <a class="link" href="index.html#prazniki">Naročila in dostava med prazniki</a>
+        </div>
+      </div>
+
+      <aside class="hero__specs" data-reveal style="--d:1.85s" aria-label="Podatki o izdelku">
+        <p class="hero__product">J3GIN <span class="swap" id="gin-name">Classic</span></p>
+        <dl>
+          <div><dt>Vrsta</dt><dd class="swap" id="gin-kind">Klasični gin</dd></div>
+          <div><dt>Alkohol</dt><dd>40 % vol.</dd></div>
+          <div><dt>Volumen</dt><dd>0,7 L</dd></div>
+          <div><dt>Poreklo</dt><dd>Slovenski proizvod</dd></div>
+        </dl>
+        <div class="hero__buy">
+          <span class="hero__price">29,90 €</span>
+          <a class="link" href="#" data-add="j3gin-classic" id="gin-add">V košarico</a>
+        </div>
+      </aside>
+
+      <div class="hero__foot" data-reveal style="--d:2.1s">
+        <p class="hero__legal">Minister za zdravje opozarja: Uživanje alkohola lahko škoduje zdravju!</p>
+        <div class="hero__center">
+          <p class="hero__hint" id="hint"><span aria-hidden="true">←</span> Povlecite za vrtenje <span aria-hidden="true">→</span></p>
+          <div class="gins" role="tablist" aria-label="Izberite gin">
+            <button role="tab" data-gin="classic" aria-selected="true" style="--c:#cdb695"><i></i>Classic</button>
+            <button role="tab" data-gin="ruby" aria-selected="false" style="--c:#e0407e"><i></i>Ruby</button>
+            <button role="tab" data-gin="azure" aria-selected="false" style="--c:#6f5cff"><i></i>Azure</button>
+            <button role="tab" data-gin="amber" aria-selected="false" style="--c:#f2b200"><i></i>Amber</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="g-head" id="top">
       <p class="eyebrow">J3 Spirits</p>
       <h1>Trgovina<sup>18</sup></h1>
       <p class="g-head__cond">Samo za polnoletne · dostava v Sloveniji · cene z DDV · naročila potrdimo med 7. in 21. uro</p>
     </section>
+    <div id="izdelki" class="sh-anchor"></div>
     <div class="sh-filter-bar"><nav class="sh-filter" id="filter" aria-label="Kategorije"></nav></div>
     <div id="cats"></div>
 
@@ -102,7 +152,12 @@
 
   <div class="grain" aria-hidden="true"></div>
 
-  <script type="module" src="js/shop.js"></script>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="js/shop.js"></script>
+<script type="module" src="js/hero.js"></script>
+<script type="module" src="js/hero-ui.js"></script>
   <script src="js/menu.js"></script>
 <script src="js/enquiry.js" defer></script>
 <script src="js/version-switch.js" data-to="site" data-sl="Klasična verzija" data-en="Classic version" defer></script>

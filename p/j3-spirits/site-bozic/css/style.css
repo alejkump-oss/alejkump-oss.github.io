@@ -1714,3 +1714,8 @@ html, body { overflow-x: clip; }   /* decorative glows / watermarks may overhang
 /* solid button inside legal text: the text-link colour made its label gold on gold (invisible) */
 main a.btn.btn--solid { color: #000; border-bottom-color: transparent; }
 .wd__done .or-done__actions { justify-content: flex-start; margin-bottom: 22px; }
+
+/* ---- shop page with the homepage gin scene on top (trgovina.html) */
+body.has-hero { background: linear-gradient(180deg, #000 0, #000 100svh, #080605 calc(100svh + 400px), #0a0806 70%, #050403 100%); }
+body.has-hero .g-head, html.has-xbar body.has-hero .g-head { margin-top: 0; padding-top: 72px; }
+.sh-anchor { position: relative; top: -120px; height: 0; }
