@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/xmas.css">
-<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script>try{if(!sessionStorage.getItem("j3-age"))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
 <script src="js/agegate.js" defer></script>
 <script src="js/xmas.js" defer></script>
 <script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
