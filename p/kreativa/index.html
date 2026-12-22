@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreativa: gradbena in montažna dela, Novo mesto</title>
+<meta name="description" content="Kreativa d.o.o. iz Novega mesta gradi in obnavlja hiše, poslovne prostore in javne objekte. Od prvega načrta do predaje ključev.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
+<link rel="preconnect" href="https://images.higgs.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F3E4D7;--stage:#F3E2D5;--surface:#E8DCCB;--cobalt:#2F5BA8;--navy:#142852;
+  --text:#1A1F2B;--muted:#5D6270;--road:#38383A;--sky:#9EC3E6;
+  --u:calc(100vw / 1440);--pad:calc(56 * var(--u));--roadH:calc(84 * var(--u));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--text);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wide{font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.eyebrow{display:flex;align-items:center;gap:calc(14*var(--u));font-size:calc(13*var(--u));font-weight:700;
+  letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:calc(28*var(--u));height:1.5px;background:currentColor;flex:none}
+.road{position:absolute;left:0;right:0;bottom:0;height:var(--roadH);background:var(--road)}
+.road::after{content:"";position:absolute;left:0;right:0;top:55%;height:3px;
+  background:repeating-linear-gradient(90deg,rgba(236,236,236,.9) 0 calc(36*var(--u)),transparent calc(36*var(--u)) calc(76*var(--u)))}
+.truck{position:absolute;left:0;bottom:0;width:100%;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;z-index:50;top:0;left:0;width:100%;padding:calc(26*var(--u)) var(--pad);display:flex;
+  justify-content:space-between;align-items:center;color:#fff;transition:color .35s}
+nav.dark{color:var(--text)}
+nav .logo{font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:900;font-size:calc(19*var(--u));letter-spacing:.02em}
+nav .links{display:flex;gap:calc(38*var(--u))}
+nav .links a{font-weight:600;font-size:calc(14*var(--u));opacity:.92}
+nav .links a:hover{text-decoration:underline}
+
+/* FILM */
+#film{height:720vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sky)}
+#still{position:absolute;max-width:none;transition:opacity .4s}
+#still.off{opacity:0}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#mark{position:absolute;left:0;top:0;color:#fff;line-height:.8;white-space:nowrap;opacity:0;
+  text-shadow:0 2px 30px rgba(20,40,82,.18);transform-origin:50% 50%;will-change:transform,opacity}
+#tower{position:absolute;pointer-events:none;display:none}
+#hint{position:absolute;left:50%;bottom:calc(30*var(--u));transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:10px;color:#fff;font-size:calc(12*var(--u));font-weight:700;letter-spacing:.3em;opacity:0}
+#hint i{display:block;width:1.5px;height:calc(40*var(--u));background:linear-gradient(#fff,transparent)}
+#build{position:absolute;left:var(--pad);right:var(--pad);top:calc(132*var(--u));display:flex;justify-content:space-between;align-items:flex-start}
+#build .rise{opacity:0;will-change:transform,opacity}
+#build h2{font-size:calc(66*var(--u));line-height:.9;margin:calc(18*var(--u)) 0 calc(22*var(--u))}
+#build p{font-size:calc(18*var(--u));line-height:1.5;font-weight:500;color:var(--muted);max-width:calc(470*var(--u))}
+.sectors{display:flex;margin-top:calc(46*var(--u))}
+.sector{display:flex;flex-direction:column;align-items:center;gap:calc(14*var(--u));padding:0 calc(38*var(--u));
+  font-size:calc(15*var(--u));font-weight:600}
+.sector+.sector{border-left:1.5px solid rgba(26,31,43,.18)}
+.sector svg{width:calc(34*var(--u));height:calc(34*var(--u));stroke:var(--cobalt);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* FIGURES */
+.figs{display:flex;justify-content:center}
+#strip{background:var(--cream);padding:calc(40*var(--u)) var(--pad)}
+.fig{display:flex;align-items:center;gap:calc(14*var(--u));padding:0 calc(70*var(--u))}
+.fig+.fig{border-left:1.5px solid rgba(26,31,43,.18)}
+.fig b{font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:900;font-size:calc(44*var(--u));color:var(--cobalt);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{font-size:calc(14*var(--u));font-weight:600;color:var(--muted);line-height:1.25}
+
+/* PROCESS */
+#process{height:330vh;position:relative}
+#pstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--cream)}
+#track{position:absolute;top:0;bottom:var(--roadH);left:0;display:flex;padding-left:var(--pad);will-change:transform}
+.panel{flex:none;height:100%;display:flex;flex-direction:column}
+.side{width:calc(640*var(--u));padding-top:calc(130*var(--u))}
+.side.last{margin-left:calc(40*var(--u));margin-right:var(--pad)}
+.side h3{font-size:calc(46*var(--u));line-height:.92}
+.side p{font-size:calc(17*var(--u));line-height:1.5;color:var(--muted);max-width:calc(420*var(--u));margin-top:calc(18*var(--u))}
+.ph{position:relative;overflow:hidden;background:var(--surface)}
+.ph img{position:absolute;max-width:none}
+.side .ph{flex:1;margin:calc(34*var(--u)) 0 calc(44*var(--u));--s:calc(56*var(--u));
+  clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.cob{width:calc(600*var(--u));margin:0 calc(-30*var(--u)) 0 calc(10*var(--u));color:#fff;position:relative;--s:calc(150*var(--u))}
+.cob::before{content:"";position:absolute;inset:0;background:var(--cobalt);
+  clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.cob .in{position:relative;padding:calc(120*var(--u)) calc(150*var(--u)) 0}
+.cob .eyebrow{color:rgba(255,255,255,.75)}
+.cob h3{font-size:calc(46*var(--u));line-height:.92;margin-top:calc(16*var(--u))}
+.cob .row{display:flex;gap:calc(24*var(--u));margin-top:calc(26*var(--u))}
+#art{width:46%;flex:none;overflow:visible;align-self:flex-start}
+#art path{fill:none;stroke:#fff;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.steps{list-style:none;display:flex;flex-direction:column;gap:calc(18*var(--u));flex:1}
+.steps li{display:flex;gap:calc(12*var(--u));border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:calc(16*var(--u));opacity:0}
+.steps svg{width:calc(32*var(--u));height:calc(32*var(--u));flex:none;stroke:#fff;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.steps b{display:block;font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:800;font-size:calc(14*var(--u));
+  letter-spacing:.06em;text-transform:uppercase}
+.steps span{display:block;font-size:calc(13*var(--u));line-height:1.45;color:rgba(255,255,255,.78);margin-top:calc(4*var(--u))}
+
+/* PROJECTS */
+#projects{position:relative;min-height:100vh;background:var(--cream);overflow:hidden;
+  padding:calc(130*var(--u)) var(--pad) calc(140*var(--u) + var(--roadH));
+  display:grid;grid-template-columns:calc(330*var(--u)) 1fr;column-gap:calc(60*var(--u));align-items:start}
+#projects>div{min-width:0}
+#projects h2{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:calc(62*var(--u));line-height:.95;letter-spacing:-.02em;
+  margin:calc(20*var(--u)) 0 calc(24*var(--u))}
+#projects .lead{font-size:calc(17*var(--u));line-height:1.5;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16*var(--u));--sl:calc(40*var(--u));padding-right:var(--sl)}
+.card{position:relative;height:calc(300*var(--u));margin-right:calc(-1*var(--sl));
+  clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%);
+  transition:transform .62s cubic-bezier(.16,.9,.24,1.06),opacity .28s,filter .5s;transition-delay:calc(var(--i)*.04s)}
+.card .ph{position:absolute;inset:0}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(12,20,40,.78))}
+.cap{position:absolute;z-index:2;left:calc(var(--sl)*.55 + 14*var(--u));right:var(--sl);bottom:calc(20*var(--u));color:#fff;
+  padding-left:calc(12*var(--u))}
+.cap::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:3px;background:var(--cobalt);transform:skewX(-8deg)}
+.cap b{display:block;font-family:Archivo,Arial,sans-serif;font-stretch:112%;font-weight:800;font-size:calc(19*var(--u))}
+.cap span{display:block;font-size:calc(13*var(--u));color:rgba(255,255,255,.82);margin-top:calc(3*var(--u))}
+#projects:not(.in) .card{transform:translateX(75vw) scaleX(.22) skewX(-28deg);opacity:0;filter:blur(10px)}
+.up{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s;transition-delay:calc(var(--i)*.06s)}
+#projects:not(.in) .up{transform:translateY(24px);opacity:0}
+.contact{justify-content:flex-start;margin-top:calc(46*var(--u))}
+.contact .fig{padding:0 calc(28*var(--u))}
+.contact .fig:first-child{padding-left:0}
+.contact .fig b{font-size:calc(24*var(--u))}
+.contact a:hover b{text-decoration:underline}
+.wedge{position:absolute;right:0;bottom:var(--roadH);width:calc(240*var(--u));height:calc(120*var(--u));background:var(--cobalt);
+  clip-path:polygon(100% 0,100% 100%,0 100%)}
+.note{position:absolute;right:var(--pad);bottom:calc(var(--roadH) + 8px);z-index:3;font-size:11px;color:rgba(255,255,255,.8)}
+
+@media (max-width:1023px){
+  :root{--u:calc(100vw / 900);--pad:28px;--roadH:56px}
+  .eyebrow{font-size:11px;gap:10px}.eyebrow::before{width:22px}
+  nav{padding:18px 28px}nav .logo{font-size:16px}nav .links{gap:22px}nav .links a{font-size:13px}
+  #hint{font-size:11px;bottom:24px}#hint i{height:34px}
+  #build{top:96px;flex-direction:column}
+  #build h2{font-size:clamp(26px,7.2vw,58px);margin:12px 0 14px}
+  #build p{font-size:15px;max-width:520px}
+  .sectors{margin-top:24px}.sector{font-size:13px;padding:0 22px;gap:10px}.sector:first-child{padding-left:0}
+  .sector svg{width:30px;height:30px}
+  .figs{flex-wrap:wrap;gap:14px}.fig{padding:0 18px;gap:10px}.fig b{font-size:30px}.fig span{font-size:12px}
+  .side{width:78vw;padding-top:96px}.side h3,.cob h3{font-size:clamp(28px,5.4vw,40px)}
+  .side p{font-size:14px;max-width:none;margin-top:12px}.side .ph{--s:34px;margin:22px 0 28px}
+  .side.last{margin-left:24px}
+  .cob{width:84vw;--s:60px;margin:0 -10px 0 6px}.cob .in{padding:96px 62px 0 68px}
+  .cob .row{flex-direction:column;gap:14px;margin-top:16px}
+  #art{width:auto;height:30vh;align-self:center}
+  .steps{gap:10px}.steps li{padding-bottom:9px;gap:10px}.steps svg{width:24px;height:24px}
+  .steps b{font-size:12px}.steps span{font-size:12px;margin-top:2px}
+  #projects{display:block;padding:96px 28px calc(26vw + 30px + var(--roadH))}
+  #projects h2{font-size:clamp(36px,8vw,56px);margin:14px 0 16px}
+  #projects .lead{font-size:15px;margin-bottom:28px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:12px;--sl:22px}
+  .card{height:clamp(150px,30vw,260px)}
+  .cap{bottom:12px;padding-left:9px;left:calc(var(--sl)*.5 + 8px)}.cap b{font-size:15px}.cap span{font-size:11.5px}
+  .contact{margin-top:30px;padding-right:0}.contact .fig{padding:0 16px}.contact .fig b{font-size:19px}
+  .wedge{width:160px;height:90px}
+}
+@media (max-width:600px){
+  nav .links{gap:14px}nav .links .hidem{display:none}
+  .sector{padding:0 14px}
+  .fig b{font-size:24px}
+  .side{width:84vw}.cob{width:92vw}.cob .in{padding:88px 46px 0 52px}#art{height:24vh}
+  .contact{flex-direction:column;gap:12px}.contact .fig{padding:0;border:0!important}
+  #strip{flex-direction:column;align-items:center;gap:10px}#strip .fig{border:0;padding:0;width:210px}#strip .fig b{width:96px;text-align:right}
+  .cap span{display:none}.cap b{font-size:14px}
+}
+/* brez filma: zmanjšano gibanje ali brskalnik brez dekodiranja */
+.nofilm #film{height:auto}
+.nofilm #stage{position:relative}
+.nofilm #cv,.nofilm #hint,.nofilm #tower{display:none}
+.nofilm #mark{opacity:.94}
+.nofilm #buildwrap{position:relative;background:var(--cream);padding:calc(110*var(--u)) var(--pad) calc(60*var(--u))}
+.nofilm #build{position:static}.nofilm #build .rise{opacity:1}
+.nofilm #process{height:auto}.nofilm #pstage{position:relative;height:auto;padding-bottom:var(--roadH)}
+.nofilm #track{position:relative;flex-direction:column;padding:0 var(--pad);gap:40px;bottom:auto}
+.nofilm .panel{width:auto!important;margin:0!important;height:auto;padding-top:60px}
+.nofilm .side .ph{height:50vw;flex:none}.nofilm .cob .in{padding-bottom:60px}
+.nofilm #art path{stroke-dashoffset:0}.nofilm .steps li{opacity:1}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="logo" href="#" data-to="top">Kreativa</a>
+  <div class="links">
+    <a href="#build" data-to="build">Kaj gradimo</a>
+    <a href="#process" data-to="process" class="hidem">Postopek</a>
+    <a href="#projects" data-to="projects">Dela in kontakt</a>
+  </div>
+</nav>
+
+<section id="film">
+  <div id="stage">
+    <img id="still" src="zacetek.jpg" alt="">
+    <canvas id="cv"></canvas>
+    <h1 id="mark" class="wide">Kreativa</h1>
+    <canvas id="tower"></canvas>
+    <div id="hint">DRSITE<i></i></div>
+    <div id="buildwrap">
+    <div id="build">
+      <div>
+        <div class="eyebrow rise">Naše delo</div>
+        <h2 class="wide rise">Gradbena &amp;<br>montažna dela</h2>
+        <p class="rise">Gradimo in obnavljamo hiše, poslovne prostore in javne objekte na Dolenjskem. Od prvega načrta do predaje ključev.</p>
+      </div>
+      <div class="sectors">
+        <div class="sector rise"><svg viewBox="0 0 32 32"><path d="M4 15 16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg>Stanovanjski</div>
+        <div class="sector rise"><svg viewBox="0 0 32 32"><path d="M8 28V4h16v24M4 28h24M12 9h2M18 9h2M12 14h2M18 14h2M12 19h2M18 19h2M14 28v-4h4v4"/></svg>Poslovni</div>
+        <div class="sector rise"><svg viewBox="0 0 32 32"><circle cx="16" cy="9" r="3.5"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="25.5" cy="12" r="2.6"/><path d="M9 27v-5a7 7 0 0 1 14 0v5M2 26v-4a4.5 4.5 0 0 1 6-4.2M30 26v-4a4.5 4.5 0 0 0-6-4.2"/></svg>Javni</div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="strip" class="figs">
+  <div class="fig"><b data-n="20">0</b><span>let<br>izkušenj</span></div>
+  <div class="fig"><b data-n="2006">0</b><span>leto<br>ustanovitve</span></div>
+  <div class="fig"><b data-n="1">0</b><span>ekipa od načrta<br>do ključa</span></div>
+</section>
+
+<section id="process">
+  <div id="pstage">
+    <div id="track">
+      <div class="panel side">
+        <h3 class="wide">Poslovni<br>prostori</h3>
+        <p>Delovni prostori z veliko svetlobe in lesa, narejeni v dogovorjenem roku.</p>
+        <div class="ph" data-s="A" data-c="0"></div>
+      </div>
+      <div class="panel cob" id="cob">
+        <div class="in">
+          <div class="eyebrow">Naš postopek</div>
+          <h3 class="wide">Od načrta<br>do ključa</h3>
+          <div class="row">
+            <svg id="art" viewBox="-4 -4 248 312"></svg>
+            <ol class="steps">
+              <li><svg viewBox="0 0 32 32"><path d="M9 4h10l5 5v19H9zM19 4v5h5M13 15h7M13 20h7"/></svg><div><b>Načrt</b><span>Ogled, popis del in ponudba, preden se začne gradnja.</span></div></li>
+              <li><svg viewBox="0 0 32 32"><path d="M9 28V5M9 5h18M9 5 4 10h5M22 5v9M20 14h4v4h-4zM5 28h10"/></svg><div><b>Gradnja</b><span>Gradbena in montažna dela, etažo za etažo.</span></div></li>
+              <li><svg viewBox="0 0 32 32"><circle cx="11" cy="16" r="5"/><path d="M16 16h12M24 16v4M20 16v3"/></svg><div><b>Predaja</b><span>Skupni pregled, ključi in pomoč po končanih delih.</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="panel side last">
+        <h3 class="wide">Stanovanja<br>in lokali</h3>
+        <p>Stavbe, kjer ljudje živijo nad lokali, trgovinami in ateljeji.</p>
+        <div class="ph" data-s="A" data-c="1"></div>
+      </div>
+    </div>
+    <div class="road"></div>
+    <canvas class="truck" id="ptruck"></canvas>
+  </div>
+</section>
+
+<section id="projects">
+  <div>
+    <div class="eyebrow up" style="--i:0">Vrste del</div>
+    <h2 class="up" style="--i:1">Kaj lahko<br>zgradimo</h2>
+    <p class="lead up" style="--i:2">Primeri objektov, kakršne gradimo in opremljamo. Slike so simbolične.</p>
+  </div>
+  <div>
+    <div class="cards">
+      <div class="card" style="--i:0"><div class="ph" data-s="A" data-c="2"></div><div class="cap"><b>Poslovne stavbe</b><span>Les in steklo za sodobne pisarne.</span></div></div>
+      <div class="card" style="--i:1"><div class="ph" data-s="A" data-c="3"></div><div class="cap"><b>Paviljoni</b><span>Prostori za dogodke in druženje.</span></div></div>
+      <div class="card" style="--i:2"><div class="ph" data-s="B" data-c="0"></div><div class="cap"><b>Stanovanjski objekti</b><span>Domovi za družine ob parku.</span></div></div>
+      <div class="card" style="--i:3"><div class="ph" data-s="B" data-c="1"></div><div class="cap"><b>Hale in skladišča</b><span>Visoki prostori za obrt in trgovino.</span></div></div>
+      <div class="card" style="--i:4"><div class="ph" data-s="B" data-c="2"></div><div class="cap"><b>Šole in vrtci</b><span>Zdravi, svetli prostori za otroke.</span></div></div>
+      <div class="card" style="--i:5"><div class="ph" data-s="B" data-c="3"></div><div class="cap"><b>Javni objekti</b><span>Knjižnice, dvorane in domovi krajanov.</span></div></div>
+    </div>
+    <div class="figs contact">
+      <a class="fig up" style="--i:3" href="tel:+38641214312"><b>041 214 312</b><span>pokličite<br>nas</span></a>
+      <a class="fig up" style="--i:4" href="mailto:kreativa.ludwig@gmail.com"><b>Pišite nam</b><span>kreativa.ludwig<br>@gmail.com</span></a>
+      <div class="fig up" style="--i:5"><b>Novo mesto</b><span>Kočevarjeva<br>ulica 10 B</span></div>
+    </div>
+  </div>
+  <div class="wedge"></div>
+  <div class="road"></div>
+  <canvas class="truck" id="jtruck"></canvas>
+  <div class="note">Kreativa d.o.o. · predogled strani</div>
+</section>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const eio=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, eo3=t=>1-Math.pow(1-t,3), eo4=t=>1-Math.pow(1-t,4), ei3=t=>t*t*t;
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const BASE='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const px=(f,w)=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent(BASE+f)+'&w='+w+'&q=88';
+const CLIPS=['hf_20261215_192537_3963af19-543e-4db1-8c0d-bba0606ac167.mp4','hf_20261215_192538_b8c1ece7-1c8c-4a74-8d8d-53e5dfe885a6.mp4',
+  'hf_20261215_192540_f0c4c0e1-9c4f-4126-922c-a4b7fbfead6a.mp4','hf_20261215_192542_bb162c75-7e56-4706-9ad4-da5a89001401.mp4'].map(f=>BASE+f);
+const SHEETS={A:{src:px('hf_20261215_191715_87c4d80c-1aca-4b6d-a259-224225c410a4.png',2336),c:[[8,16,1152,848],[1175,16,1152,848],[8,880,1152,855],[1175,880,1152,855]]},
+              B:{src:px('hf_20261215_191718_5496f30b-8b53-499d-a078-ea4f757f7f59.png',2336),c:[[6,6,1156,857],[1178,6,1152,857],[6,880,1156,858],[1178,880,1152,858]]}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NOFILM=RM||location.search.includes('mirno')||!('VideoDecoder' in window)||!('OffscreenCanvas' in window)||!window.createImageBitmap;
+if(NOFILM){document.documentElement.classList.add('nofilm');$('#still').src='stolp.jpg';}
+
+let W=innerWidth,H=innerHeight,portrait=W/H<1.15;
+const film=$('#film'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),mark=$('#mark'),towerC=$('#tower'),hint=$('#hint'),
+      still=$('#still'),nav=$('#nav'),rises=$$('#build .rise');
+
+/* ---------- foto listi ---------- */
+$$('.ph').forEach(b=>{const i=new Image();i.alt='';i.loading='lazy';i.src=SHEETS[b.dataset.s].src;b.appendChild(i);});
+function layPhotos(){$$('.ph').forEach(b=>{const [cx,cy,cw,ch]=SHEETS[b.dataset.s].c[+b.dataset.c],bw=b.clientWidth,bh=b.clientHeight;
+  if(!bw||!bh)return;const s=Math.max(bw/cw,bh/ch),i=b.firstChild;
+  i.style.width=2336*s+'px';i.style.height=1744*s+'px';i.style.left=(-cx*s+(bw-cw*s)/2)+'px';i.style.top=(-cy*s+(bh-ch*s)/2)+'px';});}
+
+/* ---------- tovornjak ---------- */
+const sheet=new Image();sheet.crossOrigin='anonymous';let sheetOK=false;
+sheet.onload=()=>{sheetOK=true;dirty=true;drawSide()};
+sheet.src=px('hf_20261215_191714_5ddc2ff4-f9b6-44e8-a3ae-693464de7818.png',2688);
+function drawTruck(c,rearX,groundY,sc,dir,tilt,ang){
+  if(!sheetOK)return;
+  c.save();c.translate(rearX,groundY);c.scale(dir*sc,sc);c.translate(-29,-838);
+  const ws=79/117;
+  for(const x of [164,350,699,944]){c.save();c.translate(x,759);c.rotate(ang);
+    c.drawImage(sheet,2401,501,234,238,-117*ws,-118.5*ws,234*ws,238*ws);c.restore();}
+  c.drawImage(sheet,29,338,1124,426,29,338,1124,426);
+  c.save();c.translate(40,632);c.rotate(-tilt*Math.PI/180);
+  const k=770/987;c.drawImage(sheet,1296,451,987,298,0,-232.4,770,232.4);
+  // napis: prebarvamo ploščo in napišemo ime podjetja
+  const x0=116*k,y0=-232.4+84*k,w=790*k,h=124*k,g=c.createLinearGradient(0,y0,0,y0+h);
+  g.addColorStop(0,'#12448A');g.addColorStop(1,'#083F82');c.fillStyle=g;c.fillRect(x0,y0,w,h);
+  c.translate(x0+w/2,y0+h/2);if(dir<0)c.scale(-1,1);
+  c.fillStyle='#F2F4F8';c.textAlign='center';c.textBaseline='middle';
+  c.font='900 '+(h*.74)+'px Archivo, Arial, sans-serif';try{c.fontStretch='expanded';c.letterSpacing='1px'}catch(e){}
+  c.fillText('KREATIVA',0,h*.04);
+  c.restore();c.restore();
+}
+
+/* ---------- okvirji iz posnetkov ---------- */
+const frames=[[],[],[],[]],have=[0,0,0,0],done=[0,0,0,0],cache=new Map();
+let dirty=true,restBmp=null,plate=null,pile=null,lastHero=null,lastStage=null,dir=1,lastIdx=0;
+const total=ci=>done[ci]||106;
+function nearest(ci,i){i=Math.min(i,total(ci)-1);while(i>=0&&!frames[ci][i])i--;return i;}
+function bmp(ci,i){const k=ci*1000+i;let e=cache.get(k);
+  if(e){cache.delete(k);cache.set(k,e);return e.b;}
+  e={b:null};cache.set(k,e);createImageBitmap(frames[ci][i]).then(b=>{e.b=b;dirty=true});
+  if(cache.size>48){const o=cache.keys().next().value;cache.delete(o);}
+  return null;}
+function frame(ci,i){const n=nearest(ci,i);if(n<0)return null;const b=bmp(ci,n);
+  for(let j=1;j<=6;j++){const m=n+j*dir;if(m>=0&&frames[ci][m]&&!cache.has(ci*1000+m))bmp(ci,m);}
+  return b;}
+function startWorker(){
+  const small=Math.min(screen.width,screen.height)<700;
+  const src=`importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+  let oc,ox,w,h;
+  onmessage=async e=>{w=e.data.w;h=e.data.h;oc=new OffscreenCanvas(w,h);ox=oc.getContext('2d');
+    for(let ci=0;ci<e.data.urls.length;ci++){try{await clip(ci,e.data.urls[ci])}catch(err){postMessage({ci,error:String(err)})}}};
+  async function clip(ci,url){
+    const buf=await (await fetch(url,{mode:'cors'})).arrayBuffer();
+    const f=MP4Box.createFile();let dec,ts,first=null,n=0;const jobs=[];
+    await new Promise((res,rej)=>{
+      f.onError=rej;
+      f.onReady=info=>{const t=info.videoTracks[0];ts=t.timescale;let desc;
+        for(const en of f.getTrackById(t.id).mdia.minf.stbl.stsd.entries){const b=en.avcC||en.hvcC||en.vpcC||en.av1C;
+          if(b){const s=new DataStream(undefined,0,DataStream.BIG_ENDIAN);b.write(s);desc=new Uint8Array(s.buffer,8);break;}}
+        dec=new VideoDecoder({output:fr=>{const idx=Math.round(fr.timestamp/1e6*25);
+            ox.drawImage(fr,0,0,w,h);fr.close();n=Math.max(n,idx+1);
+            jobs.push(oc.convertToBlob({type:'image/jpeg',quality:.88}).then(blob=>postMessage({ci,idx,blob})));},
+          error:rej});
+        dec.configure({codec:t.codec,codedWidth:t.video.width,codedHeight:t.video.height,description:desc});
+        f.setExtractionOptions(t.id,null,{nbSamples:2000});f.start();};
+      f.onSamples=(id,u,ss)=>{for(const s of ss){if(first===null)first=s.cts;
+          dec.decode(new EncodedVideoChunk({type:s.is_sync?'key':'delta',timestamp:(s.cts-first)*1e6/ts,duration:s.duration*1e6/ts,data:s.data}));}};
+      buf.fileStart=0;f.appendBuffer(buf);f.flush();
+      if(!dec)return rej('ni video sledi');
+      dec.flush().then(res,rej);
+    });
+    await Promise.all(jobs);dec.close();postMessage({ci,done:n});
+  }`;
+  const wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  wk.onmessage=e=>{const d=e.data;
+    if(d.error){console.warn('posnetek',d.ci,d.error);failed=true;return;}
+    if(d.done!==undefined){done[d.ci]=d.done;if(d.ci===1)makeRest();dirty=true;return;}
+    frames[d.ci][d.idx]=d.blob;have[d.ci]++;dirty=true;
+    if(d.ci===3&&d.idx===0)makePlate();};
+  wk.onerror=e=>{console.warn(e.message);failed=true};
+  wk.postMessage({urls:CLIPS,w:small?1280:1600,h:small?720:900});
+}
+let failed=false;
+async function full(blob){const b=await createImageBitmap(blob),c=document.createElement('canvas');c.width=1920;c.height=1080;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,1920,1080);return [c,x,b];}
+async function makeRest(){
+  const i=nearest(1,total(1)-1);if(i<0)return;const [c,x,b]=await full(frames[1][i]);restBmp=b;
+  const d=x.getImageData(460,110,370,610),a=d.data;
+  for(let y=0;y<610;y++){let f=-1,l=-1,n=0;
+    for(let X=5;X<=366;X++){const o=(y*370+X)*4,r=a[o],g=a[o+1],bl=a[o+2],m=(r+g+bl)/3;
+      if((r>bl+8&&m<215)||m<70){if(f<0)f=X;l=X;n++;}}
+    for(let X=0;X<370;X++)a[(y*370+X)*4+3]=(n>2&&X>=f&&X<=l)?255:0;}
+  towerC.width=370;towerC.height=610;towerC.getContext('2d').putImageData(d,0,0);dirty=true;}
+async function makePlate(){
+  const [c,x]=await full(frames[3][0]);
+  const d=x.getImageData(400,840,300,125),a=d.data;
+  for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2];a[i+3]=clamp(Math.min(r-g-28,r-b-40)*9,0,255);}
+  pile=document.createElement('canvas');pile.width=300;pile.height=125;pile.getContext('2d').putImageData(d,0,0);
+  x.drawImage(c,830,840,300,125,400,840,300,125);plate=c;dirty=true;}
+
+/* ---------- pravokotniki ---------- */
+function heroRect(){const s=Math.max(W/1920,H/1080),w=1920*s,h=1080*s;let x=(W-w)/2;
+  if(portrait)x=clamp(W/2-.37*w,W-w,0);return{x,y:(H-h)/2,w,h,s};}
+function stageRect(){if(!portrait){const s=Math.max(W/1920,H/1080),w=1920*s,h=1080*s;return{x:(W-w)/2,y:Math.min(0,H-.985*h),w,h,s};}
+  const w=W*1.12,h=w*9/16;return{x:(W-w)/2,y:H-h,w,h,s:w/1920};}
+
+/* ---------- stanje ---------- */
+let introDone=NOFILM,introStart=0,ip=0,hurry=false,markIn=0,markT0=0,p=0,markW=0,markH=0,lenis=null;
+function size(){
+  W=innerWidth;H=stage.clientHeight||innerHeight;portrait=W/H<1.15;
+  const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const hr=heroRect();
+  still.style.left=hr.x+'px';still.style.top=hr.y+'px';still.style.width=hr.w+'px';still.style.height=hr.h+'px';
+  mark.style.fontSize='100px';const bw=mark.offsetWidth||1;
+  const tw=portrait?W*.92:Math.min(hr.w*.56,W*.6);mark.style.fontSize=(100*tw/bw)+'px';
+  markW=mark.offsetWidth;markH=mark.offsetHeight;
+  const cx=portrait?W/2:Math.min(hr.x+.685*hr.w,W-tw/2-W*.03),cy=portrait?hr.y+.175*hr.h-.62*markH:hr.y+.335*hr.h;
+  mark.style.left=(cx-markW/2)+'px';mark.style.top=(cy-markH/2)+'px';
+  towerC.style.left=(hr.x+460*hr.s)+'px';towerC.style.top=(hr.y+110*hr.s)+'px';
+  towerC.style.width=370*hr.s+'px';towerC.style.height=610*hr.s+'px';
+  layPhotos();sizeSide();dirty=true;onScroll();
+}
+
+/* ---------- film ---------- */
+function drawFilm(now){
+  const hr=heroRect(),sr=stageRect();let b=null;
+  if(!introDone){
+    if(!introStart){if(have[0]>=40||done[0])introStart=now+350;}
+    else if(now>=introStart){
+      const dt=Math.min(.05,(now-(drawFilm.t||now))/1000),ci0=ip<106?0:1,sp=(ci0?1.8:2.4)*(hurry?3:1);
+      let nx=ip+dt*25*sp;const lim=Math.floor(ip)+1,ci=lim<106?0:1,li=lim-ci*106;
+      if(nx>=lim&&!frames[ci][li]&&!(done[ci]&&li>=done[ci]))nx=lim-.001;   // počakaj na okvir, nič ne preskoči
+      ip=nx;
+      if(ip>=106+total(1)-1&&done[1]&&restBmp){introDone=true;markT0=now;if(lenis)lenis.start();document.documentElement.style.overflow='';}
+    }
+    drawFilm.t=now;
+    const ci=ip<106?0:1,i=Math.min(Math.floor(ip)-ci*106,total(ci)-1);b=frame(ci,i);dirty=true;
+  }else if(p<.06)b=restBmp;
+  else{const i=Math.round(seg(p,.06,.32)*(total(2)-1));dir=i>=lastIdx?1:-1;lastIdx=i;b=frame(2,i);}
+  b=b||lastHero;
+  if(b){lastHero=b;ctx.drawImage(b,hr.x,hr.y,hr.w,hr.h);still.classList.add('off');}else ctx.clearRect(0,0,W,H);
+
+  if(introDone&&p>.32){
+    const y=H*(1-eio(seg(p,.32,.37)));
+    ctx.save();ctx.beginPath();ctx.rect(0,y,W,H-y);ctx.clip();ctx.fillStyle='#F3E2D5';ctx.fillRect(0,0,W,H);
+    let s=null;
+    if(p>=.645){const i=Math.round(seg(p,.645,.925)*(total(3)-1));dir=i>=lastIdx?1:-1;lastIdx=i;s=frame(3,i)||lastStage;if(s)lastStage=s;}
+    if(s)ctx.drawImage(s,sr.x,sr.y,sr.w,sr.h);
+    else if(plate){
+      ctx.drawImage(plate,sr.x,sr.y,sr.w,sr.h);
+      const g=eo3(seg(p,.48,.565));
+      if(pile&&g>0){ctx.save();ctx.translate(sr.x+544*sr.s,sr.y+951*sr.s);ctx.scale((.55+.45*g)*sr.s,g*sr.s);ctx.drawImage(pile,-144,-111);ctx.restore();}
+      if(p<.645){
+        let fx=p<.6?lerp(2380,530,eo4(seg(p,.335,.45))):lerp(530,-60,ei3(seg(p,.6,.645)));
+        const tilt=40*(eio(seg(p,.465,.51))-eio(seg(p,.575,.595))),sc=.38*sr.s;
+        drawTruck(ctx,sr.x+fx*sr.s,sr.y+950*sr.s,sc,-1,tilt,(2380-fx)*sr.s/(sc*79));
+      }
+    }
+    if(portrait){const g=ctx.createLinearGradient(0,sr.y,0,sr.y+sr.h*.3);g.addColorStop(0,'#F3E2D5');g.addColorStop(1,'rgba(243,226,213,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,sr.y-1,W,sr.h*.3+1);}
+    ctx.restore();
+  }
+  // napis in izrez stolpa
+  let o=0,sc=1;
+  if(introDone){const a=clamp((now-markT0)/500);o=.94*a;sc=lerp(1.05,1,eo3(a));if(a<1)dirty=true;
+    const z=seg(p,.015,.06);sc*=1+2.6*z*z*z;o*=1-eio(z);
+    hint.style.opacity=a*(1-seg(p,0,.012));}
+  mark.style.opacity=o;mark.style.transform='scale('+sc+')';
+  towerC.style.display=(introDone&&p<.06&&towerC.width>300)?'block':'none';
+  const st=portrait?.37:.79;
+  rises.forEach((el,i)=>{const t=eo3(seg(p,st+i*.014,st+i*.014+.05));el.style.opacity=t;el.style.transform='translateY('+(26*(1-t))+'px)';});
+}
+
+/* ---------- postopek ---------- */
+const procSec=$('#process'),track=$('#track'),cob=$('#cob'),panels=$$('#track .panel'),steps=$$('.steps li'),
+      ptruck=$('#ptruck'),jtruck=$('#jtruck'),proj=$('#projects'),strip=$('#strip');
+(function art(){const P=[],L=[8,244],F=[120,300],R=[232,244],hgt=210,up=(q,d)=>[q[0],q[1]-d],ln=(...q)=>'M'+q.map(a=>a.join(',')).join('L');
+  P.push('M0,252L120,308L240,252L120,196Z',ln(L,F,R),ln(up(L,hgt),up(F,hgt),up(R,hgt)),ln(up(R,hgt),[120,-22],up(L,hgt)));
+  for(const q of [L,F,R])P.push(ln(q,up(q,hgt)));
+  for(let k=1;k<=6;k++){const d=hgt*k/7;P.push(ln(up(L,d),up(F,d),up(R,d)));}
+  for(const [a,b] of [[L,F],[F,R]])for(const t of [.33,.66]){const q=[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];P.push(ln(q,up(q,hgt)));}
+  P.push('M120,34L120,0');
+  $('#art').innerHTML=P.map(d=>'<path pathLength="1" d="'+d+'"/>').join('');})();
+const artPaths=$$('#art path');
+let tx=0,ptx=0,blur=0,sideScale=.2,roadH=84,pAng=0,pRear=-9999,jStart=0,jRear=-9999;
+function sizeSide(){
+  roadH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--roadH'))||0;
+  const probe=$('.road');roadH=probe?probe.offsetHeight:roadH;
+  sideScale=(portrait?.44:.2)*W/1094;const dpr=Math.min(2,devicePixelRatio||1),h=Math.ceil(sideScale*540+roadH);
+  for(const c of [ptruck,jtruck]){c.style.height=h+'px';c.width=Math.round(W*dpr);c.height=Math.round(h*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);c._h=h;}
+}
+function sideTruck(c,rear){const x=c.getContext('2d');x.clearRect(0,0,W,c._h);
+  if(rear>-1100*sideScale)drawTruck(x,rear,c._h-.62*roadH,sideScale,1,0,(rear+1094*sideScale)/(sideScale*79));}
+function drawSide(){sideTruck(ptruck,pRear);sideTruck(jtruck,jRear);}
+function procUpdate(){
+  if(NOFILM)return;
+  const r=procSec.getBoundingClientRect(),pp=clamp(-r.top/(procSec.offsetHeight-H));
+  const max=Math.max(0,track.scrollWidth-W),stops=panels.map((el,i)=>i?clamp(el.offsetLeft+el.offsetWidth/2-W/2,0,max):0);
+  stops[stops.length-1]=max;
+  const n=stops.length-1,q=seg(pp,.14,.94)*n,i=Math.min(n-1,Math.floor(q)),f=q-i;
+  tx=lerp(stops[i],stops[i+1],eio(seg(f,.15,.85)));
+  const v=Math.abs(tx-ptx);ptx=tx;blur=lerp(blur,Math.min(5,v*.09),.35);
+  track.style.transform='translate3d('+(-tx)+'px,0,0) skewX('+(-Math.min(3,v*.05)*Math.sign(1))+'deg)';
+  track.style.filter=blur>.25?'blur('+blur.toFixed(2)+'px)':'none';
+  if(blur>.25||v>0)dirtySide=true;
+  const cl=cob.getBoundingClientRect().left,d=clamp((.9*W-cl)/(.9*cob.offsetWidth));
+  artPaths.forEach((pa,k)=>pa.style.strokeDashoffset=1-seg(d,k*.022,k*.022+.45));
+  steps.forEach((li,k)=>{const t=eo3(seg(d,.35+k*.12,.6+k*.12));li.style.opacity=t;li.style.transform='translateX('+(30*(1-t))+'px)';});
+  const t=eo3(clamp((-r.top+.55*H)/(.9*H))),park=(portrait?.05:.035)*W,nr=lerp(-1100*sideScale,park,t);
+  if(nr!==pRear){pRear=nr;sideTruck(ptruck,pRear);}
+}
+let dirtySide=false;
+
+/* ---------- števci in projekti ---------- */
+function count(el,on){if(on===el._on)return;el._on=on;cancelAnimationFrame(el._r);
+  if(!on){el.textContent='0';return;}
+  const n=+el.dataset.n,t0=performance.now();(function tick(t){const k=eo3(clamp((t-t0)/1300));el.textContent=Math.round(n*k);if(k<1)el._r=requestAnimationFrame(tick);})(t0);}
+function sections(now){
+  const sr=strip.getBoundingClientRect();
+  if(sr.top+sr.height/2<H)$$('#strip b').forEach(b=>count(b,true));else if(sr.top>H)$$('#strip b').forEach(b=>count(b,false));
+  const pr=proj.getBoundingClientRect();
+  if(pr.top<H*.7&&!proj.classList.contains('in')){proj.classList.add('in');jStart=now+250;}
+  else if(pr.top>H&&proj.classList.contains('in')){proj.classList.remove('in');jStart=0;jRear=-9999;sideTruck(jtruck,jRear);}
+  if(jStart&&now>=jStart){const t=eo4(clamp((now-jStart)/1700)),nr=lerp(-1100*sideScale,(portrait?.05:.035)*W,t);
+    if(nr!==jRear){jRear=nr;sideTruck(jtruck,jRear);}}
+}
+
+/* ---------- drsenje ---------- */
+function onScroll(){
+  const fh=film.offsetHeight-H;p=introDone&&fh>0?clamp(scrollY/fh):0;
+  nav.classList.toggle('dark',NOFILM?scrollY>H*.8:p>.35);dirty=true;
+}
+function goTo(k){
+  const y=k==='top'?0:k==='build'?(NOFILM?$('#buildwrap').offsetTop:.93*(film.offsetHeight-H)):$('#'+k).offsetTop;
+  if(lenis)lenis.scrollTo(y,{duration:2});else scrollTo({top:y,behavior:RM?'auto':'smooth'});
+}
+$$('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(!introDone){hurry=true;return;}goTo(a.dataset.to);}));
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',size);
+if(!NOFILM){
+  history.scrollRestoration='manual';scrollTo(0,0);
+  if(window.Lenis){lenis=new Lenis();lenis.stop();}
+  document.documentElement.style.overflow='hidden';
+  for(const ev of ['wheel','touchmove','keydown'])addEventListener(ev,()=>{if(!introDone)hurry=true},{passive:true});
+  startWorker();
+  // če posnetkov ni mogoče prebrati, po 12 s pokažemo mirujočo stran
+  setTimeout(()=>{if(!introDone&&(failed||!have[0])){location.replace(location.pathname+'?mirno=1');}},12000);
+}
+function loop(now){
+  if(lenis)lenis.raf(now);
+  if(!NOFILM){if(dirty||!introDone){dirty=false;drawFilm(now);}procUpdate();}
+  sections(now);requestAnimationFrame(loop);
+}
+size();if(document.fonts)document.fonts.ready.then(size);addEventListener('load',size);
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
