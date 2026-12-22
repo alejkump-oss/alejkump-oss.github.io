@@ -296,8 +296,10 @@ const CLIPS=['hf_20261215_192537_3963af19-543e-4db1-8c0d-bba0606ac167.mp4','hf_2
 const SHEETS={A:{src:px('hf_20261215_191715_87c4d80c-1aca-4b6d-a259-224225c410a4.png',2336),c:[[8,16,1152,848],[1175,16,1152,848],[8,880,1152,855],[1175,880,1152,855]]},
               B:{src:px('hf_20261215_191718_5496f30b-8b53-499d-a078-ea4f757f7f59.png',2336),c:[[6,6,1156,857],[1178,6,1152,857],[6,880,1156,858],[1178,880,1152,858]]}};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NOFILM=RM||location.search.includes('mirno')||!('VideoDecoder' in window)||!('OffscreenCanvas' in window)||!window.createImageBitmap;
-if(NOFILM){document.documentElement.classList.add('nofilm');$('#still').src='stolp.jpg';}
+const NOFILM=location.search.includes('mirno');
+let VM=location.search.includes('video')||!('VideoDecoder' in window)||!('OffscreenCanvas' in window)||!window.createImageBitmap;
+if(NOFILM)document.documentElement.classList.add('nofilm');
+if(NOFILM||VM||RM)$('#still').src='stolp.jpg';
 
 let W=innerWidth,H=innerHeight,portrait=W/H<1.15;
 const film=$('#film'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),mark=$('#mark'),towerC=$('#tower'),hint=$('#hint'),
@@ -342,7 +344,30 @@ function bmp(ci,i){const k=ci*1000+i;let e=cache.get(k);
   e={b:null};cache.set(k,e);createImageBitmap(frames[ci][i]).then(b=>{e.b=b;dirty=true});
   if(cache.size>48){const o=cache.keys().next().value;cache.delete(o);}
   return null;}
-function frame(ci,i){const n=nearest(ci,i);if(n<0)return null;const b=bmp(ci,n);
+const vids=[];
+function initVideos(){
+  for(const ci of [2,3]){const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.playsInline=true;
+    v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=CLIPS[ci];
+    v.addEventListener('seeked',()=>{dirty=true});
+    v.addEventListener('loadeddata',()=>{dirty=true;if(ci===3&&!plate)makePlate(v).catch(()=>{});});
+    v.load();vids[ci]=v;}
+  const unlock=()=>{removeEventListener('touchstart',unlock);
+    vids.forEach(v=>{if(v.readyState<2){const pr=v.play();if(pr)pr.then(()=>v.pause()).catch(()=>{});}});};
+  addEventListener('touchstart',unlock,{passive:true});
+}
+function vframe(ci,i){const v=vids[ci];if(!v||v.readyState<2)return null;
+  const t=Math.min(i/25,(v.duration||4.24)-.05);
+  if(Math.abs(v.currentTime-t)>.015&&!v.seeking)v.currentTime=t;
+  return v;}
+function skipIntro(){const im=new Image();
+  im.onload=()=>makeRest(im).then(()=>{introDone=true;markT0=performance.now();if(lenis)lenis.start();
+    document.documentElement.style.overflow='';onScroll();});
+  im.src='stolp.jpg';}
+function toVideo(){if(VM)return;VM=true;try{wk&&wk.terminate()}catch(e){}
+  if(!lastHero){still.src='stolp.jpg';still.classList.remove('off');}
+  initVideos();if(!introDone)skipIntro();dirty=true;}
+let wk=null;
+function frame(ci,i){if(VM)return vframe(ci,i);const n=nearest(ci,i);if(n<0)return null;const b=bmp(ci,n);
   for(let j=1;j<=6;j++){const m=n+j*dir;if(m>=0&&frames[ci][m]&&!cache.has(ci*1000+m))bmp(ci,m);}
   return b;}
 function startWorker(){
@@ -373,28 +398,28 @@ function startWorker(){
     });
     await Promise.all(jobs);dec.close();postMessage({ci,done:n});
   }`;
-  const wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
   wk.onmessage=e=>{const d=e.data;
-    if(d.error){console.warn('posnetek',d.ci,d.error);failed=true;return;}
-    if(d.done!==undefined){done[d.ci]=d.done;if(d.ci===1)makeRest();dirty=true;return;}
+    if(d.error){console.warn('posnetek',d.ci,d.error);failed=true;toVideo();return;}
+    if(d.done!==undefined){done[d.ci]=d.done;if(d.ci===1){const i=nearest(1,d.done-1);if(i>=0)makeRest(frames[1][i]);}dirty=true;return;}
     frames[d.ci][d.idx]=d.blob;have[d.ci]++;dirty=true;
-    if(d.ci===3&&d.idx===0)makePlate();};
-  wk.onerror=e=>{console.warn(e.message);failed=true};
+    if(d.ci===3&&d.idx===0)makePlate(d.blob);};
+  wk.onerror=e=>{console.warn(e.message);failed=true;toVideo()};
   wk.postMessage({urls:CLIPS,w:small?1280:1600,h:small?720:900});
 }
 let failed=false;
-async function full(blob){const b=await createImageBitmap(blob),c=document.createElement('canvas');c.width=1920;c.height=1080;
+async function full(src){const b=src instanceof Blob?await createImageBitmap(src):src,c=document.createElement('canvas');c.width=1920;c.height=1080;
   const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0,1920,1080);return [c,x,b];}
-async function makeRest(){
-  const i=nearest(1,total(1)-1);if(i<0)return;const [c,x,b]=await full(frames[1][i]);restBmp=b;
+async function makeRest(src){
+  const [c,x,b]=await full(src);restBmp=b;
   const d=x.getImageData(460,110,370,610),a=d.data;
   for(let y=0;y<610;y++){let f=-1,l=-1,n=0;
     for(let X=5;X<=366;X++){const o=(y*370+X)*4,r=a[o],g=a[o+1],bl=a[o+2],m=(r+g+bl)/3;
       if((r>bl+8&&m<215)||m<70){if(f<0)f=X;l=X;n++;}}
     for(let X=0;X<370;X++)a[(y*370+X)*4+3]=(n>2&&X>=f&&X<=l)?255:0;}
   towerC.width=370;towerC.height=610;towerC.getContext('2d').putImageData(d,0,0);dirty=true;}
-async function makePlate(){
-  const [c,x]=await full(frames[3][0]);
+async function makePlate(src){
+  const [c,x]=await full(src);
   const d=x.getImageData(400,840,300,125),a=d.data;
   for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2];a[i+3]=clamp(Math.min(r-g-28,r-b-40)*9,0,255);}
   pile=document.createElement('canvas');pile.width=300;pile.height=125;pile.getContext('2d').putImageData(d,0,0);
@@ -426,7 +451,7 @@ function size(){
 /* ---------- film ---------- */
 function drawFilm(now){
   const hr=heroRect(),sr=stageRect();let b=null;
-  if(!introDone){
+  if(!introDone){if(!(VM||RM)){
     if(!introStart){if(have[0]>=40||done[0])introStart=now+350;}
     else if(now>=introStart){
       const dt=Math.min(.05,(now-(drawFilm.t||now))/1000),ci0=ip<106?0:1,sp=(ci0?1.8:2.4)*(hurry?3:1);
@@ -437,7 +462,7 @@ function drawFilm(now){
     }
     drawFilm.t=now;
     const ci=ip<106?0:1,i=Math.min(Math.floor(ip)-ci*106,total(ci)-1);b=frame(ci,i);dirty=true;
-  }else if(p<.06)b=restBmp;
+  }}else if(p<.06)b=restBmp;
   else{const i=Math.round(seg(p,.06,.32)*(total(2)-1));dir=i>=lastIdx?1:-1;lastIdx=i;b=frame(2,i);}
   b=b||lastHero;
   if(b){lastHero=b;ctx.drawImage(b,hr.x,hr.y,hr.w,hr.h);still.classList.add('off');}else ctx.clearRect(0,0,W,H);
@@ -448,8 +473,9 @@ function drawFilm(now){
     let s=null;
     if(p>=.645){const i=Math.round(seg(p,.645,.925)*(total(3)-1));dir=i>=lastIdx?1:-1;lastIdx=i;s=frame(3,i)||lastStage;if(s)lastStage=s;}
     if(s)ctx.drawImage(s,sr.x,sr.y,sr.w,sr.h);
-    else if(plate){
-      ctx.drawImage(plate,sr.x,sr.y,sr.w,sr.h);
+    else{
+      if(plate)ctx.drawImage(plate,sr.x,sr.y,sr.w,sr.h);
+      else{ctx.fillStyle='#38383A';ctx.fillRect(0,sr.y+905*sr.s,W,H);}
       const g=eo3(seg(p,.48,.565));
       if(pile&&g>0){ctx.save();ctx.translate(sr.x+544*sr.s,sr.y+951*sr.s);ctx.scale((.55+.45*g)*sr.s,g*sr.s);ctx.drawImage(pile,-144,-111);ctx.restore();}
       if(p<.645){
@@ -541,12 +567,13 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',size);
 if(!NOFILM){
   history.scrollRestoration='manual';scrollTo(0,0);
-  if(window.Lenis){lenis=new Lenis();lenis.stop();}
+  if(window.Lenis&&!RM){lenis=new Lenis();lenis.stop();}
   document.documentElement.style.overflow='hidden';
   for(const ev of ['wheel','touchmove','keydown'])addEventListener(ev,()=>{if(!introDone)hurry=true},{passive:true});
-  startWorker();
-  // če posnetkov ni mogoče prebrati, po 12 s pokažemo mirujočo stran
-  setTimeout(()=>{if(!introDone&&(failed||!have[0])){location.replace(location.pathname+'?mirno=1');}},12000);
+  if(VM){initVideos();skipIntro();}
+  else{startWorker();if(RM)skipIntro();
+    // če okvirjev v 10 s ni, film teče neposredno iz posnetkov
+    setTimeout(()=>{if(!have[0])toVideo();},10000);}
 }
 function loop(now){
   if(lenis)lenis.raf(now);
