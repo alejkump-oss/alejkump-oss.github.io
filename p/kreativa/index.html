@@ -153,20 +153,26 @@ nav .links a:hover{text-decoration:underline}
   #projects{display:block;padding:96px 28px calc(26vw + 30px + var(--roadH))}
   #projects h2{font-size:clamp(36px,8vw,56px);margin:14px 0 16px}
   #projects .lead{font-size:15px;margin-bottom:28px}
-  .cards{grid-template-columns:repeat(2,1fr);gap:12px;--sl:22px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:10px;--sl:18px}
   .card{height:clamp(150px,30vw,260px)}
   .cap{bottom:12px;padding-left:9px;left:calc(var(--sl)*.5 + 8px)}.cap b{font-size:15px}.cap span{font-size:11.5px}
   .contact{margin-top:30px;padding-right:0}.contact .fig{padding:0 16px}.contact .fig b{font-size:19px}
   .wedge{width:160px;height:90px}
 }
 @media (max-width:600px){
-  nav .links{gap:14px}nav .links .hidem{display:none}
+  nav{padding:16px 18px}nav .logo{font-size:14px}nav .links{gap:11px}nav .links a{font-size:11.5px}
   .sector{padding:0 14px}
-  .fig b{font-size:24px}
+  .figs{flex-wrap:nowrap;gap:0}
+  .fig{padding:0 9px;gap:6px}.fig b{font-size:19px}.fig span{font-size:9.5px}
+  #strip{padding:26px 10px}
   .side{width:84vw}.cob{width:92vw}.cob .in{padding:88px 46px 0 52px}#art{height:24vh}
-  .contact{flex-direction:column;gap:12px}.contact .fig{padding:0;border:0!important}
-  #strip{flex-direction:column;align-items:center;gap:10px}#strip .fig{border:0;padding:0;width:210px}#strip .fig b{width:96px;text-align:right}
-  .cap span{display:none}.cap b{font-size:14px}
+  #projects{padding-left:16px;padding-right:16px}
+  .cards{gap:6px;--sl:12px}.card{height:36vw}
+  .cap{left:calc(var(--sl)*.5 + 4px);right:calc(var(--sl) - 2px);bottom:7px;padding-left:6px}
+  .cap::before{width:2px}.cap b{font-size:10px;line-height:1.15}.cap span{font-size:8px;line-height:1.2;margin-top:2px}
+  .contact{justify-content:space-between}
+  .contact .fig{padding:0 7px;flex-direction:column;align-items:flex-start;gap:2px}.contact .fig:first-child{padding-left:0}
+  .contact .fig b{font-size:13.5px}.contact .fig span{font-size:9.5px}
 }
 /* brez filma: zmanjšano gibanje ali brskalnik brez dekodiranja */
 .nofilm #film{height:auto}
@@ -299,7 +305,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NOFILM=location.search.includes('mirno');
 let VM=location.search.includes('video')||!('VideoDecoder' in window)||!('OffscreenCanvas' in window)||!window.createImageBitmap;
 if(NOFILM)document.documentElement.classList.add('nofilm');
-if(NOFILM||VM||RM)$('#still').src='stolp.jpg';
+if(NOFILM)$('#still').src='stolp.jpg';
 
 let W=innerWidth,H=innerHeight,portrait=W/H<1.15;
 const film=$('#film'),stage=$('#stage'),cv=$('#cv'),ctx=cv.getContext('2d'),mark=$('#mark'),towerC=$('#tower'),hint=$('#hint'),
@@ -359,13 +365,27 @@ function vframe(ci,i){const v=vids[ci];if(!v||v.readyState<2)return null;
   const t=Math.min(i/25,(v.duration||4.24)-.05);
   if(Math.abs(v.currentTime-t)>.015&&!v.seeking)v.currentTime=t;
   return v;}
-function skipIntro(){const im=new Image();
-  im.onload=()=>makeRest(im).then(()=>{introDone=true;markT0=performance.now();if(lenis)lenis.start();
-    document.documentElement.style.overflow='';onScroll();});
+function endIntro(){introDone=true;markT0=performance.now();if(lenis)lenis.start();
+  document.documentElement.style.overflow='';onScroll();}
+function skipIntro(){const im=new Image();if(!lastHero)still.src='stolp.jpg';
+  im.onload=()=>makeRest(im).then(endIntro);
   im.src='stolp.jpg';}
+let introVid=null;
+function videoIntro(){
+  const mk=(ci,r)=>{const v=document.createElement('video');v.crossOrigin='anonymous';v.muted=true;v.playsInline=true;
+    v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=CLIPS[ci];
+    v.defaultPlaybackRate=r;v.playbackRate=r;v.onplay=()=>{v.playbackRate=r};return v;};
+  const a=mk(0,2.4),b=mk(1,1.8);let over=false;
+  const bail=()=>{if(over||introDone)return;over=true;a.pause();b.pause();introVid=null;skipIntro();};
+  setTimeout(()=>{if(!over&&introVid===a&&a.currentTime<.2)bail();},7000);
+  a.onended=()=>{if(over)return;introVid=b;const pr=b.play();if(pr)pr.catch(bail);};
+  b.onended=()=>{if(over)return;over=true;makeRest(b).then(()=>{introVid=null;endIntro();}).catch(()=>{introVid=null;skipIntro();});};
+  a.onerror=b.onerror=bail;
+  introVid=a;b.load();const pr=a.play();if(pr)pr.catch(bail);
+}
 function toVideo(){if(VM)return;VM=true;try{wk&&wk.terminate()}catch(e){}
   if(!lastHero){still.src='stolp.jpg';still.classList.remove('off');}
-  initVideos();if(!introDone)skipIntro();dirty=true;}
+  initVideos();if(!introDone)videoIntro();dirty=true;}
 let wk=null;
 function frame(ci,i){if(VM)return vframe(ci,i);const n=nearest(ci,i);if(n<0)return null;const b=bmp(ci,n);
   for(let j=1;j<=6;j++){const m=n+j*dir;if(m>=0&&frames[ci][m]&&!cache.has(ci*1000+m))bmp(ci,m);}
@@ -451,7 +471,7 @@ function size(){
 /* ---------- film ---------- */
 function drawFilm(now){
   const hr=heroRect(),sr=stageRect();let b=null;
-  if(!introDone){if(!(VM||RM)){
+  if(!introDone){if(VM){b=introVid&&introVid.readyState>=2?introVid:null;dirty=true;}else{
     if(!introStart){if(have[0]>=40||done[0])introStart=now+350;}
     else if(now>=introStart){
       const dt=Math.min(.05,(now-(drawFilm.t||now))/1000),ci0=ip<106?0:1,sp=(ci0?1.8:2.4)*(hurry?3:1);
@@ -570,8 +590,8 @@ if(!NOFILM){
   if(window.Lenis&&!RM){lenis=new Lenis();lenis.stop();}
   document.documentElement.style.overflow='hidden';
   for(const ev of ['wheel','touchmove','keydown'])addEventListener(ev,()=>{if(!introDone)hurry=true},{passive:true});
-  if(VM){initVideos();skipIntro();}
-  else{startWorker();if(RM)skipIntro();
+  if(VM){initVideos();videoIntro();}
+  else{startWorker();
     // če okvirjev v 10 s ni, film teče neposredno iz posnetkov
     setTimeout(()=>{if(!have[0])toVideo();},10000);}
 }
