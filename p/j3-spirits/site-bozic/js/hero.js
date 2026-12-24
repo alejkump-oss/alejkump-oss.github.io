@@ -1,5 +1,7 @@
-// J3 Spirits — hero scene: J3GIN Classic, built from product photos.
+// J3 Spirits — hero scene: the new J3 bottles (Medena, Pelinkov'c, King Williams) with their real labels.
 import * as THREE from 'three';
+import { createKit } from './3d/kit.js';
+import { buildRound } from './3d/round.js';
 import { RGBELoader } from '../vendor/jsm/loaders/RGBELoader.js';
 import { EffectComposer } from '../vendor/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from '../vendor/jsm/postprocessing/RenderPass.js';
@@ -48,118 +50,19 @@ const canvasTex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = 
 let seed = 11;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-// ===========================================================================
-// Bottle geometry — measured from the side photo in pixels, 1 px = 0.01 units
-const S = 0.01;
-const glassCurve = new THREE.CatmullRomCurve3([
-  [0, 4], [120, 2], [140, 0], [147, 4], [150, 14], [150.5, 40], [150.5, 130], [151.5, 170],
-  [153.5, 210], [155, 290], [155.5, 370], [156.5, 450], [157.5, 530], [159, 610], [160.5, 690],
-  [163.5, 770], [167, 850], [171, 930], [176.5, 1010], [182.5, 1090], [185.5, 1128],
-  [185, 1140], [181, 1150], [171, 1157], [148, 1161], [100, 1163], [70, 1166], [64, 1176],
-  [63.5, 1200], [63.5, 1236], [66, 1242], [66, 1250], [0, 1252],
-].map(([r, h]) => new THREE.Vector3(r * S, h * S, 0)), false, 'centripetal');
-const glassProfile = glassCurve.getPoints(420).map(p => new THREE.Vector2(Math.max(p.x, 0), p.y));
-// T-cork in a black heat-shrink capsule (traced from J3's photo, sleeve slimmed onto the neck), straight
-// sleeve with a fine ring, a small groove under the wider head, softly rounded top.
-const capProfile = new THREE.CatmullRomCurve3([
-  // slim sleeve shrunk onto the glass neck (neck lip r 66), only the T-cork head on top is wide;
-  // sleeve shortened by 50 (shorter neck), so everything from the ring up sits 0.5 lower
-  [0, 1222], [64.4, 1222], [65.4, 1228], [67.2, 1237], [68, 1246], [68, 1334], [68.6, 1336.5],
-  [68.8, 1339], [68.5, 1341.5], [68, 1344], [68, 1361], [69.5, 1367], [74, 1371], [80, 1374], [85.4, 1377],
-  [87.4, 1382], [87.6, 1390], [87.6, 1438], [87.1, 1446], [85.4, 1452], [82, 1456], [76, 1458.2], [40, 1459], [0, 1459],
-].map(([r, h]) => new THREE.Vector3(r * S, h * S, 0)), false, 'centripetal').getPoints(260)
-  .map(p => new THREE.Vector2(Math.max(p.x, 0), p.y));
-const BOTTLE_H = 15.08;
+const BOTTLE_H = 13.6;   // the squat bottle (10.73 units) shown at K
+const K = 1.25;
 
-const body = glassProfile.filter(p => p.y > 0.2 && p.y < 11.3).sort((a, b) => a.y - b.y);
-function radiusAt(h) {
-  for (let i = 1; i < body.length; i++) {
-    const a = body[i - 1], b = body[i];
-    if (h <= b.y) return a.x + (b.x - a.x) * ((h - a.y) / (b.y - a.y || 1));
-  }
-  return body[body.length - 1].x;
-}
-
-function labelGeometry(hBot, hTop, arc, theta0, lift) {
-  const nx = 72, ny = 90, pos = [], uv = [], idx = [];
-  for (let j = 0; j <= ny; j++) {
-    const v = j / ny, h = hBot + (hTop - hBot) * v, r = radiusAt(h) + lift;
-    for (let i = 0; i <= nx; i++) {
-      const u = i / nx, th = theta0 + (u - 0.5) * arc / r;
-      pos.push(r * Math.sin(th), h, r * Math.cos(th)); uv.push(u, v);
-    }
-  }
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-    const a = j * (nx + 1) + i, c = a + nx + 1;
-    idx.push(a, a + 1, c, a + 1, c + 1, c);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx); g.computeVertexNormals();
-  return g;
-}
-
-// The four J3GIN bottles share one shape; they differ in labels, liquid and accent colour.
-// Label rows/arc come from tools/unwrap.py (1200px Classic-photo units; bottle base = row 1530).
-const GINS = {
-  // liquid: colour of the gin; glow: how much it lights itself in the dark bar (0 = clear gin)
-  classic: { labels: { front: [557.5, 1357.5, 277.5], back: [880.6, 1335.0, 268.8] }, liquid: 0xf6f0e2, glow: 0, tint: 0xcdb695 },
-  ruby: { labels: { front: [541.4, 1359.7, 288.1], back: [903.5, 1365.2, 278.3] }, liquid: 0xa0123f, glow: 0.2, tint: 0xe0407e },
-  azure: { labels: { front: [560.1, 1354.0, 276.3], back: [904.5, 1364.7, 276.4] }, liquid: 0x34187a, glow: 0.26, tint: 0x6f5cff },
-  amber: { labels: { front: [536.1, 1340.8, 278.6], back: [879.8, 1333.3, 270.5] }, liquid: 0xc28308, glow: 0.18, tint: 0xf2b200 },
+// id = product id in products.js; tint = colour of the light around the bottle
+const ITEMS = {
+  medeni: { key: 'medeni', tint: 0xe9b949 },
+  pelinkovc: { key: 'zeleni', tint: 0x2fbf6a },
+  williams: { key: 'williams', tint: 0xd9c9a0 },
 };
-const SIDES = { front: 0, back: Math.PI };
-// All four labels are the same print, so they share one shape (the average of the measured ones);
-// only the textures change. That lets the switch blend old -> new label on the same surface.
-const LABEL = {};
-for (const side of Object.keys(SIDES)) {
-  const [top, bottom, arc] = [0, 1, 2].map(i => Object.values(GINS).reduce((a, g) => a + g.labels[side][i], 0) / 4);
-  const hb = (1530 - bottom) * S, ht = (1530 - top) * S;
-  LABEL[side] = { geo: labelGeometry(hb, ht, arc * S, SIDES[side], 0.012), backing: labelGeometry(hb, ht, arc * S, SIDES[side], 0.008) };
-}
-const assetCache = {};
-function ginAssets(id) {
-  if (!assetCache[id]) assetCache[id] = Object.fromEntries(Object.keys(SIDES).map(side => [side, {
-    map: tex(`assets/img/label-${id}-${side}.png?v=vec1`, true),
-    mr: tex(`assets/img/label-${id}-${side}-mr.png?v=vec1`),
-  }]));
-  return assetCache[id];
-}
-let current = GINS[stage.dataset.bottle] ? stage.dataset.bottle : 'classic';
+let current = ITEMS[stage.dataset.bottle] ? stage.dataset.bottle : 'medeni';
 const TAU = Math.PI * 2;
 let spinAcc = 0;
 const ginsEl = MODE === 'hero' ? document.querySelector('.gins') : null;
-const first = ginAssets(current);
-
-// The "pour": one height (object space) shared by liquid and labels. Below it = the new gin.
-const LEVEL = { value: -10 };
-const Y_VARYING = sh => {
-  sh.vertexShader = 'varying float vJ3Y;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vJ3Y = position.y;');
-  sh.fragmentShader = 'varying float vJ3Y;\nuniform float uLevel;\n' + sh.fragmentShader;
-};
-// label shader: old map above the level, new map below, a thin gold glow on the line
-function pourLabel(mat, side, full) {
-  mat.userData.u = { uLevel: LEVEL, uMapB: { value: first[side].map }, uMrB: { value: first[side].mr } };
-  mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, mat.userData.u);
-    Y_VARYING(sh);
-    sh.fragmentShader = 'uniform sampler2D uMapB;\nuniform sampler2D uMrB;\n' + sh.fragmentShader
-      .replace('#include <map_fragment>', `
-        float j3T = smoothstep(uLevel + 0.16, uLevel - 0.16, vJ3Y);
-        float j3E = 1.0 - smoothstep(0.0, 0.09, abs(vJ3Y - uLevel));
-        diffuseColor *= mix(texture2D(map, vMapUv), texture2D(uMapB, vMapUv), j3T);`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        totalEmissiveRadiance += vec3(1.0, 0.7, 0.28) * j3E * ${full ? '1.1' : '0.4'};`);
-    if (full) sh.fragmentShader = sh.fragmentShader
-      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness * mix(texture2D(roughnessMap, vRoughnessMapUv).g, texture2D(uMrB, vRoughnessMapUv).g, j3T);`)
-      .replace('#include <metalnessmap_fragment>', `float metalnessFactor = metalness * mix(texture2D(metalnessMap, vMetalnessMapUv).b, texture2D(uMrB, vMetalnessMapUv).b, j3T);`);
-  };
-  return mat;
-}
-
-const glassGeo = new THREE.LatheGeometry(glassProfile, 128);
-const capGeo = new THREE.LatheGeometry(capProfile, 160);
 
 // ===========================================================================
 // Studio light, baked into an environment map
@@ -263,12 +166,12 @@ async function drawWord(scale) {
   const c = document.createElement('canvas'); c.width = 4096; c.height = 1024;
   const g = c.getContext('2d');
   const pxPerUnit = 4096 / (34 * scale);              // canvas px per world unit at this scale
-  const half = Math.min(1600, (scale < 0.7 ? 3.9 : 3.1) * pxPerUnit); // half-gap: bottle radius (1.86) + air (more on phones: perspective)
+  const half = Math.min(1600, (scale < 0.7 ? 4.7 : 3.9) * pxPerUnit); // half-gap: bottle radius (1.86) + air (more on phones: perspective)
   // GIN in the heavy lettering of the J3GIN label (Montserrat ExtraBold)
   const setFont = k => { g.font = `800 ${640 * k}px Montserrat, system-ui, sans-serif`; if ('letterSpacing' in g) g.letterSpacing = `${30 * k}px`; };
   setFont(1);
   const room = 2048 - half - 40;
-  const k = Math.min(1, room / g.measureText('J3').width, room / g.measureText('GIN').width);
+  const k = Math.min(1, room / g.measureText('J3').width, room / g.measureText('SPIRITS').width);
   setFont(k);
   g.textBaseline = 'middle';
   const grad = g.createLinearGradient(0, 200, 0, 860);
@@ -280,8 +183,8 @@ async function drawWord(scale) {
     const lg = L.getContext('2d');
     lg.font = g.font; if ('letterSpacing' in lg) lg.letterSpacing = g.letterSpacing;
     lg.textBaseline = 'middle'; lg.textAlign = 'left'; lg.fillStyle = grad;
-    const x0 = 2048 + half; lg.fillText('GIN', x0, 540);
-    const w = lg.measureText('GIN').width, top = 540 - 640 * k * 0.42, bot = 540 + 640 * k * 0.42;
+    const x0 = 2048 + half; lg.fillText('SPIRITS', x0, 540);
+    const w = lg.measureText('SPIRITS').width, top = 540 - 640 * k * 0.42, bot = 540 + 640 * k * 0.42;
     let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
     lg.globalCompositeOperation = 'destination-out';
     // like the J3 logo: a few dense clusters of tiny angular specks (worn stamp), the rest of the letters solid
@@ -391,158 +294,25 @@ bigFlakes.visible = XMAS;
 scene.add(bigFlakes);
 
 // ===========================================================================
-// Bottle
+// Bottles: the same ray-traced models as on the product pages (js/3d/round.js), one per item; only the shown one is visible
 const bottle = new THREE.Group();
 scene.add(bottle);
-
-const glassMat = new THREE.MeshPhysicalMaterial({
-  color: 0xffffff, roughness: 0.015, transmission: 1, thickness: 4.2, ior: 1.5, dispersion: 0.22,
-  attenuationColor: new THREE.Color(0xf1f2ea), attenuationDistance: 11,
-  specularIntensity: 1, clearcoat: 1, clearcoatRoughness: 0.005, envMapIntensity: 1.35,
-});
-// heat-shrink film: matte, with a fine grain and soft wrinkles where it shrank onto the neck
-function capFilmMaps() {
-  const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), img = g.createImageData(W, H), h = new Float32Array(W * H);
-  let sd = 3; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < W * H; i++) h[i] = rr() * 0.35;                      // grain
-  for (let k = 0; k < 90; k++) {                                            // wrinkles: low on the sleeve (v near 0)
-    const x0 = rr() * W, len = 20 + rr() * 90, amp = 0.6 + rr() * 1.4, wdt = 1.5 + rr() * 3.5, lean = (rr() - 0.5) * 0.6;
-    for (let y = 0; y < len; y++) {
-      const yy = H - 1 - y, fade = Math.sin((y / len) * Math.PI);
-      for (let dx = -8; dx <= 8; dx++) {
-        const x = ((Math.round(x0 + lean * y + dx) % W) + W) % W;
-        h[yy * W + x] += amp * fade * Math.exp(-(dx * dx) / (wdt * wdt));
-      }
-    }
-  }
-  const at = (x, y) => h[((y + H) % H) * W + ((x + W) % W)];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const nx = (at(x - 1, y) - at(x + 1, y)) * 0.5, ny = (at(x, y - 1) - at(x, y + 1)) * 0.5, o = (y * W + x) * 4;
-    img.data[o] = 128 + nx * 90; img.data[o + 1] = 128 + ny * 90; img.data[o + 2] = 255; img.data[o + 3] = 255;
-  }
-  g.putImageData(img, 0, 0);
-  const n = new THREE.CanvasTexture(c); n.wrapS = THREE.RepeatWrapping; n.anisotropy = maxAniso;
-  return n;
-}
-// smooth satin charcoal capsule, as in the Blender render: no wrinkles, only a whisper of grain;
-// the softbox strips land on it as broad soft highlights
-const capMat = new THREE.MeshPhysicalMaterial({
-  color: 0x232323, roughness: 0.38, metalness: 0, normalMap: capFilmMaps(), normalScale: new THREE.Vector2(0.04, 0.04),
-  sheen: 0.15, sheenRoughness: 0.5, sheenColor: new THREE.Color(0x4a4a4a),
-  clearcoat: 0.3, clearcoatRoughness: 0.32, envMapIntensity: 1.1,
-});
-// the cork's dark bottom, seen through the glass neck under the capsule
-const cork = new THREE.Mesh(new THREE.CylinderGeometry(60 * S, 60 * S, 46 * S, 48),
-  new THREE.MeshStandardMaterial({ color: 0x1c1712, roughness: 0.9, envMapIntensity: 0.4 }));
-cork.position.y = 1214 * S;
-const backingMat = new THREE.MeshStandardMaterial({ color: 0x8c877d, roughness: 0.95, side: THREE.BackSide, envMapIntensity: 0.5 });
-bottle.add(new THREE.Mesh(glassGeo, glassMat), new THREE.Mesh(capGeo, capMat), cork);
-{ // the thick, heavy base of a premium bottle: a bevelled glass block that catches the light
-  const r0 = radiusAt(0.25) - 0.05;
-  const baseGeo = new THREE.LatheGeometry([
-    new THREE.Vector2(0, 0.05), new THREE.Vector2(r0 * 0.78, 0.05), new THREE.Vector2(r0 * 0.96, 0.1), new THREE.Vector2(r0, 0.22),
-    new THREE.Vector2(r0, 0.5), new THREE.Vector2(r0 * 0.9, 0.62), new THREE.Vector2(r0 * 0.55, 0.7), new THREE.Vector2(0, 0.72)], 96);
-  const baseMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe4ece4, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.34, depthWrite: false,
-    emissive: 0x2a2418, clearcoat: 1, clearcoatRoughness: 0.02, specularIntensity: 1, envMapIntensity: 3, ior: 1.5,
-  });
-  const base = new THREE.Mesh(baseGeo, baseMat); base.renderOrder = 6;
-  bottle.add(base);
-}
-
-// Coloured gin: a liquid volume inside the glass. Only its inner wall is drawn (BackSide),
-// so the gold flakes in front of it stay visible; it glows a little so it reads in the dark.
-// During a switch the new gin rises from the bottom (uLevel), with a gold line at the surface.
-const FILL = 11.3;
-const liquidProfile = [new THREE.Vector2(0, 0.34),
-  ...glassProfile.filter(p => p.y > 0.34 && p.y < FILL && p.x > 0.5).map(p => new THREE.Vector2(p.x - 0.08, p.y)),
-  new THREE.Vector2(0, FILL)];
-const LIQ = {
-  uLevel: LEVEL,
-  uFrom: { value: new THREE.Color(GINS[current].liquid) }, uTo: { value: new THREE.Color(GINS[current].liquid) },
-  uGFrom: { value: GINS[current].glow }, uGTo: { value: GINS[current].glow },
-};
-const liquidMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, roughness: 0.12, side: THREE.BackSide, envMapIntensity: 1.25 });
-liquidMat.onBeforeCompile = sh => {
-  Object.assign(sh.uniforms, LIQ);
-  Y_VARYING(sh);
-  sh.fragmentShader = 'uniform vec3 uFrom;\nuniform vec3 uTo;\nuniform float uGFrom;\nuniform float uGTo;\n' + sh.fragmentShader
-    .replace('#include <color_fragment>', `#include <color_fragment>
-      float j3T = smoothstep(uLevel + 0.22, uLevel - 0.22, vJ3Y);
-      vec3 j3Col = mix(uFrom, uTo, j3T);
-      float j3G = mix(uGFrom, uGTo, j3T);
-      if (j3G < 0.004) discard;              // clear gin: show the glass + what's behind
-      diffuseColor.rgb = j3Col * min(1.0, j3G * 3.0);
-      float j3E = 1.0 - smoothstep(0.0, 0.11, abs(vJ3Y - uLevel));`)
-    .replace('#include <emissivemap_fragment>', `
-      // depth: bright where we look straight through, deeper towards the edges (longer light path)
-      float j3Facing = pow(abs(dot(normal, normalize(vViewPosition))), 1.6);
-      // core lit through (back light), rim deep and saturated, like the Blender gin
-      vec3 j3Deep = pow(j3Col, vec3(1.6));
-      totalEmissiveRadiance = mix(j3Deep * 0.35, j3Col * 1.35, j3Facing) * j3G + vec3(1.0, 0.7, 0.28) * j3E * 0.6;
-      diffuseColor.rgb *= mix(0.3, 1.0, j3Facing);`);
-};
-const liquid = new THREE.Mesh(new THREE.LatheGeometry(liquidProfile, 96), liquidMat);
-liquid.visible = GINS[current].glow > 0;
-bottle.add(liquid);
-
-const labelMesh = {}, backingMesh = {}, reflLabel = {};
-for (const side of Object.keys(SIDES)) {
-  labelMesh[side] = new THREE.Mesh(LABEL[side].geo, pourLabel(new THREE.MeshPhysicalMaterial({
-    map: first[side].map, metalnessMap: first[side].mr, roughnessMap: first[side].mr, metalness: 1, roughness: 1,
-    clearcoat: 0.04, clearcoatRoughness: 0.7, envMapIntensity: 0.58,
-  }), side, true));
-  backingMesh[side] = new THREE.Mesh(LABEL[side].backing, backingMat);
-  bottle.add(labelMesh[side], backingMesh[side]);
-}
-
-// (gold flakes — disabled: spirits above 30 % vol. may not contain gold)
-const FLAKES = 220;
-const flakeShape = new THREE.Shape();
-[[0, 0], [1, 0.25], [0.8, 0.9], [0.25, 1.1], [-0.3, 0.6]].forEach(([x, y], i) =>
-  i ? flakeShape.lineTo(x - 0.35, y - 0.5) : flakeShape.moveTo(x - 0.35, y - 0.5));
-const flakes = new THREE.InstancedMesh(new THREE.ShapeGeometry(flakeShape), new THREE.MeshStandardMaterial({
-  color: 0xf2c76c, metalness: 1, roughness: 0.2, side: THREE.DoubleSide,
-  emissive: 0x7a5414, emissiveIntensity: 0.45, envMapIntensity: 2.4,
-}), FLAKES);
-bottle.add(flakes);
-flakes.visible = false;   // spirits above 30 % vol. may not contain gold — no flakes
-const flakeData = Array.from({ length: FLAKES }, () => ({
-  h: 0.4 + Math.pow(rnd(), 1.35) * 10.6, a: rnd() * Math.PI * 2, rf: Math.sqrt(rnd()) * 0.88,
-  size: 0.04 + Math.pow(rnd(), 3) * 0.1, spin: (rnd() - 0.5) * 2.5,
-  rx: rnd() * 6, ry: rnd() * 6, drift: 0.2 + rnd() * 0.6, ph: rnd() * 10,
-}));
-const dummy = new THREE.Object3D();
-function updateFlakes(t) {
-  for (let i = 0; i < FLAKES; i++) {
-    const f = flakeData[i];
-    const h = f.h + Math.sin(t * 0.25 * f.drift + f.ph) * 0.25;
-    const a = f.a + t * 0.05 * f.drift;
-    const r = Math.max(0, radiusAt(h) - 0.12) * f.rf;
-    dummy.position.set(Math.sin(a) * r, h, Math.cos(a) * r);
-    dummy.rotation.set(f.rx + t * f.spin * 0.4, f.ry + t * f.spin * 0.3, t * 0.2);
-    dummy.scale.setScalar(f.size);
-    dummy.updateMatrix();
-    flakes.setMatrixAt(i, dummy.matrix);
-  }
-  flakes.instanceMatrix.needsUpdate = true;
-}
-
+const kit = createKit(renderer, {});           // its own loader and materials; the light is this scene's environment
+const models = {}, mirrors = {};
 // Reflection in the glossy bar top (a mirrored, faded copy)
 const reflection = new THREE.Group();
 reflection.scale.y = -1;
 scene.add(reflection);
-const reflGlass = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.05, metalness: 1, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide });
-const reflCap = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.5, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
-reflection.add(new THREE.Mesh(glassGeo, reflGlass), new THREE.Mesh(capGeo, reflCap));
-for (const side of Object.keys(SIDES)) {
-  reflLabel[side] = new THREE.Mesh(LABEL[side].geo, pourLabel(new THREE.MeshStandardMaterial({
-    map: first[side].map, roughness: 0.6, transparent: true, opacity: 0.28, side: THREE.DoubleSide, envMapIntensity: 0.8,
-  }), side, false));
-  reflection.add(reflLabel[side]);
-}
-reflection.children.forEach(m => (m.renderOrder = 1));
+// each model and its faded mirror image (labels only) under the bar top
+const loaded = Promise.all(Object.entries(ITEMS).map(async ([id, it]) => {
+  const m = await buildRound(it.key, kit);
+  m.scale.setScalar(K); m.visible = id === current; models[id] = m; bottle.add(m);
+  const r = new THREE.Group(); r.scale.setScalar(K); r.visible = m.visible; mirrors[id] = r; reflection.add(r);
+  for (const c of m.children) if (c.renderOrder === 5) {
+    const mat = c.material.clone(); mat.opacity = 0.28; mat.side = THREE.DoubleSide; mat.depthWrite = false;
+    const x = new THREE.Mesh(c.geometry, mat); x.renderOrder = 1; r.add(x);
+  }
+}));
 
 // Table: black, fading the reflection out with distance
 function radial(size, stops) {
@@ -565,12 +335,12 @@ const pool = new THREE.Mesh(new THREE.PlaneGeometry(15, 15), poolMat);
 pool.rotation.x = -Math.PI / 2; pool.position.y = 0.004; pool.renderOrder = 3;
 scene.add(pool);
 // contact shadows: a tight, dark ring right under the base + a wide, soft ambient occlusion
-const ao = new THREE.Mesh(new THREE.PlaneGeometry(9.5, 9.5), new THREE.MeshBasicMaterial({
+const ao = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({
   map: radial(256, [[0, 'rgba(0,0,0,.6)'], [0.35, 'rgba(0,0,0,.32)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false,
 }));
 ao.rotation.x = -Math.PI / 2; ao.position.y = 0.005; ao.renderOrder = 4;
 scene.add(ao);
-const contact = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 4.2), new THREE.MeshBasicMaterial({
+const contact = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.4), new THREE.MeshBasicMaterial({
   map: radial(256, [[0, 'rgba(0,0,0,.97)'], [0.64, 'rgba(0,0,0,.92)'], [0.74, 'rgba(0,0,0,.45)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false,
 }));
 contact.rotation.x = -Math.PI / 2; contact.position.y = 0.006; contact.renderOrder = 5;
@@ -695,59 +465,33 @@ stage.addEventListener('pointerup', endDrag);
 stage.addEventListener('pointercancel', endDrag);
 
 // ===========================================================================
-// Switching gins — "the pour": the new gin rises from the base with a gold surface line,
-// the labels transform behind the same line, light/bokeh blend over, and the bottle
-// eases through an extra half turn. No jumps anywhere: everything rides one eased curve.
-const DUR = (reduceMotion ? 0.5 : 3.2) * (location.search.includes('slowpour') ? 8 : 1); // ?slowpour = debug
+// Switching bottles: one eased full turn; the bottle changes while its back faces the camera (all have one shape)
+const DUR = reduceMotion ? 0.3 : 1.8;
 const easeInOut = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-const fromTint = new THREE.Color(), toTint = new THREE.Color(GINS[current].tint), tintNow = new THREE.Color(GINS[current].tint);
+const fromTint = new THREE.Color(), toTint = new THREE.Color(ITEMS[current].tint), tintNow = new THREE.Color(ITEMS[current].tint);
 let tr = null, turn = 0, turnFrom = 0, turnTo = 0;
-function finishSwitch() {
-  const a = ginAssets(current);
-  for (const side of Object.keys(SIDES)) {
-    for (const m of [labelMesh[side].material, reflLabel[side].material]) {
-      m.map = a[side].map;
-      if (m.metalnessMap) m.metalnessMap = m.roughnessMap = a[side].mr;
-    }
-  }
-  LEVEL.value = -10;
-  LIQ.uFrom.value.copy(LIQ.uTo.value); LIQ.uGFrom.value = LIQ.uGTo.value;
-  liquid.visible = LIQ.uGTo.value > 0;
-  tintNow.copy(toTint); turn = turnTo; tr = null; spinAcc = 0;
-}
+const show = id => { for (const k of Object.keys(models)) models[k].visible = mirrors[k].visible = k === id; };
+function finishSwitch() { show(current); tintNow.copy(toTint); turn = turnTo; tr = null; spinAcc = 0; }
 function selectGin(id) {
-  if (!GINS[id] || id === current) return;
+  if (!ITEMS[id] || id === current) return;
   if (tr) finishSwitch();
-  const prev = current; current = id;
+  current = id;
   spinAcc = 0; ginsEl && ginsEl.style.setProperty('--spin', 0);
-  const a = ginAssets(id);
-  for (const side of Object.keys(SIDES)) {
-    labelMesh[side].material.userData.u.uMapB.value = a[side].map;
-    labelMesh[side].material.userData.u.uMrB.value = a[side].mr;
-    reflLabel[side].material.userData.u.uMapB.value = a[side].map;
-  }
-  LIQ.uFrom.value.set(GINS[prev].liquid); LIQ.uTo.value.set(GINS[id].liquid);
-  LIQ.uGFrom.value = GINS[prev].glow; LIQ.uGTo.value = GINS[id].glow;
-  liquid.visible = GINS[prev].glow > 0 || GINS[id].glow > 0;
-  fromTint.copy(tintNow); toTint.set(GINS[id].tint);
-  turnFrom = turn; turnTo = turn + (reduceMotion ? 0 : TAU); // one full, eased turn — lands on the new front
+  fromTint.copy(tintNow); toTint.set(ITEMS[id].tint);
+  turnFrom = turn; turnTo = turn + (reduceMotion ? 0 : TAU);
   tr = { t0: performance.now() };
 }
 document.addEventListener('j3:gin', e => selectGin(e.detail));
-// warm the cache so the new labels are ready before anyone switches
-setTimeout(() => Object.keys(GINS).forEach(ginAssets), 3500);
 function updateSwitch() {
   if (!tr) return 0;
   const p = Math.min(1, (performance.now() - tr.t0) / 1000 / DUR), e = easeInOut(p);
-  LEVEL.value = THREE.MathUtils.lerp(-0.5, 12.2, e);       // base -> just above the liquid top
+  if (e >= 0.5) show(current);
   tintNow.copy(fromTint).lerp(toTint, e);
   turn = THREE.MathUtils.lerp(turnFrom, turnTo, e);
-  const glow = THREE.MathUtils.lerp(LIQ.uGFrom.value, LIQ.uGTo.value, e);
-  reflGlass.color.copy(white).lerp(tmp.copy(LIQ.uFrom.value).lerp(LIQ.uTo.value, e), glow);
   if (p >= 1) finishSwitch();
   return 0;
 }
-const white = new THREE.Color(1, 1, 1), tmp = new THREE.Color();
+const white = new THREE.Color(1, 1, 1);
 
 // ===========================================================================
 // Layout
@@ -798,7 +542,7 @@ let start = -1, readyFlag = false;
 let assetsReady = false;
 const gateOpen = () => document.documentElement.classList.contains('age-gate');
 const begin = () => { if (start < 0 && assetsReady && !gateOpen()) start = performance.now(); };
-manager.onLoad = () => { assetsReady = true; begin(); }; // later (lazy) loads must not restart the intro
+loaded.then(() => { assetsReady = true; begin(); }); // later (lazy) loads must not restart the intro
 setTimeout(() => { assetsReady = true; begin(); }, 4000);
 document.addEventListener('j3:age-ok', begin);
 
@@ -853,8 +597,8 @@ function frame() {
   // camera: slow push-in, then gentle parallax with the pointer
   tx += (mx - tx) * 0.04; ty += (my - ty) * 0.04;
   const d = baseDist * (1 + 0.14 * (1 - kSpin));
-  camera.position.set(tx * 1.6, 7.6 - ty * 0.8, d);
-  camera.lookAt(0, 7.4, 0);
+  camera.position.set(tx * 1.6, 7.0 - ty * 0.8, d);
+  camera.lookAt(0, 6.8, 0);
 
   // dust rises slowly through the beam; at Christmas it is snow: falls slowly, sways, wraps to the top
   const p = dustGeo.attributes.position.array;
@@ -881,7 +625,6 @@ function frame() {
     xmasUpdate(t, ease((it - 0.6) / 2));
   }
 
-  updateFlakes(t);
   draw();
 }
 renderer.setAnimationLoop(frame);

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script>try{if(!sessionStorage.getItem("j3-age"))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
 <script src="js/agegate.js" defer></script>
 <script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
 <script src="js/i18n-en.js" defer></script>
@@ -73,18 +73,19 @@
           </div>
           <p class="or-error" id="wd-error" role="alert" hidden></p>
           <button class="btn btn--solid or-submit" type="submit"><span>Potrdi odstop od pogodbe</span></button>
-          <p class="or-fine">S potrditvijo nam sporočate odstop od pogodbe. Prejem odstopa vam takoj potrdimo na vpisani e-naslov.</p>
+          <p class="or-fine">Z gumbom pripravimo odstop kot e-poštno sporočilo; sporočen nam je, ko ga pošljete. Prejem odstopa vam potrdimo na vpisani e-naslov.</p>
         </form>
         <div class="wd__done" id="wd-done" hidden tabindex="-1">
-          <p class="eyebrow">Prejeto</p>
-          <h3>Odstop od pogodbe je sporočen.</h3>
+          <p class="eyebrow">Še en korak</p>
+          <h3>Odstop od pogodbe je pripravljen.</h3>
           <p class="or-done__num">Številka odstopa <strong id="wd-num"></strong></p>
-          <p>Potrdilo o prejemu odstopa prejmete na e-pošto. Blago vrnite v 14 dneh od tega sporočila; kupnino vrnemo najkasneje v 14 dneh od prejema odstopa (lahko zadržimo do prejema blaga ali dokazila o odpremi).</p>
+          <p><strong>Odstop še ni sporočen.</strong> Gumb odpre vašo e-pošto z vsemi podatki; odstop nam je sporočen, ko sporočilo pošljete.</p>
           <div class="or-done__actions">
-            <a class="btn" id="wd-mail" href="#"><span>Pošlji po e-pošti</span></a>
+            <a class="btn btn--solid" id="wd-mail" href="#"><span>Pošljite odstop po e-pošti</span></a>
             <button class="link" type="button" id="wd-again">Nov odstop</button>
           </div>
-          <p class="or-fine">Predstavitvena različica: odstop se ne pošlje samodejno. Gumb zgoraj odpre e-pošto z vsemi podatki za <a href="mailto:info@j3spirits.com">info@j3spirits.com</a>.</p>
+          <p>Prejem odstopa vam potrdimo na e-pošto. Blago vrnite v 14 dneh od tega sporočila; kupnino vrnemo najkasneje v 14 dneh od prejema odstopa (lahko zadržimo do prejema blaga ali dokazila o odpremi).</p>
+          <p class="or-fine">Če se e-pošta ne odpre, nam pišite na <a href="mailto:info@j3spirits.com">info@j3spirits.com</a> ali pokličite <a href="tel:+38631564271">031 564 271</a>.</p>
         </div>
       </section>
       <section class="lg-sec" id="c2">
@@ -126,7 +127,7 @@ Datum: ..............</pre>
       <div>
         <h3>Trgovina</h3>
         <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
-        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#limonce">Limonce</a><a href="trgovina.html#darila">Darilca</a>
       </div>
       <div>
         <h3>Prodajalec</h3>

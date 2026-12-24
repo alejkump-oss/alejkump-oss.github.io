@@ -24,6 +24,7 @@ const DRINK = {
   ruby:       { body: [0.55, 0.022, 0.105], back: 0.7, milk: [0.10, 0.004, 0.022], fill: 103.5 },
   azure:      { body: [0.075, 0.022, 0.330], back: 0.80, milk: [0.016, 0.006, 0.070], fill: 103.5 },
   amber:      { body: [0.92, 0.53, 0.006], back: 0.95, milk: [0.16, 0.085, 0.001], fill: 114 },
+  orange:     { body: [0.90, 0.22, 0.004], back: 0.9, milk: [0.17, 0.05, 0.001], fill: 110 },
   viljamovka: { body: [0.97, 0.98, 0.965], back: 0.10, milk: [0, 0, 0], fill: 104 },
   medeni:     { body: [0.62, 0.33, 0.055], back: 0.75, milk: [0.012, 0.006, 0.001], fill: 104, pear: true },
   pelinkovec: { body: [0.100, 0.0045, 0.0006], back: 0.6, milk: [0.004, 0.0007, 0.0003], fill: 114 },

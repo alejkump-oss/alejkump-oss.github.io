@@ -108,6 +108,7 @@ const GINS = {
   ruby: { labels: { front: [541.4, 1359.7, 288.1], back: [903.5, 1365.2, 278.3] }, liquid: 0xa0123f, glow: 0.2, tint: 0xe0407e },
   azure: { labels: { front: [560.1, 1354.0, 276.3], back: [904.5, 1364.7, 276.4] }, liquid: 0x34187a, glow: 0.26, tint: 0x6f5cff },
   amber: { labels: { front: [536.1, 1340.8, 278.6], back: [879.8, 1333.3, 270.5] }, liquid: 0xc28308, glow: 0.18, tint: 0xf2b200 },
+  orange: { labels: { front: [536.1, 1340.8, 278.6], back: [879.8, 1333.3, 270.5] }, liquid: 0xd9660a, glow: 0.2, tint: 0xff8a1e },
 };
 const SIDES = { front: 0, back: Math.PI };
 // All four labels are the same print, so they share one shape (the average of the measured ones);

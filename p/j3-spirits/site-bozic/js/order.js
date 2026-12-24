@@ -150,8 +150,11 @@ form.addEventListener('input', e => { if (e.target.closest('.is-bad')) check(e.t
 form.addEventListener('submit', e => {
   e.preventDefault();
   const fields = [...form.querySelectorAll('input, textarea')].filter(i => i.type !== 'radio' && !i.closest('[hidden]'));
-  const ok = fields.map(check).every(Boolean);
-  err.hidden = ok; err.textContent = ok ? '' : MSG[en() ? 'en' : 'sl'].top;
+  let ok = fields.map(check).every(Boolean);
+  // gifts are delivered only around Ljubljana (postcodes 1000-1299); elsewhere: pickup at J3
+  const far = form.delivery.value === 'delivery' && lines().some(l => l.product.category === 'darila') && !/^1[0-2]\d\d$/.test(form.zip.value);
+  if (far) ok = false;
+  err.hidden = ok; err.textContent = ok ? '' : far ? (en() ? 'Gifts are delivered only around Ljubljana. Please choose pickup in person.' : 'Darila dostavljamo samo v okolici Ljubljane. Izberite osebni prevzem.') : MSG[en() ? 'en' : 'sl'].top;
   if (!ok) { form.querySelector('.is-bad input, .is-bad textarea')?.focus(); return; }
 
   const f = Object.fromEntries(new FormData(form));

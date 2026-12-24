@@ -1,5 +1,6 @@
 // Povpraševanje — enquiry modal (corporate gifts / mobile bar / other).
-// Any "Povpraševanje" mailto link with a subject opens the modal instead of the mail app.
+// The "Povpraševanje" mailto links (SUBJECT_TOPIC) open the modal instead of the mail app;
+// so does any [data-open-enquiry="<topic>"], with data-about="<product>" prefilled in the message.
 (() => {
   const SUBJECT_TOPIC = { 'Poslovna darila': 'gifts', 'Mobilna piksna': 'bar' };
   const en = () => document.documentElement.classList.contains('lang-en');
@@ -68,20 +69,20 @@
         <label class="fld fld--full"><span>Sporočilo</span><textarea name="message" rows="3" placeholder="Povejte nam kaj več …"></textarea></label>
         <label class="chk"><input type="checkbox" name="consent" required><span>Strinjam se z <a href="zasebnost.html" target="_blank">varstvom osebnih podatkov</a>.</span></label>
         <p class="or-error enq__error" role="alert" hidden></p>
-        <button class="btn btn--solid enq__submit" type="submit"><span>Pošlji povpraševanje</span></button>
-        <p class="or-fine">Odgovorimo v enem delovnem dnevu.</p>
+        <button class="btn btn--solid enq__submit" type="submit"><span>Pripravite povpraševanje</span></button>
+        <p class="or-fine">Povpraševanje pripravimo kot e-poštno sporočilo, ki ga pošljete sami. Odgovorimo v enem delovnem dnevu.</p>
       </form>
 
       <div class="enq__done" hidden>
-        <p class="eyebrow">Hvala</p>
-        <h2 class="enq__title">Povpraševanje je poslano.</h2>
+        <p class="eyebrow">Še en korak</p>
+        <h2 class="enq__title">Povpraševanje je pripravljeno.</h2>
         <p class="or-done__num">Številka povpraševanja <strong data-num></strong></p>
-        <p class="enq__lede">Odgovorimo v enem delovnem dnevu, po e-pošti ali telefonu.</p>
+        <p class="enq__lede"><strong>Povpraševanje še ni poslano.</strong> Gumb odpre vašo e-pošto z vsemi podatki; prejmemo ga, ko sporočilo pošljete. Odgovorimo v enem delovnem dnevu.</p>
         <div class="or-done__actions">
-          <a class="btn" data-mail href="#"><span>Pošlji po e-pošti</span></a>
+          <a class="btn btn--solid" data-mail href="#"><span>Pošljite povpraševanje po e-pošti</span></a>
           <button class="link" type="button" data-enq-close>Zapri</button>
         </div>
-        <p class="or-fine">Predstavitvena različica: povpraševanje se ne pošlje samodejno. Gumb zgoraj odpre e-pošto z vsemi podatki za <a href="mailto:info@j3spirits.com">info@j3spirits.com</a>.</p>
+        <p class="or-fine">Če se e-pošta ne odpre, nam pišite na <a href="mailto:info@j3spirits.com">info@j3spirits.com</a> ali pokličite <a href="tel:+38631564271">031 564 271</a>.</p>
       </div>
     </div>`;
 
@@ -98,11 +99,13 @@
   };
   form.addEventListener('change', e => { if (e.target.name === 'topic') showTopic(e.target.value); });
 
-  function open(topic) {
+  function open(topic, about) {
     clearTimeout(closeT);
     last = document.activeElement;
     form.hidden = false; done.hidden = true; err.hidden = true;
     showTopic(topic || 'gifts');
+    // asked from a product without a price: name it in the message (never over the visitor's own text)
+    const msg = form.message; if (!msg.value.trim() || msg.value === msg.dataset.auto) msg.value = msg.dataset.auto = about ? `${en() ? 'Enquiry about' : 'Zanima me'}: ${about}` : '';
     box.hidden = false;
     document.documentElement.classList.add('no-scroll');
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-open')));
@@ -120,10 +123,11 @@
     const a = e.target.closest('a[href^="mailto:info@j3spirits.com?subject="]');
     if (a && !a.closest('.enq')) {
       const subj = decodeURIComponent(a.getAttribute('href').split('subject=')[1] || '');
-      e.preventDefault();
-      return open(SUBJECT_TOPIC[subj] || 'other');
+      if (SUBJECT_TOPIC[subj]) { e.preventDefault(); return open(SUBJECT_TOPIC[subj]); }
+      // any other subject is a prepared order / withdrawal e-mail: let it open the mail app
     }
-    if (e.target.closest('[data-open-enquiry]')) { e.preventDefault(); open(e.target.closest('[data-open-enquiry]').dataset.openEnquiry); }
+    const q = e.target.closest('[data-open-enquiry]');
+    if (q) { e.preventDefault(); open(q.dataset.openEnquiry, q.dataset.about); }
     if (!box.hidden && e.target.closest('[data-enq-close]')) close();
   });
   document.addEventListener('keydown', e => {

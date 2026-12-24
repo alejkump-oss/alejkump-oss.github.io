@@ -1,6 +1,7 @@
 // Odstop od pogodbe — the withdrawal function required by ZVPot-1A, 138.a člen (from 13. 12. 2026):
 // "kliknite tukaj za odstop od pogodbe" -> a short form -> "potrdi odstop od pogodbe" -> a confirmation.
-// Demo: nothing is sent or stored; the confirmation offers a pre-filled e-mail to info@j3spirits.com.
+// Nothing is sent or stored by the page: it prepares an e-mail to info@j3spirits.com and says plainly that the
+// withdrawal counts once the customer sends it. (138.a člen expects a working function: needs a form backend.)
 (() => {
   const $ = id => document.getElementById(id);
   const open = $('wd-open'), form = $('wd-form'), done = $('wd-done'), err = $('wd-error'), again = $('wd-again');

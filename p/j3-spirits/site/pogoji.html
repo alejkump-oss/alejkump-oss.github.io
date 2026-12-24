@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script>try{if(!sessionStorage.getItem("j3-age"))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
 <script src="js/agegate.js" defer></script>
 <script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
 <script src="js/i18n-en.js" defer></script>
@@ -81,11 +81,11 @@
       </section>
       <section class="lg-sec" id="c5">
         <h2><span>05</span>Plačilo</h2>
-        <p>Kupec ob naročilu izbere način plačila: plačilna kartica (Visa, Mastercard, Diners) prek varne strani banke, Apple Pay ali Flik. Plačilo se opravi po potrditvi naročila, pred izročitvijo blaga. Račun prejme kupec ob izročitvi oziroma na e-naslov.</p>
+        <p>Spletnega plačila ni. Način plačila dogovorimo ob potrditvi naročila. Plačilo se opravi po potrditvi naročila, pred izročitvijo blaga. Račun prejme kupec ob izročitvi oziroma na e-naslov.</p>
       </section>
       <section class="lg-sec" id="c6">
         <h2><span>06</span>Prevzem in dostava</h2>
-        <p>Blago dostavljamo samo na naslove v Republiki Sloveniji; mogoč je tudi osebni prevzem v Ljubljani, ki je brezplačen. Strošek dostave sporočimo pred potrditvijo naročila in ga navedemo v potrdilu. Rok dostave dogovorimo ob potrditvi. Pošiljko izročimo samo polnoletni osebi po preverjanju osebnega dokumenta (2. točka).</p>
+        <p>Blago dostavljamo samo na naslove v Republiki Sloveniji; mogoč je tudi osebni prevzem v Ljubljani, ki je brezplačen. Darila (darilni paketi in škatle) dostavljamo samo v okolici Ljubljane, drugod je mogoč le osebni prevzem. Strošek dostave sporočimo pred potrditvijo naročila in ga navedemo v potrdilu. Rok dostave dogovorimo ob potrditvi. Pošiljko izročimo samo polnoletni osebi po preverjanju osebnega dokumenta (2. točka).</p>
       </section>
       <section class="lg-sec" id="c7">
         <h2><span>07</span>Odstop od pogodbe</h2>
@@ -118,7 +118,7 @@
       <div>
         <h3>Trgovina</h3>
         <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
-        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#limonce">Limonce</a><a href="trgovina.html#darila">Darilca</a>
       </div>
       <div>
         <h3>Prodajalec</h3>

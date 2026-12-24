@@ -1,4 +1,4 @@
-// J3 gift packs: "Zanj" and "Za njo" card boxes with a die-cut window and three 100 ml bottles, and the wooden box with the 0,7 L viljamovka.
+// J3 gift packs: "Zanj" and "Za njo" card boxes with a die-cut window and three 100 ml bottles, and the small wooden box (two 100 ml bottles + coated hazelnuts).
 // Measured on J3's own photos (IMG_5898_1, IMG_5898_11, darilo-01..03). The front print is traced from those photos: triangles are real
 // geometry (sharp at any zoom), lettering is one small texture. 1 unit = 21.4 mm, the same scale as the bottles.
 import { THREE } from './kit.js';
@@ -45,7 +45,7 @@ const TRI = [
   [0, 122, 1229, 24, 21, 0, .92, 1], [0, 298, 1230, 15, 14, 141, .13], [0, 473, 1231, 9, 8, 138, .14], [1, 46, 1274, 7, 6, 120, .12],
 ];
 const BOX = {
-  zanj: { card: 0x191e23, edge: 0x676c6e, tint: t => new THREE.Color(`rgb(${t[5] - 12},${t[5] - 11},${t[5] - 11})`), print: 'zanj', gold: true, bottles: ['medeni', 'pelinkovec', 'viljamovka'] },
+  zanj: { card: 0x191e23, edge: 0x676c6e, tint: t => new THREE.Color(`rgb(${t[5] - 12},${t[5] - 11},${t[5] - 11})`), print: 'zanj', gold: true, bottles: ['medeni', 'pelinkovec', 'orange'] },
   zanjo: { card: 0xe79fdb, edge: 0xb98fb2, tint: t => new THREE.Color(0xe79fdb).lerp(new THREE.Color(0xffffff), t[6]), print: 'zanjo', gold: false, bottles: ['azure', 'ruby', 'amber'] },
 };
 const SPOTS = [320, 697, 1072];      // bottle centres under the window
@@ -157,93 +157,90 @@ async function cardBox(id, kit) {
   const out = new THREE.Group(); out.add(g); Object.assign(out.userData, { turn: -0.34, tilt: 0.1 }); return out;
 }
 
-// =========================================================================== wooden box
-const LEN = 356, WID = 112, HIG = 100, TK = 10;   // mm
-// board: closed profile [z, y, shade, face] in mm swept along x from a to b; face 0 = print side, 1 = plain wood; ends get their own texture
-function board(profile, a, b, mats, { uv0, endUV } = {}) {
-  const g = new THREE.Group(), n = profile.length, sets = [{ pos: [], uv: [], col: [], idx: [] }, { pos: [], uv: [], col: [], idx: [] }]; let run = 0;
-  for (let i = 0; i < n; i++) {
-    const [z0, y0, k0, f = 1] = profile[i], [z1, y1, k1] = profile[(i + 1) % n], s = sets[f], w = Math.hypot(z1 - z0, y1 - y0), m = s.pos.length / 3;
-    [[a, z0, y0, k0, run], [b, z0, y0, k0, run], [b, z1, y1, k1, run + w], [a, z1, y1, k1, run + w]].forEach(([x, z, y, k, r]) => { s.pos.push(x * mm, y * mm, z * mm); s.col.push(k, k, k);
-      s.uv.push(...(uv0 ? uv0(x, y, z, f, r) : [x / LEN + 0.5, f ? r / 100 : y / HIG])); });
-    s.idx.push(m, m + 1, m + 2, m, m + 2, m + 3); run += w;
-  }
-  sets.forEach((s, f) => { if (s.idx.length) add(g, geom(s.pos, s.idx, s.uv, s.col), mats[f]); });
-  const sh = new THREE.Shape(profile.map(p => new THREE.Vector2(p[0] * mm, p[1] * mm)));
-  for (const x of [a, b]) { const e = new THREE.ShapeGeometry(sh), p = e.attributes.position, uv = e.attributes.uv, i = e.index.array;
-    for (let k = 0; k < p.count; k++) { const z = p.getX(k), y = p.getY(k); uv.setXY(k, ...endUV(z / mm, y / mm, x)); p.setXYZ(k, x * mm, y, z); }
-    if (x === b) for (let k = 0; k < i.length; k += 3) [i[k], i[k + 1]] = [i[k + 1], i[k]];
-    e.setAttribute('color', new THREE.Float32BufferAttribute(new Array(p.count * 3).fill(1), 3)); e.computeVertexNormals(); add(g, e, mats[2]); }
-  return g;
+// =========================================================================== wooden boxes (the owner's three boxes, photos of 24. 12. 2026)
+// Sizes in mm: x across, y up, z towards the viewer. Wood and the burnt-in logo are cut from the photos.
+function woodMat(kit, map, k = 1) { return shared(kit, 'w' + map + k, () => new THREE.MeshStandardMaterial({ map: kit.tex(A + map + '.webp'), color: new THREE.Color(0xf2e6d6).multiplyScalar(k), roughness: 0.68, envMapIntensity: 0.85 })); }
+function slab(kit, g, w, h, d, x, y, z, faces = {}) {   // one board; faces = { px, nx, py, ny, pz, nz } overrides the plain wood
+  const plain = woodMat(kit, 'foto-les'), end = woodMat(kit, 'foto-les', 0.82);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w * mm, h * mm, d * mm), [faces.px || (w < 20 ? plain : end), faces.nx || (w < 20 ? plain : end), faces.py || plain, faces.ny || plain, faces.pz || (d < 20 ? plain : end), faces.nz || (d < 20 ? plain : end)]);
+  m.position.set(x * mm, y * mm, z * mm); g.add(m); return m;
 }
-const blob = (kit, w, d, a) => { // soft contact shadow under a part
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w * mm, d * mm), shared(kit, 'blob' + a, () => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: kit.canvasTex(canvas(256, 128, (x, W, H) => {
-    x.filter = 'blur(9px)'; x.fillStyle = `rgba(0,0,0,${a})`; x.fillRect(26, 22, W - 52, H - 44); })) })));
-  m.rotation.x = -Math.PI / 2; m.position.y = 0.012; return m;
-};
-
-async function woodBox(kit) {
-  const g = new THREE.Group(), wood = (map, extra = {}) => new THREE.MeshPhysicalMaterial({ map: kit.tex(A + map + '.webp'), color: 0xf4e3cd, vertexColors: true, roughness: 0.68, sheen: 0.1, sheenColor: new THREE.Color(0xfff0d8), envMapIntensity: 0.9, side: THREE.DoubleSide, ...extra });
-  const front = wood('les-spredaj', { normalMap: kit.tex(A + 'les-spredaj-n.webp', false), normalScale: new THREE.Vector2(1, 1) }), back = wood('les-zadaj'), side = wood('les-stranica'), top = wood('les-pokrov'), end = wood('les-celo');
-  for (const m of [back, top]) { m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; }
-  const W2 = WID / 2, c = 0.7, half = [];
-  // long walls: rounded outer edges, groove for the lid along the inside; s = 1 front, -1 back
-  for (const s of [1, -1]) {
-    const o = W2, i = W2 - TK, p = [[o - c, 0, 1], [o, c, 1, 0], [o, HIG - c, 1], [o - c, HIG, 1], [i + c, HIG, 1], [i, HIG - c, 1], [i, 94.5, .9], [i + 4.5, 94.5, .3], [i + 4.5, 88.5, .35], [i, 88.5, .92], [i, 60, .78], [i, 0, .22]];
-    const w = board(p, -LEN / 2, LEN / 2, [s > 0 ? front : back, back, side], { endUV: (z, y, x) => [(x > 0 ? -z * s : z * s) / WID + 0.5, y / HIG] });
-    if (s < 0) { w.scale.z = -1; } half.push(w); g.add(w);
-  }
-  // end walls between them; the left one is lower, that is where the lid slides in
-  const I = W2 - TK;
-  for (const s of [1, -1]) {
-    const h = s > 0 ? HIG : 87.5, o = LEN / 2, p = [[o - 0.1, 0, 1, 0], [o - 0.1, h - c, 1], [o - c, h, 1], [o - TK + c, h, 1], [o - TK, h - c, 1], [o - TK, 60, .8], [o - TK, 0, .22]];
-    const w = board(p, -I, I, [side, back, end], { uv0: (x, y, z, f, r) => f ? [x / LEN + 0.3, r / 100 + 0.35] : [-x / WID * 1 + 0.5, y / HIG], endUV: (z, y) => [z / 40, y / 40] });
-    w.rotation.y = s * Math.PI / 2; g.add(w);
-  }
-  { const f = new THREE.Group(), p = [[-I, 1, .5], [I, 1, .5], [I, 8, .42], [-I, 8, .42]]; f.add(board(p, -LEN / 2 + TK, LEN / 2 - TK, [top, top, end], { endUV: (z, y) => [z / 40, y / 40] })); g.add(f); }
-
-  // the 0,7 L bottle, lying in the wool with the neck resting on the low end wall, as on J3's photo
-  const { buildRound } = await import('./round.js'), bottle = await buildRound('viljamovka', kit);
-  bottle.updateMatrixWorld(true);
-  const bb = new THREE.Box3().setFromObject(bottle), BL = bb.max.y, slope = THREE.MathUtils.degToRad(13);
-  const hold = new THREE.Group(); hold.add(bottle);
-  hold.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2 - slope).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.72));
-  const foot = new THREE.Vector3(104 * mm, 43 * mm, 0); hold.position.copy(foot); g.add(hold);
-  const dir = new THREE.Vector3(-Math.cos(slope), Math.sin(slope), 0), Rmax = Math.min(bb.max.x, 1.9);
-  const radius = t => t < 0 || t > BL ? 0 : t < 11.4 ? 1.53 + (Rmax - 1.53) * Math.pow(t / 11.4, 2.2) : t < 12 ? Rmax - (Rmax - 0.95) * (t - 11.4) / 0.6 : 0.95;
-
-  // wood wool: every strand its own curled ribbon, kept inside the walls and outside the glass
-  { const r = rng(4711), pos = [], idx = [], col = [], N = 960, S = 20, v = new THREE.Vector3(), T = new THREE.Vector3(), nrm = new THREE.Vector3(), cr = new THREE.Vector3(), base = new THREE.Color(0xf0d3a0), tone = new THREE.Color();
-    const xl = (LEN / 2 - TK) * mm - 0.05, zl = I * mm - 0.05, fl = 8.5 * mm;
-    for (let k = 0; k < N; k++) {
-      const loose = k >= N - 6, x0 = r() < 0.4 ? xl * (0.55 + 0.42 * r()) : (r() * 2 - 1) * xl; // most of it shows at the foot
-      v.set(x0, fl + (loose ? 66 * mm : r() * 62 * mm), (r() * 2 - 1) * zl);
-      let yaw = r() * 6.28, pit = loose ? 0.9 : (r() - 0.5) * 0.7, wy = (r() - 0.5) * 0.7, wp = 0, tw = r() * 6.28; const step = (loose ? 0.17 : 0.16 + r() * 0.09), wide = (0.8 + r() * 0.9) * mm, bend = 0.05 + r() * 0.17;
-      const P = [];
-      for (let i = 0; i <= S; i++) { P.push(v.clone()); wy = wy * 0.93 + (r() - 0.5) * bend * 2.2; wp = wp * 0.85 + (r() - 0.5) * bend; yaw += wy; pit = pit * (loose ? 0.98 : 0.9) + wp;
-        T.set(Math.cos(yaw) * Math.cos(pit), Math.sin(pit), Math.sin(yaw) * Math.cos(pit)); v.addScaledVector(T, step); }
-      for (const p of P) {
-        for (let q = 0; q < 2; q++) { // out of the bottle, then back inside the walls
-          const d = p.clone().sub(foot), t = d.dot(dir), R = radius(t); if (R) { d.addScaledVector(dir, -t); const l = d.length() || 1e-3; if (l < R + 0.05) p.addScaledVector(d, (R + 0.05 + r() * 0.05 - l) / l); }
-          const over = p.y > HIG * mm; if (!over) { p.x = Math.min(xl, Math.max(-xl, p.x)); p.z = Math.min(zl, Math.max(-zl, p.z)); } p.y = Math.max(fl, loose ? p.y : Math.min(p.y, 97 * mm)); }
-      }
-      for (let q = 0; q < 2; q++) for (let i = 1; i < S; i++) P[i].lerp(cr.copy(P[i - 1]).add(P[i + 1]).multiplyScalar(0.5), 0.5);   // ease the kinks
-      tone.copy(base).multiplyScalar(0.72 + r() * 0.36); const m = pos.length / 3;
-      for (let i = 0; i <= S; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(S, i + 1)]; T.subVectors(b, a).normalize(); tw += 0.10; nrm.set(Math.sin(tw) * 0.8, 1, Math.cos(tw) * 0.8); cr.crossVectors(T, nrm).normalize().multiplyScalar(wide / 2);
-        const depth = 0.32 + 0.68 * Math.min(1, Math.max(0, (P[i].y - fl) / (66 * mm)));
-        for (const s of [-1, 1]) { pos.push(P[i].x + cr.x * s, P[i].y + cr.y * s, P[i].z + cr.z * s); col.push(tone.r * depth, tone.g * depth, tone.b * depth); }
-        if (i < S) { const j = m + i * 2; idx.push(j, j + 1, j + 2, j + 1, j + 3, j + 2); } }
+function tray(kit, g, W, D, H, T, side) {               // bottom and four walls around an inner W x D
+  slab(kit, g, W + 2 * T, T, D + 2 * T, 0, T / 2, 0);
+  for (const s of [-1, 1]) slab(kit, g, T, H, D + 2 * T, s * (W + T) / 2, H / 2 + T, 0, s > 0 && side ? { px: side } : {});
+  for (const s of [-1, 1]) slab(kit, g, W, H, T, 0, H / 2 + T, s * (D + T) / 2);
+}
+function wool(kit, g, W, D, y0, y1, n, seed) {          // curled paper shavings that stay inside the walls
+  const r = rng(seed), pos = [], idx = [], col = [], base = new THREE.Color(0xd9b98a), v = new THREE.Vector3();
+  for (let k = 0; k < n; k++) {
+    let a = r() * 6.3, c = 0.72 + r() * 0.4; v.set((r() - 0.5) * W, y0 + r() * (y1 - y0), (r() - 0.5) * D); const m = pos.length / 3, wide = 0.9 + r() * 1.1;
+    for (let i = 0; i <= 7; i++) {
+      a += (r() - 0.5) * 1.5; v.x += Math.cos(a) * 6; v.z += Math.sin(a) * 6; v.y += (r() - 0.5) * 6;
+      v.set(Math.min(W / 2 - 2, Math.max(2 - W / 2, v.x)), Math.min(y1, Math.max(y0, v.y)), Math.min(D / 2 - 2, Math.max(2 - D / 2, v.z)));
+      for (const s of [-1, 1]) { pos.push((v.x - Math.sin(a) * s * wide) * mm, (v.y + s * 0.5) * mm, (v.z + Math.cos(a) * s * wide) * mm); col.push(base.r * c, base.g * c, base.b * c); }
+      if (i) { const j = m + (i - 1) * 2; idx.push(j, j + 1, j + 2, j + 1, j + 3, j + 2); }
     }
-    add(g, geom(pos, idx, null, col), new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide, envMapIntensity: 1.05, sheen: 0.25, sheenColor: new THREE.Color(0xfff3cf) })); }
+  }
+  add(g, geom(pos, idx, null, col), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }));
+}
+const floorShadow = (kit, g, w, d) => { const m = add(g, new THREE.PlaneGeometry(w * mm, d * mm), shared(kit, 'floor', () => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: kit.canvasTex(canvas(256, 256, (x, W, H) => { x.filter = 'blur(12px)'; x.fillStyle = 'rgba(0,0,0,.75)'; x.fillRect(30, 30, W - 60, H - 60); })) }))); m.rotation.x = -Math.PI / 2; m.position.y = 0.01; };
+const lieDown = (g, bottle, x, y, z) => { bottle.rotation.x = -Math.PI / 2; bottle.position.set(x * mm, y * mm, z * mm); g.add(bottle); };   // base at z, neck away from the viewer, label up
+const finish = (g, turn, tilt) => { const out = new THREE.Group(); out.add(g); Object.assign(out.userData, { turn, tilt }); return out; };
 
-  // the sliding lid, taken off and laid in front: tongues on both long edges, finger groove across one end
-  { const lid = new THREE.Group(), prof = y => [[-50, 0, .8], [50, 0, .8], [50, 5.2, 1], [45.8, 5.2, .8], [45.8, y - 0.5, 1], [45.3, y, 1], [-45.3, y, 1], [-45.8, y - 0.5, 1], [-45.8, 5.2, .8], [-50, 5.2, 1]];
-    const opt = { uv0: (x, y, z) => [x / LEN + 0.5, z / 100 + 0.5 + (y < 1 ? 0.3 : 0)], endUV: (z, y) => [z / 40, y / 40] }, L2 = 172, gr = -L2 + 17;
-    lid.add(board(prof(9.5), -L2, gr, [top, top, end], opt), board(prof(6.2).map(p => p[1] > 6 ? [p[0], p[1], 0.62] : p), gr, gr + 8, [top, top, end], opt), board(prof(9.5), gr + 8, L2, [top, top, end], opt));
-    const sh = blob(kit, 400, 150, 0.8); lid.add(sh); lid.position.set(6 * mm, 0, (W2 + 14 + 50) * mm); lid.rotation.y = 0.055; g.add(lid); }
-  g.add(blob(kit, LEN * 1.16, WID * 1.5, 0.85));
-  const shift = -37 * mm; g.children.forEach(o => { o.position.z += shift; });
-  const out = new THREE.Group(); out.add(g); Object.assign(out.userData, { turn: 0.3, tilt: 0.74 }); return out;
+// small box: sliding lid pushed back, two 100 ml bottles, a tied bag of coated hazelnuts between them
+async function smallWood(kit) {
+  const g = new THREE.Group(), W = 188, D = 168, H = 56, T = 11, lid = woodMat(kit, 'foto-pokrov-mala');
+  floorShadow(kit, g, W + 90, D + 90); tray(kit, g, W, D, H, T);
+  wool(kit, g, W, D, T + 2, T + 24, 1100, 97);
+  const { buildSmall } = await import('./small.js');
+  for (const [id, x] of [['pelinkovec', -68], ['medeni', 68]]) lieDown(g, await buildSmall(id, kit), x, T + 22, D / 2 - 6);
+  const r = rng(31), nut = new THREE.SphereGeometry(9.5 * mm, 28, 20), choc = [0x8a5636, 0x7a4a2e, 0x96603f].map(c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.2 }));
+  const spots = [[-27, 6], [-9, 1], [10, 4], [27, 8], [-30, 24], [-12, 20], [7, 22], [26, 26], [-22, 41], [-3, 39], [17, 43], [-12, 58], [8, 59], [-18, -12], [2, -15], [21, -10]];
+  spots.forEach(([x, z], i) => { const n = add(g, nut, choc[i % 3]); n.position.set(x * mm, (T + 26 + r() * 5) * mm, z * mm); n.scale.y = 0.96 + r() * 0.14; });
+  [[-16, 13], [3, 11], [19, 17], [-5, 31], [12, 36], [-19, 33], [1, 49], [-2, 5]].forEach(([x, z], i) => { const n = add(g, nut, choc[i % 3]); n.position.set(x * mm, (T + 42) * mm, z * mm); });
+  const film = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.24, roughness: 0.06, clearcoat: 1, depthWrite: false, envMapIntensity: 2 });
+  const bag = add(g, new THREE.SphereGeometry(1, 48, 32), film, 8); bag.scale.set(45 * mm, 29 * mm, 57 * mm); bag.position.set(0, (T + 34) * mm, 20 * mm);
+  const neck = add(g, new THREE.ConeGeometry(21 * mm, 30 * mm, 18, 3, true), film.clone(), 8); neck.material.opacity = 0.5; neck.material.side = THREE.DoubleSide; neck.rotation.x = -Math.PI / 2; neck.position.set(0, (T + 36) * mm, -50 * mm);
+  const red = new THREE.MeshPhysicalMaterial({ color: 0xa90f16, roughness: 0.32, sheen: 0.5, sheenColor: new THREE.Color(0xff8a8a), side: THREE.DoubleSide });
+  const ribbon = (pts, w = 5) => { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0] * mm, (T + p[1]) * mm, p[2] * mm))), pos = [], idx = [], N = 48;
+    for (let i = 0; i <= N; i++) { const p = c.getPoint(i / N), t = c.getTangent(i / N), side = new THREE.Vector3(-t.z, 0.25, t.x).normalize().multiplyScalar(w / 2 * mm); pos.push(p.x - side.x, p.y - side.y, p.z - side.z, p.x + side.x, p.y + side.y, p.z + side.z); if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+    add(g, geom(pos, idx), red); };
+  ribbon([[0, 56, -38], [-14, 60, -52], [-27, 57, -46], [-18, 56, -34], [0, 57, -38]]); ribbon([[0, 56, -38], [15, 61, -50], [28, 57, -40], [16, 56, -31], [0, 57, -38]]);
+  ribbon([[0, 57, -38], [-7, 61, -22], [-22, 66, -4], [-31, 62, 20]]); ribbon([[0, 57, -38], [9, 62, -24], [17, 67, -10], [33, 58, 8]]);
+  const knot = add(g, new THREE.SphereGeometry(5 * mm, 16, 12), red); knot.position.set(0, (T + 57) * mm, -38 * mm);
+  slab(kit, g, W + 6, 7, D, 0, T + H - 2, -D + 16, { py: lid }); slab(kit, g, W + 6, 5, 9, 0, T + H + 3, -D * 1.5 + 30);
+  return finish(g, 0.14, 1.2);
+}
+// box for one large bottle: long and narrow, lid slid towards the viewer, logo on the right side
+async function singleWood(kit) {
+  const g = new THREE.Group(), W = 104, D = 300, H = 92, T = 11, side = woodMat(kit, 'foto-bok'), lid = woodMat(kit, 'foto-les');
+  floorShadow(kit, g, W + 100, D + 90); tray(kit, g, W, D, H, T, side);
+  wool(kit, g, W, D / 3, T + 2, T + 60, 260, 5); g.children[g.children.length - 1].position.z = -(D / 3) * mm;
+  wool(kit, g, W, D, T + 2, T + 16, 260, 6);
+  const { buildRound } = await import('./round.js');
+  lieDown(g, await buildRound('limonce', kit), 0, T + 46, D / 2 - 6);
+  slab(kit, g, W + 6, 8, D * 0.62, 0, T + H - 1, D * 0.74, { py: lid });
+  return finish(g, -0.72, 0.95);
+}
+// box for three large bottles: hinged lid with the logo standing open, metal clasp
+async function bigWood(kit) {
+  const g = new THREE.Group(), W = 300, D = 244, H = 92, T = 11, face = woodMat(kit, 'foto-pokrov-velika');
+  floorShadow(kit, g, W + 100, D + 100); tray(kit, g, W, D, H, T);
+  wool(kit, g, W, D, T + 2, T + 34, 1300, 41);
+  wool(kit, g, W, D * 0.24, T + 40, T + 80, 520, 42); g.children[g.children.length - 1].position.z = -(D * 0.37) * mm;
+  const { buildRound } = await import('./round.js');
+  const list = await Promise.all(['medeni', 'zeleni', 'williams'].map(k => buildRound(k, kit)));
+  list.forEach((m, i) => lieDown(g, m, (i - 1) * 98, T + 47, D / 2 - 5));
+  const lid = new THREE.Group(), LD = D + 2 * T;       // built lying closed over the tray, then swung open on the back edge
+  slab(kit, lid, W + 2 * T, 9, LD, 0, 32, LD / 2, { py: face, ny: face });
+  for (const s of [-1, 1]) slab(kit, lid, T, 28, LD, s * (W + T) / 2, 14, LD / 2);
+  for (const z of [T / 2, LD - T / 2]) slab(kit, lid, W, 28, T, 0, 14, z);
+  lid.position.set(0, (T + H) * mm, -LD / 2 * mm); lid.rotation.x = -1.72; g.add(lid);
+  const metal = new THREE.MeshStandardMaterial({ color: 0x8a7a5c, metalness: 0.9, roughness: 0.35 });
+  const clasp = add(g, new THREE.BoxGeometry(26 * mm, 30 * mm, 5 * mm), metal); clasp.position.set(0, (T + H - 20) * mm, (D / 2 + T + 2.5) * mm);
+  for (const x of [-90, 90]) { const h = add(g, new THREE.CylinderGeometry(4 * mm, 4 * mm, 34 * mm, 16), metal); h.rotation.z = Math.PI / 2; h.position.set(x * mm, (T + H) * mm, -(D / 2 + T + 1) * mm); }
+  return finish(g, 0.12, 1.0);
 }
 
-export const buildGift = (id, kit) => id === 'skatla' ? woodBox(kit) : cardBox(id, kit);
+const WOOD = { skatla: smallWood, 'skatla-ena': singleWood, 'skatla-velika': bigWood };
+export const buildGift = (id, kit) => WOOD[id] ? WOOD[id](kit) : cardBox(id, kit);

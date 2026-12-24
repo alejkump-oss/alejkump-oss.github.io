@@ -1,6 +1,7 @@
-// Naročilo — order form: summary from the cart, validation, thank-you screen (+ mailto fallback).
+// Naročilo — order form: summary from the cart, validation, then a prepared e-mail the customer sends.
+// Nothing is sent by the page itself, so the last screen says the order counts once that e-mail is sent.
 import { lines, total, count, setQty } from './cart.js';
-import { eur } from './products.js';
+import { eur, fullName } from './products.js';
 import { POSTAL } from './postcodes.js';
 
 const $ = id => document.getElementById(id);
@@ -10,7 +11,7 @@ const en = () => document.documentElement.classList.contains('lang-en');
 const lineHTML = l => `
   <li class="or-line" style="--tint:${l.product.tint}">
     <span class="cline__thumb"><img src="${l.images[0]}" alt="" width="90" height="120"></span>
-    <div><p class="cline__name">${l.product.name}</p><p class="cline__meta">${l.size} · ${l.qty} ×</p></div>
+    <div><p class="cline__name">${fullName(l.product)}</p><p class="cline__meta">${l.size} · ${l.qty} ×</p></div>
     <p class="cline__price">${eur.format(l.price * l.qty)}</p>
   </li>`;
 
@@ -120,7 +121,7 @@ cityEl.addEventListener('input', () => {
 
 // a sensible earliest date: tomorrow
 const d = new Date(); d.setDate(d.getDate() + 1);
-form.date.min = d.toISOString().slice(0, 10);
+form.date.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // local date, not UTC
 
 // ---------------------------------------------------------------- validation
 const MSG = {
@@ -149,35 +150,35 @@ form.addEventListener('input', e => { if (e.target.closest('.is-bad')) check(e.t
 form.addEventListener('submit', e => {
   e.preventDefault();
   const fields = [...form.querySelectorAll('input, textarea')].filter(i => i.type !== 'radio' && !i.closest('[hidden]'));
-  const ok = fields.map(check).every(Boolean);
-  err.hidden = ok; err.textContent = ok ? '' : MSG[en() ? 'en' : 'sl'].top;
+  let ok = fields.map(check).every(Boolean);
+  // gifts are delivered only around Ljubljana (postcodes 1000-1299); elsewhere: pickup at J3
+  const far = form.delivery.value === 'delivery' && lines().some(l => l.product.category === 'darila') && !/^1[0-2]\d\d$/.test(form.zip.value);
+  if (far) ok = false;
+  err.hidden = ok; err.textContent = ok ? '' : far ? (en() ? 'Gifts are delivered only around Ljubljana. Please choose pickup in person.' : 'Darila dostavljamo samo v okolici Ljubljane. Izberite osebni prevzem.') : MSG[en() ? 'en' : 'sl'].top;
   if (!ok) { form.querySelector('.is-bad input, .is-bad textarea')?.focus(); return; }
 
   const f = Object.fromEntries(new FormData(form));
   const items = lines(), sum = total();
   const now = new Date(), num = `J3-${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-  const btn = form.querySelector('.or-submit'); btn.disabled = true; btn.classList.add('is-busy');
 
-  setTimeout(() => { // a short, honest "sending" beat
-    $('or-num').textContent = num;
-    $('or-done-lines').innerHTML = items.map(lineHTML).join('');
-    $('or-done-total').textContent = eur.format(sum);
-    const body = [
-      `Naročilo ${num}`, '',
-      ...items.map(l => `${l.qty} × ${l.product.name} ${l.size}: ${eur.format(l.price * l.qty)}`),
-      `Skupaj: ${eur.format(sum)}`, '',
-      `Ime: ${f.name}`, `E-pošta: ${f.email}`, `Telefon: ${f.phone}`, f.company ? `Podjetje: ${f.company}` : '',
-      `Prevzem: ${f.delivery === 'delivery' ? `dostava, ${f.street}, ${f.zip} ${f.city}` : 'osebni prevzem v Ljubljani'}`,
-      `Plačilo: ${{ card: 'kartica', applepay: 'Apple Pay', flik: 'Flik' }[f.payment] || '-'}`,
-      f.date ? `Želeni datum: ${f.date}` : '', f.note ? `Opomba: ${f.note}` : '',
-    ].filter(x => x !== '').join('\n');
-    $('or-mail').href = `mailto:info@j3spirits.com?subject=${encodeURIComponent('Naročilo ' + num)}&body=${encodeURIComponent(body)}`;
-    try { localStorage.setItem('j3-last-order', JSON.stringify({ num, at: now.toISOString(), items: items.map(l => [l.sku, l.qty]), sum })); } catch (x) { /* ignore */ }
-    items.forEach(l => setQty(l.sku, 0));               // empty the cart
-    wrap.hidden = true; document.querySelector('.or-steps li.is-on')?.classList.replace('is-on', 'is-done');
-    document.querySelector('.or-steps li:last-child').classList.add('is-on');
-    done.hidden = false; scrollTo({ top: 0, behavior: 'smooth' }); done.focus({ preventScroll: true });
-  }, 700);
+  $('or-num').textContent = num;
+  $('or-done-lines').innerHTML = items.map(lineHTML).join('');
+  $('or-done-total').textContent = eur.format(sum);
+  const body = [
+    `Naročilo ${num}`, '',
+    ...items.map(l => `${l.qty} × ${fullName(l.product)} ${l.size}: ${eur.format(l.price * l.qty)}`),
+    `Skupaj: ${eur.format(sum)}`, '',
+    `Ime: ${f.name}`, `E-pošta: ${f.email}`, `Telefon: ${f.phone}`, f.company ? `Podjetje: ${f.company}` : '',
+    `Prevzem: ${f.delivery === 'delivery' ? `dostava, ${f.street}, ${f.zip} ${f.city}` : 'osebni prevzem v Ljubljani'}`,
+    'Plačilo: po dogovoru ob potrditvi',
+    f.date ? `Želeni datum: ${f.date}` : '', f.note ? `Opomba: ${f.note}` : '',
+  ].filter(x => x !== '').join('\n');
+  $('or-mail').href = `mailto:info@j3spirits.com?subject=${encodeURIComponent('Naročilo ' + num)}&body=${encodeURIComponent(body)}`;
+  // the cart is emptied only when the customer opens the e-mail: until then nothing has left this page
+  $('or-mail').onclick = () => items.forEach(l => setQty(l.sku, 0));
+  wrap.hidden = true; document.querySelector('.or-steps li.is-on')?.classList.replace('is-on', 'is-done');
+  document.querySelector('.or-steps li:last-child').classList.add('is-on');
+  done.hidden = false; scrollTo({ top: 0, behavior: 'smooth' }); done.focus({ preventScroll: true });
 });
 
 // ---------------------------------------------------------------- sale window (ZOPA 10/1, strict reading)

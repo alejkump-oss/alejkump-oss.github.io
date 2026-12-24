@@ -8,7 +8,7 @@
   --gold-15: rgba(205, 182, 149, .15);
   --white: #fff;
   --white-70: rgba(255, 255, 255, .7);
-  --white-45: rgba(255, 255, 255, .45);
+  --white-45: rgba(255, 255, 255, .6);   /* quiet text; was .45 (too faint for small type on black) */
 
   --serif: Montserrat, system-ui, sans-serif;   /* was: Marcellus, "Trajan Pro", Georgia, serif */
   --sans: Montserrat, system-ui, sans-serif;
@@ -327,7 +327,7 @@ html.no-scroll { overflow: hidden; }
    Trgovina
    ===================================================================== */
 .page-head { padding: clamp(130px, 16vh, 170px) var(--pad) clamp(40px, 6vh, 70px); }
-.crumbs { display: flex; gap: 12px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--white-45); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--white-45); }
 .crumbs a:hover { color: var(--white); }
 .crumbs span { color: var(--gold-40); }
 .page-head__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 26px; }
@@ -710,7 +710,7 @@ body > * { transition: filter 1.2s var(--ease); }
 .sh-add::after { content: "+"; font-weight: 300; }
 .sh-add:hover { opacity: 1; }
 .sh-filter { display: flex; gap: clamp(20px, 3vw, 40px); }
-.sh-filter a { padding: 16px 0 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; opacity: .5; border-bottom: 1px solid transparent; transition: opacity .3s, border-color .3s; }
+.sh-filter a { padding: 16px 0 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; opacity: .72; border-bottom: 1px solid transparent; transition: opacity .3s, border-color .3s; }
 .sh-filter a:hover { opacity: .85; }
 .sh-filter a.on { opacity: 1; border-bottom-color: currentColor; }
 .sh-filter sup { font-size: 8.5px; margin-left: 4px; opacity: .7; }
@@ -735,9 +735,14 @@ body:not(.nav-hidden) .sh-filter-bar { top: 82px; }
 .sh-g .sh-card { text-align: center; }
 .sh-g .sh-name { margin-top: 24px; font-size: 20px; }
 .sh-g .sh-price { color: var(--gold); }
-.g-card__foot { margin-top: 14px; height: 26px; display: flex; justify-content: center; align-items: center; gap: 20px; }
-.sh-g .sh-add { color: var(--gold); opacity: 0; transition: opacity .4s; }
-.sh-g .sh-card:hover .sh-add, .sh-g .sh-add:focus-visible { opacity: 1; }
+/* price, then the button under it: both centred, always visible, and level across a row of cards */
+.sh-g .sh-card { display: flex; flex-direction: column; }
+.g-card__foot { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 12px; }
+.sh-g .sh-add { color: var(--gold); opacity: 1; transition: color .3s; }
+.sh-g .sh-add:hover { color: var(--white); }
+.sh-price { min-height: 36px; }
+.sh-price.is-tbc { white-space: normal; max-width: 22ch; font-size: 12.5px; line-height: 1.45; }
+.sh-add--ask::after { content: none; }
 
 
 .sh-add.is-added::after { content: "✓"; }
@@ -747,7 +752,6 @@ body:not(.nav-hidden) .sh-filter-bar { top: 82px; }
   .sh-g .sh-filter { justify-content: flex-start; }
   .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 16px; }
   .sh-name { font-size: 17px; }
-  .sh-g .sh-add { opacity: .85; }
 }
 
 /* ---------- product page: the gallery always fits the screen (no scrolling to see the whole bottle) ---------- */
@@ -856,7 +860,7 @@ html { scroll-behavior: smooth; }
 .drawer__foot { margin-top: auto; }
 .drawer__upsell .cline__thumb img { left: 6%; width: 88%; }
 @media (max-width: 820px) {
-  .g-card__foot { flex-direction: column; gap: 8px; height: auto; margin-top: 10px; }
+  .g-card__foot { gap: 6px; padding-top: 10px; }
   .sh-g .sh-note { font-size: 8.5px; letter-spacing: .16em; }
   .ab-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 0; max-width: 340px; margin-left: auto; margin-right: auto; }
   .ab-facts li { padding: 0 10px; }
@@ -955,7 +959,7 @@ html.lang-switching::view-transition-group(j3-nav) { animation: none; }
 .or-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.4vw, 62px); line-height: 1; }
 .or-steps { list-style: none; display: flex; gap: clamp(18px, 3vw, 40px); }
 .or-steps li { display: flex; align-items: baseline; gap: 10px; font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; color: var(--white-45); padding-bottom: 8px; border-bottom: 1px solid transparent; }
-.or-steps li span { font-size: 9px; color: var(--gold-40); }
+.or-steps li span { font-size: 9px; color: var(--gold-80); }
 .or-steps li.is-done { color: var(--white-70); }
 .or-steps li.is-done span { color: var(--gold-80); }
 .or-steps li.is-on { color: var(--white); border-bottom-color: var(--gold); }
@@ -1305,7 +1309,7 @@ body:has(.about) { background: linear-gradient(180deg, #0c0907, #060504 40%, #05
 .pdp__zoom:hover { background: #000; }
 
 /* thumbnails with captions */
-.thumb { width: 64px; aspect-ratio: auto; overflow: visible; background: none; outline: 0; opacity: .55; display: flex; flex-direction: column; gap: 7px; align-items: stretch; transition: opacity .3s; }
+.thumb { width: 64px; aspect-ratio: auto; overflow: visible; background: none; outline: 0; opacity: .8; display: flex; flex-direction: column; gap: 7px; align-items: stretch; transition: opacity .3s; }
 .thumb:hover, .thumb[aria-selected="true"] { opacity: 1; }
 .thumb__box { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: color-mix(in srgb, var(--tint) 11%, #ece7df); }
 .thumb__box::after { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(255,255,255,.35); }
@@ -1460,7 +1464,6 @@ html, body { overflow-x: clip; }   /* decorative glows / watermarks may overhang
   /* comfortable tap targets (≥ 40 px) */
   .nav__toggle { padding: 14px 0 14px 14px; margin-right: -2px; }
   .sh-add, .drawer__upadd { padding: 12px 0; min-height: 40px; align-items: center; }
-  .g-card__foot { gap: 2px; }
   .link { display: inline-flex; align-items: center; min-height: 40px; padding: 10px 0; }
   .foot__cols a { padding: 7px 0; line-height: 1.6; }
   .crumbs a { display: inline-block; padding: 10px 0; }
@@ -1482,7 +1485,7 @@ html, body { overflow-x: clip; }   /* decorative glows / watermarks may overhang
   /* product page: the giant outlined name clashes with the heading on a phone */
   .pdp[data-name]::after { display: none; }
   /* the floating version pill lives in the menu on phones */
-  .j3-ver { display: none !important; }
+  .j3-ver { display: none; }
   .menu .j3-ver-menu { display: flex; }
 }
 .j3-ver-menu { display: none; justify-content: center; margin-top: 14px; padding: 12px; font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-80); border: 0 !important; }
@@ -1606,21 +1609,10 @@ html, body { overflow-x: clip; }   /* decorative glows / watermarks may overhang
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h14M10 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* order: payment method (selection only for now) */
-.or-pay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.opt--pay .opt__box { padding-right: 18px; padding-bottom: 44px; position: relative; }
-.pay-ico { position: absolute; left: 50px; bottom: 16px; height: 18px; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--white-70); display: flex; align-items: center; gap: 6px; }
-.pay-ico--card::before { content: "VISA"; padding: 2px 5px; border: 1px solid var(--gold-40); font-size: 9px; }
-.pay-ico--card::after { content: "MC"; padding: 2px 5px; border: 1px solid var(--gold-40); font-size: 9px; }
-.pay-ico--apple::before { content: "\F8FF Pay"; font-family: -apple-system, "SF Pro", system-ui, sans-serif; font-size: 12px; }
-.pay-ico--apple::before { content: "Pay"; padding-left: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 17'%3E%3Cpath fill='%23cdb695' d='M11.6 9c0-2 1.6-3 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7C3.5 4.4 2.2 5.2 1.5 6.5c-1.4 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.5 2 1-.1 1.4-.6 2.6-.6s1.6.6 2.6.6c1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3.4zM9.7 3c.5-.7.9-1.6.8-2.5-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.5-.8 2.4.9.1 1.8-.4 2.3-1.1z'/%3E%3C/svg%3E") left center / 11px 13px no-repeat; }
-.pay-ico--flik::before { content: "flik"; padding: 2px 7px; border-radius: 9px; background: rgba(205,182,149,.18); color: var(--gold); font-size: 11px; letter-spacing: .02em; }
-@media (max-width: 900px) { .or-pay { grid-template-columns: 1fr; } }
-/* real Flik logo (transparent, J3 gold) */
-.pay-ico--flik::before { content: ""; width: 26px; height: 26px; padding: 0; border-radius: 0; background: url("../assets/brand/flik-gold.png") center / contain no-repeat; }
-.opt--pay .pay-ico--flik { bottom: 12px; }
-.pay-ico--flik::before { width: 34px; height: 34px; }
-.opt--pay .pay-ico--flik { bottom: 8px; }
+/* order: payment (no provider connected yet, so there is nothing to choose) */
+.or-payinfo { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border: 1px solid var(--gold-15); }
+.or-payinfo strong { font-family: var(--serif); font-weight: 400; font-size: 19px; }
+.or-payinfo span { font-size: 13px; line-height: 1.6; color: var(--white-70); font-weight: 300; }
 /* product cards: the price is the bottle in the photo (0,7 L); smaller sizes are mentioned quietly underneath */
 .sh-price { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
 .sh-also { font-size: 10.5px; font-weight: 300; letter-spacing: .04em; color: var(--white-45); white-space: nowrap; }
@@ -1666,9 +1658,81 @@ html, body { overflow-x: clip; }   /* decorative glows / watermarks may overhang
 .g-head__cond { margin-top: 18px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--white-45); }
 /* footer: the sale conditions on their own line (ZOPA 11, ZVPot-1 132/5), the health warning below */
 .foot__cond { margin: 0 0 18px; font-size: 11px; line-height: 1.7; letter-spacing: .06em; color: var(--gold-80); }
-.foot__bottom p:first-child { padding-right: 200px; } /* room for the version pill bottom-right */
-@media (max-width: 820px) { .foot__bottom p:first-child { padding-right: 0; } }
 /* phones: the category row scrolls sideways; fade the right edge so a cut word reads as "more", not broken (critic, 12. 12.) */
 @media (max-width: 820px) {
   .sh-filter-bar .sh-filter { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent); padding-right: 64px; }
 }
+
+/* ---------- version link: a small button in the footer line (it used to float over the content) ---------- */
+.foot__bottom { align-items: center; flex-wrap: wrap; }
+.j3-ver { padding: 10px 16px; border: 1px solid rgba(205,182,149,.45); color: var(--gold); font-size: 10px; font-weight: 600; line-height: 1; letter-spacing: .22em; text-transform: uppercase; transition: background .3s, color .3s; }
+.j3-ver:hover { background: var(--gold); color: #000; }
+@media (max-width: 820px) { .j3-ver { display: none; } }
+
+/* ---------- product page: 3D view (js/3d/viewer.js paints its own dark studio) in the same dark cabinet frame ---------- */
+.pdp .pdp__main.is-3d {
+  background: #0c0b0a; cursor: default;
+  box-shadow: 0 0 0 10px #120d09, 0 0 0 11px rgba(205,182,149,.45), 0 0 0 12px #0a0806, 0 50px 100px rgba(0,0,0,.65), 0 10px 30px rgba(0,0,0,.4);
+}
+.pdp .pdp__main.is-3d::after { inset: 0; border: 0; opacity: 1; z-index: 2; box-shadow: inset 0 0 0 1px rgba(205,182,149,.42), inset 0 0 28px rgba(0,0,0,.45); }
+.pdp__stage { transition: opacity .8s var(--ease), visibility .8s; }
+.pdp__stage canvas { touch-action: pan-y; }   /* turn with a sideways drag, the page still scrolls up and down */
+.pdp__stage:focus-visible { outline: 1px solid var(--gold); outline-offset: -8px; }
+.pdp__main.is-3d .pdp__img.is-in { transition-delay: .2s; }   /* the model comes up over the picture, then the picture leaves */
+.pdp__hint { z-index: 3; bottom: 20px; font-size: 10px; letter-spacing: .24em; }
+.pdp__hint b { font-weight: 500; }
+.pdp__main.is-3d.is-turned .pdp__hint { opacity: 0; }
+.thumb--3d .thumb__box img { position: absolute; inset: 0; mix-blend-mode: normal; transform: none; }
+
+/* ---------- products without a confirmed price ---------- */
+.pdp__price.is-tbc { font-size: 20px; line-height: 1.4; }
+.pdp__ask { flex: 1; height: 54px; }
+.pdp__legal--main { font-size: 14px; color: var(--white); padding: 14px 18px; border: 1px solid var(--gold-40); }
+
+/* ---------- prepared, not yet sent (order, enquiry, withdrawal) ---------- */
+.or-done__lede strong, .enq__lede strong, .wd__done p strong { font-weight: 500; color: var(--white); }
+.or-done .or-done__actions { margin: 0 0 6px; }
+.or-done .or-fine { margin: 18px 0 28px; }
+@media (max-width: 520px) {
+  .or-done__actions .btn { width: 100%; height: auto; min-height: 52px; padding: 14px 16px; text-align: center; line-height: 1.5; letter-spacing: .14em; }
+  /* order steps: all three on one line */
+  .or-steps { width: 100%; justify-content: space-between; gap: 10px; }
+  .or-steps li { gap: 6px; font-size: 10px; letter-spacing: .1em; }
+}
+
+.thumb--3d .thumb__cap { font-size: 8.5px; font-weight: 400; color: inherit; }
+@media (max-width: 900px) {
+  .pdp__thumbs { flex-wrap: nowrap; gap: 8px; }   /* 3D + up to four photos on one row */
+  .thumb { flex: 1 1 0; width: auto; min-width: 0; max-width: 64px; }
+  .thumb .thumb__cap { overflow-wrap: anywhere; letter-spacing: .04em; font-size: 10px; }
+}
+@media (max-width: 820px) {
+  /* an odd last card sits in the middle, not crammed to the left */
+  .g-grid > .sh-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+}
+
+/* solid button inside legal text: the text-link colour made its label gold on gold (invisible) */
+main a.btn.btn--solid { color: #000; border-bottom-color: transparent; }
+.wd__done .or-done__actions { justify-content: flex-start; margin-bottom: 22px; }
+
+/* ---- shop page with the homepage gin scene on top (trgovina.html) */
+body.has-hero { background: linear-gradient(180deg, #000 0, #000 100svh, #080605 calc(100svh + 400px), #0a0806 70%, #050403 100%); }
+body.has-hero .g-head, html.has-xbar body.has-hero .g-head { margin-top: 0; padding-top: 72px; }
+.sh-anchor { position: relative; top: -120px; height: 0; }
+
+/* sestavite darilo */
+.gp{margin:48px auto 0;max-width:760px;padding:28px;border:1px solid rgba(205,182,149,.25);border-radius:4px}
+.gp h3{margin:0 0 6px;font-size:1.5rem}
+.gp__lede{margin:0 0 18px;opacity:.75}
+.gp__list{list-style:none;margin:0 0 18px;padding:0}
+.gp__list li{display:grid;grid-template-columns:1fr 120px 120px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(205,182,149,.14)}
+.gp__list label{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:.85rem;opacity:.85;white-space:nowrap}
+.gp__list input{width:56px;min-height:40px;padding:6px 8px;background:transparent;border:1px solid rgba(205,182,149,.35);color:inherit;font:inherit;font-size:16px;text-align:center}
+.gp__opt{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 14px;padding:0;border:0;line-height:1.5}
+.gp__sum{margin:0 0 16px;font-weight:600}
+.gp .btn:disabled{opacity:.4;cursor:default}
+@media (max-width:600px){.gp{padding:18px}.gp__list li{grid-template-columns:1fr 1fr;gap:6px 12px}.gp__list strong{grid-column:1/-1}.gp__list label{justify-content:flex-start}}
+
+/* pet ginov: na telefonu gredo v dve vrsti */
+@media (max-width:900px){.hero__foot,.hero__center{min-width:0;max-width:100%}.hero .gins{flex-wrap:wrap;justify-content:center;row-gap:2px;max-width:100%}.hero .hero__legal{white-space:normal;max-width:100%}}
+@media (max-width:600px){.hero .hero__copy{bottom:178px}}

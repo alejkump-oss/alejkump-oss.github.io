@@ -11,18 +11,18 @@
 export const CATEGORIES = [
   {
     id: 'gin', no: '01', name: 'Gin',
-    title: 'Štirje gini.',
-    text: 'J3GIN Classic, Ruby (malina), Azure (robida) in Amber (pasijonka). 40 % vol., 0,7 L in 100 ml.',
+    title: 'Pet ginov.',
+    text: 'J3GIN Classic, malina, robida, pasijonka in pomaranča. 40 % vol., 0,7 L in 100 ml.',
   },
   {
     id: 'viljamovka', no: '02', name: 'Viljamovka',
     title: 'Viljamovka.',
-    text: 'J3 Viljamovka (40 % vol.) in Medeni liker iz hrušk viljamovk (25 % vol.). 0,7 L in 100 ml.',
+    text: 'King Williams viljamovka (40 % vol.) in Medena, medeni liker iz viljamovke (25 % vol.).',
   },
   {
     id: 'likerji', no: '03', name: 'Zeliščni likerji',
     title: 'Zeliščni likerji.',
-    text: 'Zlati J3 Pelinkov’c in J3 Herbi. 0,7 L in 100 ml.',
+    text: 'Pelinkov’c J3 Golden Edition in Pelinkov’c. 28 % vol.',
   },
   {
     id: 'limonce', no: '04', name: 'Limonce',
@@ -30,9 +30,9 @@ export const CATEGORIES = [
     text: 'Lemon Crown Limonce. 14,5 % vol., 0,7 L.',
   },
   {
-    id: 'darila', no: '05', name: 'Darilni paketi',
-    title: 'Darilni paketi.',
-    text: 'Kompleti treh 100 ml stekleničk in lesena škatla z J3 Viljamovko 0,7 L. Za podjetja: tisk logotipa na škatlo.',
+    id: 'darila', no: '05', name: 'Darilca',
+    title: 'J3 darilca.',
+    text: 'Sestavite sami z malimi ali velikimi steklenicami. Dostava daril samo v okolici Ljubljane, drugod osebni prevzem.',
   },
 ];
 
@@ -53,12 +53,11 @@ const img = slug => Array.from({ length: IMG_COUNT[slug] || 2 }, (_, i) => `asse
 // bottle on the bar counter (Blender render) — first photo for the 0,7 L gins; cards use the __bar-sm size
 const withBar = slug => [`assets/products/${slug}__bar.webp`, ...img(slug)];
 // full-bleed pictures (bar photo or the 3D model in the dark studio): no stone tile, no multiply blend
-export const isScene = src => /(__bar(-sm)?|\/3d\/[^/]+)\.webp$/.test(src || '');
+export const isScene = src => /(__bar(-sm)?|__sank(-z)?|\/3d\/[^/]+)\.webp$/.test(src || '');
 // picture of the 3D model, 720x900; pages fall back to the photo when the file is missing
 export const shot3d = sku => `assets/products/3d/${sku}.webp`;
 
-// `flavour` + `labelName`: the bottles say "z okusom Maline / Robide / Pasijonke", the shop says Ruby / Azure / Amber.
-// fullName(p) shows both ("J3GIN Ruby · malina"); the product names themselves stay as they are.
+// `flavour` + `labelName`: the bottles say "z okusom Maline / Robide / Pasijonke / Pomaranče"; fullName(p) = "J3GIN · malina".
 // Facts per product. `kind` = legal / label name of the drink. `label` = the sentence on the product page,
 // built from label facts only. `allergens` null = not on the label we have (J3 confirms).
 export const PRODUCTS = [
@@ -71,9 +70,9 @@ export const PRODUCTS = [
     variants: [{ sku: 'j3gin-classic', size: '0,7 L', price: 29.9, images: withBar('j3gin-classic') }],
   },
   {
-    id: 'ruby', category: 'gin', name: 'J3GIN Ruby', flavour: 'malina', labelName: 'J3GIN z okusom maline', note: 'Gin z okusom maline', abv: 40, tint: '#e0407e',
+    id: 'ruby', category: 'gin', name: 'J3GIN', flavour: 'malina', labelName: 'J3GIN z okusom maline', note: 'Gin z okusom maline', abv: 40, tint: '#e0407e',
     kind: 'Gin z okusom maline',
-    label: 'J3GIN Ruby. Gin z okusom maline, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'J3GIN. Gin z okusom maline, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [
       { sku: 'j3gin-ruby-07l', size: '0,7 L', price: 29.9, images: withBar('j3gin-ruby-07l') },
@@ -81,9 +80,9 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: 'azure', category: 'gin', name: 'J3GIN Azure', flavour: 'robida', labelName: 'J3GIN z okusom robide', note: 'Gin z okusom robide', abv: 40, tint: '#5b45d6',
+    id: 'azure', category: 'gin', name: 'J3GIN', flavour: 'robida', labelName: 'J3GIN z okusom robide', note: 'Gin z okusom robide', abv: 40, tint: '#5b45d6',
     kind: 'Gin z okusom robide',
-    label: 'J3GIN Azure. Gin z okusom robide, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'J3GIN. Gin z okusom robide, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [
       { sku: 'j3gin-azure-07l', size: '0,7 L', price: 29.9, images: withBar('j3gin-azure-07l') },
@@ -91,33 +90,40 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: 'amber', category: 'gin', name: 'J3GIN Amber', flavour: 'pasijonka', labelName: 'J3GIN z okusom pasijonke', note: 'Gin z okusom pasijonke', abv: 40, tint: '#f2b200',
+    id: 'amber', category: 'gin', name: 'J3GIN', flavour: 'pasijonka', labelName: 'J3GIN z okusom pasijonke', note: 'Gin z okusom pasijonke', abv: 40, tint: '#f2b200',
     kind: 'Gin z okusom pasijonke',
-    label: 'J3GIN Amber. Gin z okusom pasijonke, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'J3GIN. Gin z okusom pasijonke, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [
       { sku: 'j3gin-amber', size: '0,7 L', price: 29.9, images: withBar('j3gin-amber') },
       { sku: 'j3gin-amber-100ml', size: '100 ml', price: 5.9, images: img('j3gin-amber-100ml') },
     ],
   },
-  // ---- viljamovka (names and % vol. from j3spirits.com; label text to be confirmed by J3)
   {
-    id: 'viljamovka', category: 'viljamovka', name: 'J3 Viljamovka', note: 'Sadno žganje iz hrušk viljamovk', abv: 40, tint: '#d8c98f',
-    kind: 'Viljamovka (sadno žganje)',
-    label: 'J3 Viljamovka. Sadno žganje iz hrušk viljamovk, 40 % vol. Slovenski proizvod. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    id: 'orange', category: 'gin', name: 'J3GIN', flavour: 'pomaranča', labelName: 'J3GIN z okusom pomaranče', note: 'Gin z okusom pomaranče', abv: 40, tint: '#e8761c',
+    kind: 'Gin z okusom pomaranče',
+    label: 'J3GIN. Gin z okusom pomaranče, 40 % vol. Slovenski proizvod. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [
-      { sku: 'j3-viljamovka', size: '0,7 L', price: 29.9, images: img('j3-viljamovka') },
-      { sku: 'j3-viljamovka-100ml', size: '100 ml', price: 5.9, images: img('j3-viljamovka-100ml') },
+      { sku: 'j3gin-pomaranca-07l', size: '0,7 L', price: 29.9, images: ['assets/products/j3gin-pomaranca-07l__0.webp'] },
+      { sku: 'j3gin-pomaranca-100ml', size: '100 ml', price: 5.9, images: ['assets/products/j3gin-pomaranca-100ml__0.webp'] },
     ],
   },
+  // ---- viljamovka: text from J3's new labels (Neoprint, 23. 12. 2026)
   {
-    id: 'medeni', category: 'viljamovka', name: 'Medeni liker', sub: 'iz hrušk viljamovk', note: 'Liker, hruška viljamovka in med', abv: 25, tint: '#e9b949',
+    id: 'williams', category: 'viljamovka', name: 'King Williams', sub: 'viljamovka', note: 'Naravni destilat iz hruške viljamovke', abv: 40, tint: '#d9c9a0',
+    kind: 'Viljamovka',
+    label: 'King Williams. Naravni destilat iz hruške viljamovke, 40 % vol. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
+    allergens: null,
+    variants: [{ sku: 'j3-king-williams-07l', size: '0,7 L', price: 29.9, images: ['assets/products/j3-king-williams-07l__0.webp'] }],
+  },
+  {
+    id: 'medeni', category: 'viljamovka', name: 'Medena', sub: 'Medeni Viljam', note: 'Medeni liker iz viljamovke', abv: 25, tint: '#e9b949',
     kind: 'Medeni liker iz hrušk viljamovk',
-    label: 'Medeni liker iz hrušk viljamovk, 25 % vol. Sestavine po etiketi: destilat iz hrušk viljamovk, slovenski cvetlični med, suhi krhlji hrušk. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'Medena, Medeni Viljam. Medeni liker iz viljamovke z dodatkom slovenskega medu, 25 % vol. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [
-      { sku: 'j3-medena-viljamovka', size: '0,7 L', price: 29.9, images: img('j3-medena-viljamovka') },
+      { sku: 'j3-medena-viljamovka', size: '0,7 L', price: 29.9, images: ['assets/products/j3-medena-viljamovka__n.webp'] },
       { sku: 'j3-medeni-liker-iz-hrusk-viljamovk-100ml', size: '100 ml', price: 5.9, images: img('j3-medeni-liker-iz-hrusk-viljamovk-100ml') },
     ],
   },
@@ -125,9 +131,9 @@ export const PRODUCTS = [
   {
     // name as printed on the label ("Zlati J3 PELINKOV’C"); % vol. 28 read from the label photo (3. 12. 2026),
     // the old web shop said 25: J3 confirms (ZA-POTRDITEV.md). No GI certificate is claimed here.
-    id: 'pelinkovec', category: 'likerji', name: 'Zlati J3 Pelinkov’c', note: 'Zeliščni liker s pelinom', abv: 28, tint: '#1f6b5e',
+    id: 'pelinkovec', category: 'likerji', name: 'Pelinkov’c J3', sub: 'Golden Edition', note: 'Zeliščni liker s pelinom', abv: 28, tint: '#1f6b5e',
     kind: 'Zeliščni liker',
-    label: 'Zlati J3 Pelinkov’c. Zeliščni liker s pelinom, 28 % vol. Slovenski proizvod. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'Pelinkov’c J3 Golden Edition. Zeliščni liker s pelinom, 28 % vol. Slovenski proizvod. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [
       { sku: 'j3-zlati-pelinkovec-07l', size: '0,7 L', price: 23.9, images: img('j3-zlati-pelinkovec-07l') },
@@ -135,47 +141,66 @@ export const PRODUCTS = [
     ],
   },
   {
-    // % vol. 35 read from the label photo; J3 confirms
-    id: 'herby', category: 'likerji', name: 'J3 Herbi', note: 'Zeliščni liker', abv: 35, tint: '#6f9a2e',
+    id: 'pelinkovc', category: 'likerji', name: 'Pelinkov’c', sub: 'Herby', note: 'Grenčica slovenskega izvora', abv: 28, tint: '#2fbf6a',
     kind: 'Zeliščni liker',
-    label: 'J3 Herbi. Zeliščni liker, 35 % vol. Sestavine po etiketi potrdi proizvajalec. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'Herby Pelinkov’c. Grenčica slovenskega izvora, ima vonj in okus po pelinkovcu, 28 % vol. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
-    variants: [{ sku: 'j3-herbi-07l', size: '0,7 L', price: 23.9, images: img('j3-herbi-07l') }],
+    variants: [{ sku: 'j3-pelinkovc-07l', size: '0,7 L', price: 23.9, images: ['assets/products/j3-pelinkovc-07l__0.webp'] }],
   },
-  // ---- limonce: label facts only (owner's photo of the bottle, 3. 12. 2026). Legal name, ingredients, origin
-  // and price are not known yet, J3 confirms.
+  // ---- limonce: label facts only (J3's print labels, Neoprint, 23. 12. 2026). Ingredients, allergens
+  // and price are not on the label, J3 confirms.
   {
     id: 'limonce', category: 'limonce', name: 'Lemon Crown Limonce', note: 'Limonce', abv: 14.5, tint: '#e3c84a',
-    kind: 'Limonce', kindFact: null, origin: null,
-    label: 'Lemon Crown Limonce, 14,5 % vol., 0,7 L. Vrsto pijače, sestavine in poreklo po etiketi potrdi proizvajalec.',
+    kind: 'Limonce',
+    label: 'Lemon Crown Limonce, 14,5 % vol., 0,70 L. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.',
     warning: 'Minister za zdravje opozarja: Prekomerno pitje alkohola škoduje zdravju!',
     allergens: null, caps: ['Spredaj', 'Etiketa'],
-    variants: [{ sku: 'j3-lemon-crown-limonce-07l', size: '0,7 L', price: null, images: img('j3-lemon-crown-limonce-07l') }],
+    variants: [{ sku: 'j3-lemon-crown-limonce-07l', size: '0,7 L', price: null, images: ['assets/products/j3-lemon-crown-limonce-07l__n.webp'] }],
   },
-  // ---- darilni paketi (contents as listed in J3's store; no gift copy, see the legal note above)
+  // ---- darilca
   {
-    id: 'zanj', category: 'darila', name: 'Darilni paket Zanj', sub: 'For Him', note: 'Medeni liker · Zlati J3 Pelinkov’c · Viljamovka', tint: '#2b2b2b',
+    id: 'zanj', category: 'darila', name: 'Darilni paket Zanj', sub: 'For Him', note: 'Medeni liker · Zlati J3 Pelinkov’c · J3GIN pomaranča', tint: '#2b2b2b',
     kind: 'Darilni paket, 3 × 100 ml',
-    label: 'Vsebina: Medeni liker iz hrušk viljamovk 100 ml (25 % vol.), Zlati J3 Pelinkov’c 100 ml (28 % vol.), J3 Viljamovka 100 ml (40 % vol.). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'Vsebina: Medeni liker iz hrušk viljamovk 100 ml (25 % vol.), Zlati J3 Pelinkov’c 100 ml (28 % vol.), J3GIN z okusom pomaranče 100 ml (40 % vol.). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
-    variants: [{ sku: 'j3-darilni-paket-zanj-for-him', size: '3 × 100 ml', price: 29.9, images: img('j3-darilni-paket-zanj-for-him') }],
+    variants: [{ sku: 'j3-darilni-paket-zanj-for-him', size: '3 × 100 ml', price: 29.9, images: ['assets/products/j3-darilni-paket-zanj-for-him__0.webp'] }],
   },
   {
-    id: 'zanjo', category: 'darila', name: 'Darilni paket Zanjo', sub: 'For Her', note: 'J3GIN Azure (robida) · Ruby (malina) · Amber (pasijonka)', tint: '#e48ad0',
+    id: 'zanjo', category: 'darila', name: 'Darilni paket Zanjo', sub: 'For Her', note: 'J3GIN robida · malina · pasijonka', tint: '#e48ad0',
     kind: 'Darilni paket, 3 × 100 ml',
-    label: 'Vsebina: J3GIN Azure (robida) 100 ml, J3GIN Ruby (malina) 100 ml in J3GIN Amber (pasijonka) 100 ml (vsi 40 % vol.). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    label: 'Vsebina: J3GIN z okusom robide 100 ml, J3GIN z okusom maline 100 ml in J3GIN z okusom pasijonke 100 ml (vsi 40 % vol.). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
     variants: [{ sku: 'j3-darilni-paket-zanjo-for-her', size: '3 × 100 ml', price: 29.9, images: img('j3-darilni-paket-zanjo-for-her') }],
   },
   {
-    id: 'skatla', category: 'darila', name: 'Lesena darilna škatla', note: 'J3 Viljamovka 0,7 L', abv: 40, tint: '#c89d62',
-    kind: 'Lesena škatla z J3 Viljamovko 0,7 L',
-    label: 'Vsebina: J3 Viljamovka 0,7 L (40 % vol.) v leseni škatli z žgano oznako J3. Za podjetja je na škatlo mogoče natisniti logotip ali grafiko (izdelek po naročilu, brez pravice do odstopa). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    // price of the box and hazelnuts not known yet: enquiry instead of cart
+    id: 'skatla', category: 'darila', name: 'Mala lesena škatla', sub: 'z lešniki', note: 'Dve steklenički in obliti lešniki', tint: '#c89d62',
+    kind: 'Mala lesena škatla: steklenice po izbiri in obliti lešniki',
+    label: 'Vsebina: vsaj 2 steklenici po izbiri in obliti lešniki v mali leseni škatli. Vsebuje lešnike (oreški). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    allergens: 'lešniki (oreški)',
+    variants: [{ sku: 'j3-mala-lesena-skatla', size: 'po izbiri', price: null, images: [] }],
+  },
+  {
+    id: 'skatla-ena', category: 'darila', name: 'Lesena škatla', sub: 'za eno steklenico', note: 'Ena velika steklenica po izbiri', tint: '#c89d62',
+    kind: 'Lesena škatla z drsnim pokrovom za eno veliko steklenico',
+    label: 'Vsebina: ena 0,7 L steklenica po izbiri v leseni škatli. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
     allergens: null,
-    logo: true,
-    variants: [{ sku: 'j3-darilna-lesena-skatla-viljamovka-07l', size: '0,7 L', price: 42.9, images: img('j3-darilna-lesena-skatla-viljamovka-07l') }],
+    variants: [{ sku: 'j3-lesena-skatla-ena', size: 'po izbiri', price: null, images: [] }],
+  },
+  {
+    id: 'skatla-velika', category: 'darila', name: 'Velika lesena škatla', sub: 'za tri steklenice', note: 'Tri velike steklenice po izbiri', tint: '#c89d62',
+    kind: 'Velika lesena škatla za tri velike steklenice',
+    label: 'Vsebina: tri 0,7 L steklenice po izbiri v leseni škatli. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.',
+    allergens: null,
+    variants: [{ sku: 'j3-velika-lesena-skatla', size: 'po izbiri', price: null, images: [] }],
   },
 ];
+
+// every product: two pictures on the bar counter, front and back (orodja/sank.sh), then the packshots
+PRODUCTS.forEach(p => p.variants.forEach(v => {
+  const back = /darilni|skatla/.test(v.sku) ? [] : [`assets/products/${v.sku}__sank-z.webp`];   // gift packs and boxes: front only
+  v.images = [`assets/products/${v.sku}__sank.webp`, ...back, ...v.images.filter(src => !/__bar/.test(src))];
+}));
 
 export const SKUS = Object.fromEntries(
   PRODUCTS.flatMap(p => p.variants.map(v => [v.sku, { ...v, images: v.images.filter(src => !isScene(src)), product: p }])) // cart/order thumbs: packshots only
@@ -195,6 +220,7 @@ export const eur = new Intl.NumberFormat('sl-SI', { style: 'currency', currency:
 export const CONDITIONS = [
   'Prodaja samo polnoletnim: ob prevzemu ali dostavi preverimo osebni dokument',
   'Dostava samo v Sloveniji (ali prevzem v Ljubljani)',
+  'Darila dostavljamo samo v okolici Ljubljane, drugod osebni prevzem',
   'Naročila potrdimo ročno, vsak dan med 7. in 21. uro',
   'Cene vključujejo DDV',
 ];
