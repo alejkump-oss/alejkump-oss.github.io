@@ -12,7 +12,7 @@ Podjetje: AK agencija, računalniško programiranje, Alej Kump s.p., Ulica heroj
 ## Kako poteka
 
 - [Kako poteka](https://alejkump.si/kako-poteka.html): brezplačen predogled, pisna ponudba s ceno po dogovoru, plačilo v celoti ali na obroke, objava v 7–14 delovnih dneh.
-- [Primeri](https://alejkump.si/primeri.html): primeri strani za izmišljena podjetja (jasno označeni).
+- [Primeri](https://alejkump.si/primeri.html): izdelane strani za stranke in koncepti za izmišljena podjetja (vsak primer je jasno označen).
 
 ## Članki
 
