@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script>try{if(!sessionStorage.getItem("j3-age"))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
 <script src="js/agegate.js" defer></script>
 <script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
 <script src="js/i18n-en.js" defer></script>
@@ -61,9 +61,9 @@
           <p class="or-rules__title">Preden naročite</p>
           <ul>
             <li>Izdelki vsebujejo alkohol. Prodaja in izročitev samo osebam, starim 18 let ali več; ob prevzemu ali dostavi preverimo osebni dokument.</li>
-            <li>Dostava samo v Sloveniji ali osebni prevzem v Ljubljani.</li>
+            <li>Dostava samo v Sloveniji ali osebni prevzem v Ljubljani. Darila dostavljamo samo v okolici Ljubljane.</li>
             <li>Naročila potrdimo ročno, vsak dan med 7. in 21. uro. Pogodba je sklenjena, ko J3 naročilo potrdi.</li>
-            <li>Plačilo s kartico, Apple Pay ali Flik po potrditvi. Cene vključujejo DDV.</li>
+            <li>Spletnega plačila ni: način plačila dogovorimo ob potrditvi naročila. Cene vključujejo DDV.</li>
           </ul>
         </aside>
 
@@ -95,11 +95,8 @@
 
         <fieldset>
           <legend><span>03</span>Plačilo</legend>
-          <div class="or-pay" role="radiogroup" aria-label="Način plačila">
-            <label class="opt opt--pay"><input type="radio" name="payment" value="card" checked><span class="opt__box"><strong>Kartica</strong><small>Visa, Mastercard, Diners · varno plačilo na strani banke</small><i class="pay-ico pay-ico--card" aria-hidden="true"></i></span></label>
-            <label class="opt opt--pay"><input type="radio" name="payment" value="applepay"><span class="opt__box"><strong>Apple Pay</strong><small>Plačilo z iPhonom ali Macom</small><i class="pay-ico pay-ico--apple" aria-hidden="true"></i></span></label>
-            <label class="opt opt--pay"><input type="radio" name="payment" value="flik"><span class="opt__box"><strong>Flik</strong><small>Takojšnje plačilo z mobitelom</small><i class="pay-ico pay-ico--flik" aria-hidden="true"></i></span></label>
-          </div>
+          <!-- No payment provider is connected yet: card / Apple Pay / Flik come back here (radio name="payment") once one is. -->
+          <p class="or-payinfo"><strong>Po dogovoru</strong><span>Spletnega plačila ni. Način plačila dogovorimo ob potrditvi naročila.</span></p>
         </fieldset>
 
         <fieldset>
@@ -114,7 +111,7 @@
         <p class="or-night" id="or-night" role="status" hidden>Trenutno je med 21. in 7. uro. Naročilo lahko oddate, J3 pa ga bo potrdil po 7. uri.</p>
         <p class="or-error" id="or-error" role="alert" hidden></p>
         <button class="btn btn--solid or-submit" type="submit"><span>Naročilo z obveznostjo plačila</span></button>
-        <p class="or-fine">Z gumbom oddate naročilo z obveznostjo plačila. J3 vas pokliče ali vam piše med 7. in 21. uro, potrdi razpoložljivost in strošek morebitne dostave ter vam pošlje potrdilo na e-pošto. Plačilo opravite po potrditvi.</p>
+        <p class="or-fine">Z gumbom pripravimo naročilo kot e-poštno sporočilo; oddano je, ko ga pošljete. J3 vas nato pokliče ali vam piše med 7. in 21. uro, potrdi razpoložljivost in strošek morebitne dostave ter vam pošlje potrdilo na e-pošto. Način plačila dogovorite ob potrditvi.</p>
       </form>
 
       <aside class="or-sum" aria-label="Povzetek naročila">
@@ -140,18 +137,18 @@
     </section>
 
     <section class="or-done" id="or-done" hidden tabindex="-1">
-      <p class="eyebrow">Hvala</p>
-      <h2>Naročilo je oddano.</h2>
+      <p class="eyebrow">Še en korak</p>
+      <h2>Naročilo je pripravljeno.</h2>
       <p class="or-done__num">Številka naročila <strong id="or-num"></strong></p>
-      <p class="or-done__lede">J3 vas pokliče ali vam piše med 7. in 21. uro, potrdi naročilo ter dogovori plačilo in prevzem ali dostavo. Potrdilo o naročilu prejmete na e-pošto.</p>
-      <ul class="or-lines or-lines--done" id="or-done-lines"></ul>
-      <div class="or-total"><span>Skupaj z DDV</span><strong id="or-done-total"></strong></div>
+      <p class="or-done__lede"><strong>Naročilo še ni oddano.</strong> Gumb odpre vašo e-pošto z vsemi podatki; naročilo je oddano, ko sporočilo pošljete. J3 vas nato pokliče ali vam piše med 7. in 21. uro, potrdi naročilo ter dogovori plačilo in prevzem ali dostavo.</p>
       <div class="or-done__actions">
-        <a class="btn" id="or-mail" href="#"><span>Pošlji po e-pošti</span></a>
+        <a class="btn btn--solid" id="or-mail" href="#"><span>Pošljite naročilo po e-pošti</span></a>
         <a class="link" href="trgovina.html">Nazaj v trgovino</a>
       </div>
+      <p class="or-fine">Če se e-pošta ne odpre, nam pišite na <a href="mailto:info@j3spirits.com">info@j3spirits.com</a> ali pokličite <a href="tel:+38631564271">031 564 271</a> in navedite številko naročila.</p>
+      <ul class="or-lines or-lines--done" id="or-done-lines"></ul>
+      <div class="or-total"><span>Skupaj z DDV</span><strong id="or-done-total"></strong></div>
       <p class="or-fine">Od pogodbe lahko odstopite v 14 dneh od prevzema: <a href="odstop.html">kliknite tukaj za odstop od pogodbe</a>.</p>
-      <p class="or-fine">Predstavitvena različica: naročilo se ne pošlje samodejno. Gumb zgoraj odpre e-pošto z vsemi podatki za <a href="mailto:info@j3spirits.com">info@j3spirits.com</a>.</p>
     </section>
   </main>
 
@@ -164,7 +161,7 @@
       <div>
         <h3>Trgovina</h3>
         <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
-        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#limonce">Limonce</a><a href="trgovina.html#darila">Darilca</a>
       </div>
       <div>
         <h3>Prodajalec</h3>

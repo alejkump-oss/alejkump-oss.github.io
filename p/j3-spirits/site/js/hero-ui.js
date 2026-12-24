@@ -18,7 +18,7 @@ function select(id) {
   if (id === current) return;
   current = id;
   const p = PRODUCTS.find(x => x.id === id), v = p.variants[0];
-  const short = p.name.replace('J3GIN ', '');
+  const short = p.flavour ? p.flavour[0].toUpperCase() + p.flavour.slice(1) : 'Classic';
   tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.gin === id)));
   document.documentElement.style.setProperty('--accent', p.tint);
   document.dispatchEvent(new CustomEvent('j3:gin', { detail: id }));

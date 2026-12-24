@@ -3,7 +3,8 @@
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('age-gate')) return;
-  const KEY = 'j3-age', MONTH = 30 * 24 * 3600 * 1000;
+  const KEY = 'j3-age'; // sessionStorage: asked on every visit, not on every page (owner, 21. 12. 2026)
+  try { localStorage.removeItem(KEY); } catch (err) { /* old 30-day answer */ }
 
   const gate = document.createElement('div');
   gate.className = 'gate';
@@ -14,7 +15,6 @@
     <div class="gate__inner">
       <img class="gate__logo" src="assets/brand/j3-logo-white.png" alt="J3 Spirits" width="545" height="376">
       <div class="gate__panel" data-step="ask">
-        <p class="gate__eyebrow">Slovensko plemenito žganje</p>
         <h2 class="gate__q" id="gate-q">Ali ste stari<br>18 let ali več?</h2>
         <div class="gate__actions">
           <button class="btn btn--solid" data-age="yes"><span>Da, vstopi</span></button>
@@ -42,7 +42,7 @@
     const b = e.target.closest('[data-age]'); if (!b) return;
     const ask = gate.querySelector('[data-step="ask"]'), no = gate.querySelector('[data-step="no"]');
     if (b.dataset.age === 'yes') {
-      try { localStorage.setItem(KEY, String(Date.now())); } catch (err) { /* private mode: ask again next time */ }
+      try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* private mode: ask again next time */ }
       gate.classList.add('is-out');
       [...document.body.children].forEach(el => { el.inert = false; });
       setTimeout(() => {

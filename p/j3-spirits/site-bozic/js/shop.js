@@ -2,6 +2,7 @@
 import { CATEGORIES, PRODUCTS } from './products.js';
 import { shopCard, bindAdds } from './ui.js';
 import './cart.js';
+import { buildGiftPicker } from './darilo.js';
 
 const count = id => PRODUCTS.filter(p => !id || p.category === id).reduce((n, p) => n + p.variants.length, 0);
 const filter = document.getElementById('filter');
@@ -17,6 +18,7 @@ cats.innerHTML = CATEGORIES.map(c => `
     <div class="g-grid">${PRODUCTS.filter(p => p.category === c.id).map(shopCard).join('')}</div>
   </section>`).join('');
 bindAdds(cats);
+buildGiftPicker(document.getElementById('darila'));
 
 // highlight the category in view; "Vse" while above the first one
 const links = [...filter.querySelectorAll('a')];

@@ -3,7 +3,7 @@
 import { productUrl, isScene, shot3d, fullName, abvText, canBuy, priceText } from './products.js';
 
 // ---------------------------------------------------------------- shop card ("Temna, umirjena") — shop + related products
-const WIDE = ['zanj', 'zanjo', 'skatla'];
+const WIDE = ['zanj', 'zanjo', 'skatla', 'skatla-ena', 'skatla-velika'];
 // Main picture = the 3D model (assets/products/3d/<sku>.webp, full-bleed). Missing file -> the photo, as before.
 const no3d = new Set(); // SKUs whose picture failed once: later cards go straight to the photo
 function picture(p, v, use3d) {

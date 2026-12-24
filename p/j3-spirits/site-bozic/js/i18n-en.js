@@ -605,3 +605,52 @@ window.J3_EN = {
   'Lesena škatla z J3 Viljamovko 0,7 L': 'Wooden box with J3 Viljamovka 0.7 L',
   'Na leseno škatlo natisnemo logotip ali grafiko vašega podjetja. Pišite na': 'We print your company’s logo or artwork on the wooden box. Write to',
 };
+
+// 24. 12. 2026
+Object.assign(window.J3_EN, {
+ "Medena": "Medena",
+ "Medeni liker iz viljamovke": "Honey liqueur from Williams pear",
+ "Naravni destilat iz hruške viljamovke": "Natural distillate of Williams pear",
+ "Grenčica slovenskega izvora": "Slovenian bitter liqueur",
+ "Gin z okusom pomaranče": "Orange flavoured gin",
+ "pomaranča": "orange",
+ "Pet ginov.": "Five gins.",
+ "ginov": "gins",
+ "J3 darilca.": "J3 gifts.",
+ "Darilca": "Gifts",
+ "Mala lesena škatla": "Small wooden box",
+ "z lešniki": "with hazelnuts",
+ "Vsaj 2 steklenički in obliti lešniki": "At least 2 small bottles and coated hazelnuts",
+ "po izbiri": "your choice",
+ "Sestavite darilo": "Build a gift",
+ "Izberite male (100 ml) ali velike (0,7 L) steklenice.": "Choose small (100 ml) or large (0.7 L) bottles.",
+ "Mala lesena škatla z oblitimi lešniki (vsaj 2 steklenici). Vsebuje lešnike.": "Small wooden box with coated hazelnuts (at least 2 bottles). Contains hazelnuts.",
+ "Osebni prevzem": "Pickup in person",
+ "Dostava (samo okolica Ljubljane)": "Delivery (Ljubljana area only)",
+ "Za škatlo izberite vsaj 2 steklenici.": "Choose at least 2 bottles for the box.",
+ "Izberite vsaj eno steklenico.": "Choose at least one bottle.",
+ "Pošljite povpraševanje": "Send an enquiry",
+ "Darila dostavljamo samo v okolici Ljubljane, drugod osebni prevzem": "Gifts are delivered only around Ljubljana, otherwise pickup in person",
+ "Dostava samo v Sloveniji ali prevzem v Ljubljani · darila dostavljamo samo v okolici Ljubljane": "Delivery in Slovenia only, or pickup in Ljubljana · gifts are delivered only around Ljubljana",
+ "Sestavite sami z malimi ali velikimi steklenicami. Dostava daril samo v okolici Ljubljane, drugod osebni prevzem.": "Build your own with small or large bottles. Gifts are delivered only around Ljubljana, otherwise pickup in person.",
+ "Medeni liker iz hrušk viljamovk · 25 % vol. · 0,7 L · Slovenski proizvod": "Honey liqueur from Williams pears · 25 % vol. · 0.7 L · Made in Slovenia",
+ "Medeni liker iz hrušk viljamovk": "Honey liqueur from Williams pears",
+ "Zeliščni liker": "Herbal liqueur",
+ "Izberite pijačo": "Choose a drink"
+});
+Object.assign(window.J3_EN, {
+ "J3GIN Classic, malina, robida, pasijonka in pomaranča. 40 % vol., 0,7 L in 100 ml.": "J3GIN Classic, raspberry, blackberry, passion fruit and orange. 40 % vol., 0.7 L and 100 ml.",
+ "King Williams viljamovka (40 % vol.) in Medena, medeni liker iz viljamovke (25 % vol.).": "King Williams pear brandy (40 % vol.) and Medena, a honey liqueur made from it (25 % vol.).",
+ "viljamovka": "Williams pear brandy",
+ "Samo v Sloveniji. Darila dostavljamo samo v okolici Ljubljane, drugod je osebni prevzem pri nas. Strošek dostave sporočimo pred potrditvijo naročila.": "Slovenia only. Gifts are delivered only around Ljubljana; elsewhere you pick them up from us. We tell you the delivery cost before the order is confirmed.",
+ "J3 je blagovna znamka podjetja JAKŠIČ CENTER d.o.o. iz Ljubljane. Pod njo od leta 2018 nastaja pet ginov, viljamovka King Williams, medeni liker Medena, dva Pelinkov’ca in Lemon Crown Limonce.": "J3 is a brand of JAKŠIČ CENTER d.o.o. from Ljubljana. Since 2018 it has produced five gins, King Williams pear brandy, Medena honey liqueur, two Pelinkov’c herbal liqueurs and Lemon Crown Limonce."
+});
+Object.assign(window.J3_EN, {
+ "Lemon Crown Limonce, 14,5 % vol., 0,70 L. Proizvedeno v Sloveniji za JAKŠIČ CENTER d.o.o., Ljubljana.": "Lemon Crown Limonce, 14.5 % vol., 0.70 L. Made in Slovenia for JAKŠIČ CENTER d.o.o., Ljubljana.",
+ "J3 Spirits je blagovna znamka podjetja JAKŠIČ CENTER d.o.o. iz Ljubljane. Pod njo od leta 2018 nastaja pet ginov (Classic, malina, robida, pasijonka in pomaranča), viljamovka King Williams, medeni liker Medena, zeliščna likerja Pelinkov’c J3 Golden Edition in Pelinkov’c ter Lemon Crown Limonce.": "J3 Spirits is a brand of JAKŠIČ CENTER d.o.o. from Ljubljana. Since 2018 it has produced five gins (Classic, raspberry, blackberry, passion fruit and orange), King Williams pear brandy, Medena honey liqueur, the herbal liqueurs Pelinkov’c J3 Golden Edition and Pelinkov’c, and Lemon Crown Limonce.",
+ "Pot čez gmajno 109, 1000 Ljubljana. Matična številka 5385083000, ID za DDV SI74959883. Proizvajalec in prodajalec vseh izdelkov J3; vsi so slovenski proizvod, proizvedeni v Sloveniji za JAKŠIČ CENTER d.o.o.": "Pot čez gmajno 109, 1000 Ljubljana. Company number 5385083000, VAT ID SI74959883. Producer and seller of all J3 products; all are Slovenian products, made in Slovenia for JAKŠIČ CENTER d.o.o."
+});
+Object.assign(window.J3_EN, { 'Na šanku spredaj': 'At the bar, front', 'Na šanku zadaj': 'At the bar, back' });
+Object.assign(window.J3_EN, {"Lesena škatla": "Wooden box", "za eno steklenico": "for one bottle", "za tri steklenice": "for three bottles", "Velika lesena škatla": "Large wooden box", "Dve steklenički in obliti lešniki": "Two small bottles and coated hazelnuts", "Ena velika steklenica po izbiri": "One large bottle of your choice", "Tri velike steklenice po izbiri": "Three large bottles of your choice", "Lesena škatla z drsnim pokrovom za eno veliko steklenico": "Wooden box with a sliding lid for one large bottle", "Velika lesena škatla za tri velike steklenice": "Large wooden box for three large bottles", "Vsebina: ena 0,7 L steklenica po izbiri v leseni škatli. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.": "Contents: one 0.7 L bottle of your choice in a wooden box. Producer: JAKŠIČ CENTER d.o.o., Ljubljana.", "Vsebina: tri 0,7 L steklenice po izbiri v leseni škatli. Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.": "Contents: three 0.7 L bottles of your choice in a wooden box. Producer: JAKŠIČ CENTER d.o.o., Ljubljana.", "Brez škatle": "Without a box", "Mala lesena škatla z oblitimi lešniki (2 steklenički po 100 ml). Vsebuje lešnike.": "Small wooden box with coated hazelnuts (two 100 ml bottles). Contains hazelnuts.", "Lesena škatla za eno veliko steklenico (0,7 L)": "Wooden box for one large bottle (0.7 L)", "Velika lesena škatla za tri velike steklenice (0,7 L)": "Large wooden box for three large bottles (0.7 L)", "Za malo škatlo izberite 2 steklenički po 100 ml.": "For the small box choose two 100 ml bottles.", "Za to škatlo izberite 1 steklenico 0,7 L.": "For this box choose one 0.7 L bottle.", "Za veliko škatlo izberite 3 steklenice po 0,7 L.": "For the large box choose three 0.7 L bottles."});
+Object.assign(window.J3_EN, {"Medeni liker · Zlati J3 Pelinkov’c · J3GIN pomaranča": "Honey liqueur · Golden J3 Pelinkov’c · J3GIN orange", "Vsebina: Medeni liker iz hrušk viljamovk 100 ml (25 % vol.), Zlati J3 Pelinkov’c 100 ml (28 % vol.), J3GIN z okusom pomaranče 100 ml (40 % vol.). Proizvajalec: JAKŠIČ CENTER d.o.o., Ljubljana.": "Contents: Williams pear honey liqueur 100 ml (25 % vol.), Golden J3 Pelinkov’c 100 ml (28 % vol.), J3GIN orange 100 ml (40 % vol.). Producer: JAKŠIČ CENTER d.o.o., Ljubljana.", "Darilni paket (3 steklenički po 100 ml po vaši izbiri)": "Gift pack (three 100 ml bottles of your choice)", "Za darilni paket izberite 3 steklenički po 100 ml.": "For the gift pack choose three 100 ml bottles."});
+Object.assign(window.J3_EN, {"Raje izberete svoje stekleničke? Sestavite darilo.": "Prefer to choose your own bottles? Build a gift."});

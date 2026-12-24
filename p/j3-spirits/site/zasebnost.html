@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script>try{if(!sessionStorage.getItem("j3-age"))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
 <script src="js/agegate.js" defer></script>
 <script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
 <script src="js/i18n-en.js" defer></script>
@@ -88,7 +88,7 @@
       </section>
       <section class="lg-sec" id="c7">
         <h2><span>07</span>Piškotki in lokalna shramba</h2>
-        <p>Spletno mesto ne uporablja piškotkov za oglaševanje ali sledenje. V vašem brskalniku (lokalna shramba) hranimo le vsebino košarice in potrditev polnoletnosti, da vas ne sprašujemo ob vsakem obisku. Te podatke lahko kadarkoli izbrišete v nastavitvah brskalnika.</p>
+        <p>Spletno mesto ne uporablja piškotkov za oglaševanje ali sledenje. V vašem brskalniku (lokalna shramba) hranimo le vsebino košarice, izbiro jezika in potrditev polnoletnosti. Potrditev polnoletnosti velja samo do konca obiska, zato vas ob naslednjem obisku vprašamo znova. Te podatke lahko kadarkoli izbrišete v nastavitvah brskalnika.</p>
       </section>
         <p class="lg-note">Besedilo je pripravljeno za predstavitev novega spletnega mesta J3 Spirits. Pred objavo ga mora pregledati J3 oziroma pravni svetovalec.</p>
       </div>
@@ -104,7 +104,7 @@
       <div>
         <h3>Trgovina</h3>
         <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
-        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#limonce">Limonce</a><a href="trgovina.html#darila">Darilca</a>
       </div>
       <div>
         <h3>Prodajalec</h3>

@@ -43,11 +43,13 @@ const DRINKS = {
   ruby: { ...GIN, k: [0.04, 1.2, 0.52], glow: 0.66, level: 12.16 },
   azure: { ...GIN, k: [0.76, 1.65, 0.27], glow: 0.62, level: 11.8 },
   amber: { ...GIN, k: [0.01, 0.142, 1.9], glow: 0.85, level: 11.93 },
-  viljamovka: { ...GIN, ...CLEAR, cap: 'gold', level: 11.72, f: [2.72, 70, 150, 1], b: [2.68, 70, 98, 1] },
+  orange: { ...GIN, k: [0.012, 0.55, 2.4], glow: 0.8, level: 11.93 },
+  // new J3 labels (Neoprint, 23. 12. 2026): one wide shaped label (163 x 111 mm) + a back label (50 x 80 mm), squat bottle as Limonce
+  williams: { shape: 'squat', cap: 'gold', ...CLEAR, level: 8.1, f: [1.0, 163, 111], b: [1.5, 49.6, 80.4] },
+  medeni: { shape: 'squat', cap: 'gold', k: [0.035, 0.198, 0.88], glow: 0.62, level: 8.1, pears: true, f: [1.0, 163, 111], b: [1.5, 49.6, 80.4] },
+  zeleni: { shape: 'squat', cap: 'black', k: [1.0, 3.0, 4.2], glow: 0.9, level: 8.1, f: [1.0, 163, 111], b: [1.5, 49.6, 80.4] },
+  limonce: { shape: 'squat', cap: 'black', k: [0, 0, 0], glow: 0, milk: 0xebdf8e, level: 8.16, f: [1.0, 163, 111], b: [1.5, 49.6, 80.4] },
   pelinkovec: { ...GIN, k: [1.0, 3.0, 4.2], glow: 0.9, level: 12.08 },
-  medeni: { shape: 'straight', cap: 'gold', k: [0.035, 0.198, 0.88], glow: 0.62, level: 11.96, pears: true, f: [1.15, 70, 150], b: [1.2, 70, 100] },
-  herbi: { shape: 'straight', cap: 'black', k: [1.7, 4.2, 4.2], glow: 0.85, level: 12.02, f: [1.2, 66, 151, 1], b: [1.2, 66, 100, 1] },
-  limonce: { shape: 'squat', cap: 'black', k: [0, 0, 0], glow: 0, milk: 0xebdf8e, level: 8.16, f: [0.98, 143, 124.5] },
 };
 
 const TRACE_PARS = /* glsl */`
@@ -219,7 +221,7 @@ function glassMaterial(kit, shape, d, profTex, H, labs) {
         // the last pixels before the outline: refraction and highlights run wild there, so they settle into one even glass edge
         vec3 rimC = min(envAt(normalize(mat3(modelMatrix) * -vd), 0.5) * 0.35 + totalDiffuse * 0.35, vec3(0.8));
         outgoingLight = mix(rimC, min(outgoingLight, vec3(1.6)), smoothstep(0.0, 0.10 + px, nv));
-        outgoingLight *= mix(0.06, 1.0, smoothstep(0.02, 0.15, vObj.y)); }\n#include <opaque_fragment>`);
+        outgoingLight *= mix(0.06, 1.0, smoothstep(0.02, 0.15, vObj.y)); }\n#include <opaque_fragment>\n gl_FragColor.a = 1.0;   // Apple GPUs otherwise write alpha 0 here: the glass shows as black`);
   };
   if (d.pears) m.defines = { ...m.defines, PEAR: 1 };
   m.customProgramCacheKey = () => 'j3round' + !!d.pears;
@@ -295,7 +297,7 @@ export async function buildRound(id, kit) {
   const cap = new THREE.Mesh(dentCap(new THREE.LatheGeometry(profile(sc(shape.cap), 120), 96), shape.cap[0][1] * S, 121, 96), capMat);
   const [cr, cy, ch] = shape.cork, cork = new THREE.Mesh(new THREE.CylinderGeometry(cr, cr * 0.96, ch, 48),
     new THREE.MeshStandardMaterial({ color: d.cap === 'gold' ? 0x6b4f24 : 0x1c1712, roughness: 0.9, envMapIntensity: 0.4 }));
-  if (id === 'limonce') g.userData.turn = 0.2;                 // its label sits off-centre: open on the name, as on the owner's photo
+  if (d.shape === 'squat') g.userData.turn = -0.12;
   cork.position.y = cy + ch / 2; g.add(cap, cork);
   return g;
 }

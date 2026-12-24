@@ -57,6 +57,7 @@ function render() {
       <h1 class="pdp__name">${p.name}${p.flavour ? ` <span>${p.flavour}</span>` : ''}${p.sub ? ` <span>${p.sub}</span>` : ''}</h1>
       <p class="card__note pdp__note"><i aria-hidden="true"></i>${p.note}${p.abv ? ` · ${abvText(p)}` : ''}</p>
       <p class="pdp__lede">${p.label}</p>
+      ${p.id === 'zanj' || p.id === 'zanjo' ? '<p class="pdp__lede"><a href="trgovina.html#darila">Raje izberete svoje stekleničke? Sestavite darilo.</a></p>' : ''}
 
       <div class="pdp__buy">
         <p class="pdp__price${buyable ? '' : ' is-tbc'}" data-price></p>
@@ -113,7 +114,7 @@ function render() {
 
   const PHOTO_CAPS = p.caps || (p.category === 'darila' ? ['Paket', 'Detajl', 'Detajl', 'Detajl'] : ['Spredaj', 'Zadaj', 'Profil', 'Detajl']);
   let CAPS = PHOTO_CAPS;
-  const setCaps = () => { CAPS = isScene(p.variants[vi].images[0]) ? ['Na šanku', ...PHOTO_CAPS] : PHOTO_CAPS; };
+  const setCaps = () => { CAPS = [...p.variants[vi].images.filter(isScene).map(src => /-z\./.test(src) ? 'Na šanku zadaj' : 'Na šanku spredaj'), ...PHOTO_CAPS]; };
   function drawThumbs() {
     const v = p.variants[vi];
     setCaps();

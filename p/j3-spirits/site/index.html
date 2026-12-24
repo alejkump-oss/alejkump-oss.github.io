@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>J3 Spirits | Gin, viljamovka in zeliščni likerji iz Ljubljane</title>
-<meta name="description" content="J3 Spirits, JAKŠIČ CENTER d.o.o., Ljubljana: J3GIN Classic, Ruby, Azure in Amber, J3 Viljamovka, medeni in zeliščni likerji. Spletna trgovina za polnoletne, dostava v Sloveniji.">
+<meta name="description" content="J3 Spirits, JAKŠIČ CENTER d.o.o., Ljubljana: J3GIN Classic, malina, robida, pasijonka in pomaranča, J3 Viljamovka, medeni in zeliščni likerji. Spletna trgovina za polnoletne, dostava v Sloveniji.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/brand/j3-favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var v=+localStorage.getItem("j3-age");if(!(v&&Date.now()-v<2592e6))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
+<script>try{if(!sessionStorage.getItem("j3-age"))document.documentElement.classList.add("age-gate")}catch(e){document.documentElement.classList.add("age-gate")}</script>
 <script src="js/agegate.js" defer></script>
 <script>try{if(localStorage.getItem("j3-lang")==="en"){document.documentElement.classList.add("lang-en");document.documentElement.lang="en"}}catch(e){}setTimeout(function(){document.documentElement.classList.add("i18n-on")},1500)</script>
 <script src="js/i18n-en.js" defer></script>
@@ -80,12 +80,13 @@
       <div class="hero__foot" data-reveal style="--d:2.1s">
         <p class="hero__legal">Minister za zdravje opozarja: Uživanje alkohola lahko škoduje zdravju!</p>
         <div class="hero__center">
-          <p class="hero__hint" id="hint"><span aria-hidden="true">←</span> Povleci za vrtenje <span aria-hidden="true">→</span></p>
+          <p class="hero__hint" id="hint"><span aria-hidden="true">←</span> Povlecite za vrtenje <span aria-hidden="true">→</span></p>
           <div class="gins" role="tablist" aria-label="Izberi gin">
             <button role="tab" data-gin="classic" aria-selected="true" style="--c:#cdb695"><i></i>Classic</button>
-            <button role="tab" data-gin="ruby" aria-selected="false" style="--c:#e0407e"><i></i>Ruby</button>
-            <button role="tab" data-gin="azure" aria-selected="false" style="--c:#6f5cff"><i></i>Azure</button>
-            <button role="tab" data-gin="amber" aria-selected="false" style="--c:#f2b200"><i></i>Amber</button>
+            <button role="tab" data-gin="ruby" aria-selected="false" style="--c:#e0407e"><i></i>Malina</button>
+            <button role="tab" data-gin="azure" aria-selected="false" style="--c:#6f5cff"><i></i>Robida</button>
+            <button role="tab" data-gin="amber" aria-selected="false" style="--c:#f2b200"><i></i>Pasijonka</button>
+            <button role="tab" data-gin="orange" aria-selected="false" style="--c:#ff8a1e"><i></i>Pomaranča</button>
           </div>
         </div>
       </div>
@@ -95,21 +96,23 @@
     <section class="hm-cond" aria-label="Pogoji prodaje" data-rv>
       <ul>
         <li>Prodaja samo polnoletnim; ob prevzemu ali dostavi preverimo osebni dokument</li>
-        <li>Dostava samo v Sloveniji ali prevzem v Ljubljani</li>
+        <li>Dostava samo v Sloveniji ali prevzem v Ljubljani · darila dostavljamo samo v okolici Ljubljane</li>
         <li>Naročila potrdimo ročno, vsak dan med 7. in 21. uro</li>
         <li>Cene vključujejo DDV · odstop od pogodbe v 14 dneh</li>
       </ul>
     </section>
 
+    
+
     <section class="hm-intro" id="zgodba" data-rv>
       <p class="eyebrow">J3 Spirits · Ljubljana</p>
       <h2>Gin, viljamovka<br>in zeliščni likerji.</h2>
-      <p class="ab-lede">J3 je blagovna znamka podjetja JAKŠIČ CENTER d.o.o. iz Ljubljane. Pod njo od leta 2018 nastajajo štirje gini, viljamovka, medeni liker in dva zeliščna likerja.</p>
+      <p class="ab-lede">J3 je blagovna znamka podjetja JAKŠIČ CENTER d.o.o. iz Ljubljane. Pod njo od leta 2018 nastaja pet ginov, viljamovka King Williams, medeni liker Medena, dva Pelinkov’ca in Lemon Crown Limonce.</p>
       <ul class="ab-facts">
         <li><strong>2018</strong><span>od leta</span></li>
         <li><strong>Ljubljana</strong><span>sedež</span></li>
-        <li><strong>17</strong><span>izdelkov</span></li>
-        <li><strong>4</strong><span>gini</span></li>
+        <li><strong>18</strong><span>izdelkov</span></li>
+        <li><strong>5</strong><span>ginov</span></li>
       </ul>
       <a class="link" href="o-j3.html">O podjetju</a>
     </section>
@@ -124,7 +127,7 @@
 
     <section class="hm-sec" id="darila">
       <header class="hm-head" data-rv>
-        <div><p class="eyebrow">Darilni paketi</p><h2>Kompleti in lesena škatla.</h2></div>
+        <div><p class="eyebrow">Darilni paketi</p><h2>J3 darilca.</h2></div>
         <a class="link" href="trgovina.html#darila">Vsi paketi</a>
       </header>
       <div class="g-grid hm-gifts" id="hm-gifts"></div>
@@ -157,7 +160,7 @@
       <div>
         <h3>Trgovina</h3>
         <a href="trgovina.html#gin">Gin</a><a href="trgovina.html#viljamovka">Viljamovka</a>
-        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#darila">Darilni paketi</a>
+        <a href="trgovina.html#likerji">Zeliščni likerji</a><a href="trgovina.html#limonce">Limonce</a><a href="trgovina.html#darila">Darilca</a>
       </div>
       <div>
         <h3>Prodajalec</h3>

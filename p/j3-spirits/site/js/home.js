@@ -4,8 +4,8 @@ import { shopCard, bindAdds } from './ui.js';
 
 const pick = ids => ids.map(id => PRODUCTS.find(p => p.id === id)).map(shopCard).join('');
 const more = document.getElementById('hm-more'), gifts = document.getElementById('hm-gifts');
-more.innerHTML = pick(['viljamovka', 'medeni', 'pelinkovec', 'herby']);
-gifts.innerHTML = pick(['zanj', 'zanjo', 'skatla']);
+more.innerHTML = pick(['williams', 'medeni', 'pelinkovec', 'pelinkovc']);
+gifts.innerHTML = pick(['zanj', 'zanjo', 'skatla', 'skatla-ena', 'skatla-velika']);
 [more, gifts].forEach(bindAdds);
 
 // fade sections and cards in as they arrive
