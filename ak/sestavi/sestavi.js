@@ -40,7 +40,7 @@
     ['Dostopnost in oglaševanje', { dostop: ['Dostopnost', 80, 'Potrebujete večje črke in kontrast za slabovidne?'], pristajalna: ['Pristajalna stran za oglase', 150, 'Boste oglaševali točno določeno akcijo ali izdelek?', 'stran'] }],
     ['Dodatki k spletni trgovini', { dostava: ['Povezava z dostavo', 100, 'Kateri dostavni sistem uporabljate?'], popust: ['Kode za popust', 60, 'Želite ponujati kode za popust?'], kosarica: ['Opomnik za zapuščeno košarico', 100, 'Želite samodejni opomnik, če nakup ni zaključen?'], zaloga: ['Sinhronizacija zaloge', 300, 'Kje zdaj vodite zalogo?'], narocnine: ['Naročnine / članstva', 400, 'Želite ponujati naročniške pakete?'], zelje: ['Seznam želja, ocene, podobni izdelki', 100, 'Želite, da stranke ocenjujejo izdelke?'], razlicice: ['Različice izdelkov', 60, 'Imajo izdelki različne velikosti ali barve?'], uvoz: ['Množični uvoz izdelkov iz Excela', 80, 'Imate seznam izdelkov že v Excelu?'], pravni: ['Pravni teksti trgovine', 100, 'Imate že pripravljene pogoje in pravila vračil?'], blagajna: ['Povezava z davčno blagajno / računovodstvom', 200, 'Kateri program uporabljate?'] }]
   ];
-  /* 4. del, mesečno; gostovanje 30 € po odločitvi 22. 11. in 27. 12. 2026 */
+  /* 4. del, mesečno; gostovanje 30 € po odločitvi 22. 11. in 27. 12. 2026, pri spletni trgovini 50 € (29. 12. 2026) */
   var ME = { gost: ['Gostovanje in vzdrževanje', 30, 'Prvi mesec je vključen v ceno strani.'], vsebina: ['Posodabljanje vsebine', 30, 'Boste vsebino spreminjali redno?'], trgovina: ['Upravljanje spletne trgovine', 100, 'Naj izdelke urejam jaz?'] };
   /* 3. del, dodatki k marketingu: zadnji podatek 1 = mesečno */
   var MD = { oglasni: ['Oglasni video', 79, '1 video in 3 različice besedila', 'kos', 0], grafika: ['Grafika', 39, 'plakat, letak ali objava', 'kos', 0], nastavitev: ['Nastavitev oglasov', 150, 'ena kampanja v vašem Meta računu', '', 0], enovice: ['E-novice', 60, 'Imate bazo e-naslovov? Pošiljanje enkrat na mesec.', '', 1], seo: ['SEO mesečno s poročilom', 99, 'Želite tekoče delo za iskalnike?', '', 1], komentarji: ['Upravljanje komentarjev in sporočil', 79, 'Kdo zdaj odgovarja na omrežjih?', '', 1] };
@@ -73,7 +73,8 @@
   }
   function ok(k, p) { if (k === 'besedila' && p === 'premium') return false; return !(k in SK[6][1]) || TRG(p); }
   function mes() { return many('mesec').filter(function (k) { return k !== 'trgovina' || TRG(val('paket')); }); }
-  function mesSum() { return mes().reduce(function (n, k) { return n + ME[k][1]; }, 0); }
+  function mesSum() { return mes().reduce(function (n, k) { return n + mc(k); }, 0); }
+  function mc(k) { return k === 'gost' && TRG(val('paket')) ? 50 : ME[k][1]; }
   function mkCost() {
     var k = val('paket'), p = M[k], monthly = CILJ.redno.indexOf(k) >= 0, vod = monthly && many('vodenje').length && ['premium', 'partner'].indexOf(k) < 0;
     var v = monthly ? cnt.v : 0, o = monthly ? cnt.o : 0;
@@ -129,7 +130,7 @@
     $('#mesecna').textContent = mesSum() ? '+ ' + eur(mesSum()) + ' / mesec' : '';
     $$('.row[data-k]', form).forEach(function (r) { var k = r.dataset.k, a = A[k]; if (!a) return; r.hidden = !ok(k, pk); var i = $('i', r), f = c.inc[k] || 0, q = a[3] ? kos[k] || 1 : 1, on = has(k); i.textContent = on && f >= q ? 'v paketu' : '+ ' + eur(on ? a[1] * (q - f) : a[1]) + (a[3] && !on ? ' / ' + a[3] : ''); i.className = on && f >= q ? 'inc' : ''; });
     $$('.grp').forEach(function (g) { var n = $$('input:checked', g).length; $('summary small', g).textContent = n ? 'izbrano: ' + n : ''; g.hidden = !$$('.row', g).some(function (r) { return !r.hidden; }); });
-    $('#m-trgovina').hidden = !trg; $('#combo').hidden = pk !== 'lokalni';
+    $('#m-trgovina').hidden = !trg; $('#m-gost i').textContent = '+ ' + eur(mc('gost')) + ' / mesec'; $('#combo').hidden = pk !== 'lokalni';
     $('#prosto').textContent = P[pk][2] ? (c.left ? 'V paketu ' + P[pk][0] + ' imate še ' + c.left + (c.left === 1 ? ' dodatek' : c.left === 2 ? ' dodatka' : ' dodatke') + ' brez doplačila (do ' + eur(P[pk][3]) + (P[pk][2] > 1 ? ' vsak' : '') + ').' : 'Vse vključene dodatke ste izbrali. Naslednji se prištejejo.') : 'Vsak dodatek se prišteje k ceni.';
     var ord = ['osnovna', 'lokalni', 'premium'], best = !trg && !val('skupaj3') && ord.slice(ord.indexOf(pk) + 1).filter(function (k) { return webCost(k, add).sum <= c.sum; })[0];
     tip(best && 'Za isti izbor je paket ' + P[best][0] + ' ugodnejši ali enak: ' + eur(webCost(best, add).sum) + '.', best);
@@ -183,7 +184,7 @@
       r.push(['Deli strani', many('del').map(function (k) { return D[k]; }).join(', ') || 'po dogovoru']);
       if (add.length) r.push(['Dodatki', add.map(function (k) { var q = A[k][3] ? kos[k] || 1 : 1, f = w.inc[k] || 0; return A[k][0] + (q > 1 ? ' × ' + q : '') + (f >= q ? ' (v paketu)' : ' (' + eur(A[k][1] * (q - f)) + ')'); }).join(', ')]);
       r.push(['Enkratno', od + eur(w.sum)]);
-      r.push(['Mesečno', mes().map(function (k) { return ME[k][0] + ' ' + eur(ME[k][1]) + (k === 'gost' ? ' (prvi mesec vključen)' : ''); }).join(', ') || 'brez']);
+      r.push(['Mesečno', mes().map(function (k) { return ME[k][0] + ' ' + eur(mc(k)) + (k === 'gost' ? ' (prvi mesec vključen)' : ''); }).join(', ') || 'brez']);
       r.push(['Plačilo', text('placilo')]); if (val('rok')) r.push(['Želeni rok', val('rok')]);
     }
     return r;
