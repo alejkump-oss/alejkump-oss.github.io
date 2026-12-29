@@ -6,8 +6,9 @@ Podjetje: AK agencija, računalniško programiranje, Alej Kump s.p., Ulica heroj
 
 ## Storitve in cene (končne cene, DDV se ne obračuna, 94. člen ZDDV-1)
 
-- [Paketi in cene](https://alejkump.si/cene.html): paketi Osnovna 450 € (1 stran), Lokalni posel 690 € (do 5 podstrani) in Premium 990 € (do 5 podstrani s pripravljenimi besedili in slikami); DDV ni obračunan; cena je zapisana v pisni ponudbi po brezplačnem predogledu. Rok izdelave 7, 10 ali 14 delovnih dni. Plačilo v celoti ali na obroke. Prvo leto domene je v ceni (registrirana na ime stranke), podaljšanje plača stranka. Neobvezno gostovanje in vzdrževanje mesečno, po dogovoru.
+- [Paketi in cene](https://alejkump.si/cene.html): paketi Osnovna 450 € (1 stran), Lokalni posel 690 € (do 5 podstrani) in Premium 990 € (do 5 podstrani s pripravljenimi besedili in slikami); DDV ni obračunan; cena je zapisana v pisni ponudbi po brezplačnem predogledu. Rok izdelave 7, 10 ali 14 delovnih dni. Plačilo v celoti ali na obroke. Prvo leto domene je v ceni (registrirana na ime stranke), podaljšanje plača stranka. Neobvezno gostovanje in vzdrževanje 30 € na mesec, prvi mesec vključen.
 - [Popravilo obstoječe strani](https://alejkump.si/cene.html#popravilo): hitri popravek 49 € (do 1 ure dela), popravilo 129 € (do 3 ure dela), večje popravilo 290 € (do 8 ur dela). Najprej brezplačen pregled, cena je zapisana vnaprej, delo se začne po potrditvi.
+- [Sestavite svojo stran](https://alejkump.si/sestavi.html) in [marketing](https://alejkump.si/sestavi-marketing.html): izbira paketa in dodatkov po korakih, s sprotno ceno.
 - [MARKETING](https://alejkump.si/marketing.html): kratki videi in objave za družbena omrežja.
 
 ## Kako poteka
