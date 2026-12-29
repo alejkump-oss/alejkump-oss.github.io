@@ -50,6 +50,9 @@ input::placeholder{color:#8a8780}
 .pack .pr small{font:500 15px var(--body);color:var(--mute)}
 .pack ul{list-style:none;color:var(--mute);font-size:15px;display:grid;gap:4px}
 .pack em{font-style:normal;font-size:13px;font-weight:600;color:var(--acc);display:block;min-height:20px}
+.vse{margin-top:20px;padding:22px;border-radius:16px;background:var(--bg3)}.vse h3{font:800 30px/1.05 var(--disp);text-transform:uppercase;margin-bottom:14px}.vse h4{font-size:15px;margin-bottom:8px}.kaj{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.vse li{list-style:none;position:relative;padding:4px 0 4px 26px;font-size:15px}.vse li::before{content:"";position:absolute;left:3px;top:9px;width:12px;height:6px;border:solid var(--acc);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg)}
+#d-in,#d-free{margin-bottom:34px}#dod>div>.lbl{font-size:20px}#d-in .small{margin:0 0 10px}
 .rows{display:grid;gap:0;border-top:1px solid var(--line)}
 .row{border-bottom:1px solid var(--line)}
 .row .c{display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:center;min-height:56px;padding:8px 2px}
@@ -57,6 +60,7 @@ input::placeholder{color:#8a8780}
 .row input:checked+.c::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='%230b0b0c' stroke-width='2.6'/%3E%3C/svg%3E");border-color:var(--acc)}
 .row .c i{font-style:normal;color:var(--mute);font-size:15px;white-space:nowrap}.row .c i.inc{color:var(--ink);font-weight:600}
 .row{position:relative}.row small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.vk .row .c::before,.vk.rows .c::before{background:var(--acc);border-color:var(--acc)}.vk i{color:var(--ink)!important}
 .kos{display:flex;align-items:center;gap:8px;padding:0 0 12px 40px}.kos button{width:44px;height:44px;border:1px solid var(--line2);border-radius:10px;font-size:20px}.kos output{min-width:28px;text-align:center;font-weight:700}
 .grp{border-bottom:1px solid var(--line)}.grp summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;list-style:none}.grp summary::-webkit-details-marker{display:none}
 .grp summary::after{content:"+";font-size:24px;font-weight:400;order:3}.grp[open] summary::after{content:"−"}.grp summary small{margin-left:auto;color:var(--acc);font-size:14px}.grp .rows{padding-bottom:16px}
@@ -126,4 +130,5 @@ footer a{color:var(--ink)}
  .packs{grid-template-columns:1fr}
  .nav2 .btn{flex:1}.sum div{grid-template-columns:96px 1fr}
 }
+@media (max-width:600px){.kaj{grid-template-columns:1fr}}
 @media (max-width:480px){.prog button span{display:none}.prog button{text-align:center}.send .btn{flex:1 1 100%}.top nav a.x{display:none}}
