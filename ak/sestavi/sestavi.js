@@ -6,26 +6,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var eur = function (n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.') + ' €'; };
-  var form = $('#f'), steps = $$('.step'), cur = 0, foto = '';
-
-  var I = {
-    gostilna: '<path d="M14 8v14a6 6 0 0 0 12 0V8M20 8v48M44 8c-7 4-8 14-8 24h8m0-24v48"/>',
-    obrt: '<path d="M10 54l26-26M32 14l18 18M28 18l8-8 20 20-8 8zM8 56l6-10 6 6z"/>',
-    avto: '<path d="M8 40V30l8-14h32l8 14v10M8 40h48M8 40v8h8v-8M48 40v8h8v-8M14 30h36"/><circle cx="17" cy="35" r="2"/><circle cx="47" cy="35" r="2"/>',
-    lepota: '<circle cx="18" cy="46" r="8"/><circle cx="46" cy="46" r="8"/><path d="M23 40L44 8M41 40L20 8"/>',
-    nastanitev: '<path d="M8 30L32 10l24 20M14 26v28h36V26M26 54V38h12v16"/>',
-    trgovina: '<path d="M10 20h44l-4 34H14zM22 26v-8a10 10 0 0 1 20 0v8"/>',
-    drugo: '<rect x="8" y="20" width="48" height="32" rx="4"/><path d="M24 20v-8h16v8M8 34h48"/>'
-  };
-  var T = {
-    gostilna: { h: 'Pri nas je miza že pogrnjena.', s: 'Jedilnik', i: ['Malice', 'Jedi po naročilu', 'Sladice'], v: ['Kaj danes diši iz kuhinje?', 'Prej prazen krožnik, zdaj malica.', 'To je ekipa za šankom.', 'Kdaj rezervirati mizo?', 'Ta teden v ponudbi.'] },
-    obrt: { h: 'Delo, ki ostane.', s: 'Kaj delamo', i: ['Izdelava po meri', 'Montaža', 'Popravila'], v: ['Tako nastane izdelek po meri.', 'Prej in potem, isti prostor.', 'To smo mi, v delavnici.', 'Kaj izmeriti pred naročilom?', 'Prosti termini ta mesec.'] },
-    avto: { h: 'Vaš avto v pravih rokah.', s: 'Storitve', i: ['Servis', 'Diagnostika', 'Pnevmatike'], v: ['Kaj vse pogledamo na servisu?', 'Prej in potem, isti avto.', 'To smo mi, v delavnici.', 'Kdaj zamenjati olje?', 'Prosti termini ta teden.'] },
-    lepota: { h: 'Vzemite si uro zase.', s: 'Storitve', i: ['Striženje', 'Barvanje', 'Nega'], v: ['Kako poteka prvi obisk?', 'Prej in potem, ista stranka.', 'To smo mi, v salonu.', 'Kako negovati doma?', 'Prosti termini ta teden.'] },
-    nastanitev: { h: 'Pridite in ostanite še en dan.', s: 'Sobe', i: ['Soba za dva', 'Družinska soba', 'Apartma'], v: ['Poglejte sobo v 20 sekundah.', 'Prej prazna soba, zdaj vaša.', 'Kdo vas pričaka?', 'Kaj videti v okolici?', 'Prosti termini ta mesec.'] },
-    trgovina: { h: 'Pridite pogledat, kaj je novega.', s: 'Ponudba', i: ['Novosti', 'Darila', 'Po naročilu'], v: ['Kaj je novega na polici?', 'Prej škatla, zdaj darilo.', 'Kdo vam svetuje?', 'Kako izbrati pravo velikost?', 'Ta teden v ponudbi.'] },
-    drugo: { h: 'Povejte, kaj potrebujete.', s: 'Storitve', i: ['Svetovanje', 'Izvedba', 'Podpora'], v: ['Kaj pravzaprav delamo?', 'Prej in potem.', 'To smo mi.', 'Najpogostejše vprašanje strank.', 'Prosti termini ta mesec.'] }
-  };
+  var form = $('#f'), steps = $$('.step'), cur = 0;
 
   /* ---------- spletna stran ---------- */
   var P = { osnovna: ['Osnovna', 450, 0, 0], lokalni: ['Lokalni posel', 690, 1, 100], premium: ['Premium', 990, 4, 150], trg15: ['Spletna trgovina, do 15 izdelkov', 1300, 0, 0], trgvec: ['Spletna trgovina, več kot 15 izdelkov', 1500, 0, 0, 'od '] };
@@ -78,7 +59,6 @@
   var PRIP = { redno: 'start', preizkus: 'prvi', akcija: 'akcija', oglasi: 'oglasi', profil: 'profil' };
   var cnt = { v: 0, o: 0 };
 
-
   function val(n) { var e = form.elements[n]; if (e && e.type === 'checkbox') return e.checked ? e.value : ''; return e ? (e.value || '').trim() : ''; }
   function many(n) { return $$('input[name="' + n + '"]:checked', form).map(function (e) { return e.value; }); }
   function text(n) { var e = $('input[name="' + n + '"]:checked', form); return e ? e.dataset.t || e.value : ''; }
@@ -101,16 +81,13 @@
     return { k: k, p: p, monthly: monthly, vod: vod, v: v, o: o, sum: pm, en: en, me: me };
   }
 
-  function dark(hex) { var n = parseInt(hex.slice(1), 16), f = function (c) { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255) > .18; }
-  function icon(t) { return '<svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + I[t] + '</svg>'; }
-
-  var scr = $('.scr'), lastParts = null, lastP = '', auto = {};
+  var lastP = '', auto = {};
   function ul(a) { return '<ul>' + a.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'; }
   function names(a) { return a.map(function (k) { return A[k][0]; }); }
   function stDod(n) { return n + (n === 1 ? ' funkcijo' : n === 2 ? ' funkciji' : n < 5 ? ' funkcije' : ' funkcij'); }
   /* ob menjavi paketa: vključene funkcije so že izbrane, ostale se razdelijo na »brez doplačila« in »za doplačilo« */
   function arrange(p) {
-    lastP = p; lastParts = null;
+    lastP = p;
     Object.keys(A).forEach(function (k) {
       var row = $('.row[data-k="' + k + '"]', form), b = $('input', row), n = inn(k, p), free = !n && P[p][2] && A[k][1] <= P[p][3];
       if (n && !b.checked) { b.checked = true; auto[k] = 1; } else if (!n && auto[k]) { b.checked = false; delete auto[k]; }
@@ -124,42 +101,8 @@
   }
   function drawWeb() {
     if (val('paket') !== lastP) arrange(val('paket'));
-    var t = val('dejavnost'), x = T[t], ime = val('ime') || 'Vaše podjetje', kraj = val('kraj'), add = many('dodatek').filter(function (k) { return ok(k, val('paket')); }), del = many('del'), a = val('barva'), slog = val('slog');
-    var S = { temen: ['#121214', '#f4f1ea', '#222226', 'rgba(255,255,255,.16)', 'var(--disp)', 800, '17cqw', 'uppercase', '2.5cqw'], svetel: ['#ffffff', '#15171a', '#eef0f2', 'rgba(0,0,0,.13)', 'var(--body)', 700, '12cqw', 'none', '6cqw'], topel: ['#f4eadb', '#2d2018', '#e6d6bf', 'rgba(60,35,15,.2)', '"Instrument Serif",Georgia,serif', 400, '15cqw', 'none', '1cqw'] }[slog];
-    var css = { '--pb': S[0], '--pi': S[1], '--pc': S[2], '--pl': S[3], '--pf': S[4], '--pw': S[5], '--ps': S[6], '--pt': S[7], '--pr': S[8], '--pf2': 'var(--body)', '--pa': a, '--po': dark(a) ? '#0b0b0c' : '#fff' };
-    var has = function (k) { return add.indexOf(k) >= 0; }, o = [];
-    var sec = function (k, h, b) { o.push('<section data-k="' + k + '"><h4>' + h + '</h4>' + b + '</section>'); };
-    var li = function (a) { return a.map(function (r) { return '<div class="li"><span>' + r[0] + '</span><span>' + (r[1] || '') + '</span></div>'; }).join(''); };
-    var trg = TRG(val('paket'));
-    var ph = function (a) { return '<div class="g">' + a.map(function (r) { return '<i>' + r + '</i>'; }).join('') + '</div>'; };
-    var bg = foto ? 'linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.72)),url(' + foto + ')' : 'radial-gradient(80% 60% at 85% 15%,' + a + '55,transparent),' + S[2];
-    var head = '<div class="n"><span>' + (has('logo') ? '◆ ' : '') + esc(ime) + '</span>' + (has('jezik') ? '<small>SL · EN</small>' : '') + (trg ? '<small>Košarica (0)</small>' : '') + '<u></u></div><div class="h' + (foto ? ' foto' : '') + '" data-k="video">' + (foto ? '' : icon(t)) + (has('video') ? '<small>▶ video v ozadju</small>' : '') + '<h3>' + esc(val('stavek') || x.h) + '</h3>' + (kraj ? '<span>' + esc(kraj) + '</span>' : '') + '<span class="bt">' + (has('termin') ? 'Naročite se' : 'Pokličite') + '</span></div>';
-    if (trg) sec('trg', 'Izdelki', ph(['izdelek<br>cena', 'izdelek<br>cena', 'izdelek<br>cena', 'izdelek<br>cena']) + '<br><span class="bt">V košarico</span>');
-    if (del.indexOf('storitve') >= 0) sec('storitve', x.s, li(x.i.map(function (n) { return [n, has('cenik') ? 'cena' : '']; })));
-    else if (has('cenik')) sec('cenik', 'Cenik', li(x.i.map(function (n) { return [n, 'cena']; })));
-    if (del.indexOf('onas') >= 0) sec('onas', 'O nas', '<p>Tukaj bo vaša zgodba: kdo ste in zakaj ljudje pridejo k vam.</p>');
-    if (del.indexOf('slike') >= 0) sec('slike', 'Fotografije', ph(['vaša slika', 'vaša slika', 'vaša slika', 'vaša slika']));
-    if (has('galerija')) sec('galerija', 'Galerija', '<p style="margin-bottom:3cqw">Vse · ' + x.i.join(' · ') + '</p>' + ph(['vaše delo', 'vaše delo']));
-    if (has('prej')) sec('prej', 'Prej in potem', ph(['prej', 'potem']));
-    if (has('ekipa')) sec('ekipa', 'Ekipa', ph(['ime in slika', 'ime in slika']));
-    if (has('mnenja')) sec('mnenja', 'Mnenja strank', '<p>Tukaj bodo prava mnenja vaših strank.</p>');
-    if (has('termin')) sec('termin', 'Naročite se', li([['Izberite dan', '›'], ['Izberite uro', '›']]));
-    if (has('faq')) sec('faq', 'Vprašanja', li([['Kako se naročim?', '+'], ['Kje parkiram?', '+']]));
-    if (del.indexOf('cas') >= 0) sec('cas', 'Delovni čas', li([['Pon–pet', 'vaš čas'], ['Sobota', 'vaš čas']]));
-    if (del.indexOf('kje') >= 0) sec('kje', 'Kje smo', '<div class="map">●</div><p style="margin-top:3cqw">' + (esc(kraj) || 'Vaš naslov') + '</p>');
-    if (del.indexOf('obrazec') >= 0) sec('obrazec', 'Pišite nam', li([['Ime', ''], ['Sporočilo', '']]) + '<br><span class="bt">Pošljite</span>');
-    var G = { fotke: ['Fotografije', ph(['urejena slika', 'urejena slika'])], ocene: ['Google ocene', '<p>Tukaj bo vaša prava ocena z Googla.</p>'], sprehod: ['Sprehod 360°', '<div class="map">360°</div>'], omrezja: ['Zadnje objave', ph(['vaša objava', 'vaša objava'])], blog: ['Novice', li([['Vaša zadnja novica', '›'], ['Prejšnja novica', '›']])], kartica: ['Plačilo', '<span class="bt">Plačajte s kartico</span>'], boni: ['Darilni bon', '<span class="bt">Podarite bon</span>'], kalkulator: ['Izračunajte ceno', li([['Količina', '−  1  +'], ['Cena', 'izračun']])], obrazci: ['Povpraševanje', li([['1. korak', '✓'], ['2. korak', '›'], ['Priložite datoteko', '+']])], ai: ['Pomočnik', '<p>Pozdravljeni, kaj vas zanima?</p>'], koledar: ['Dogodki', li([['Vaš dogodek', 'Prijava']])], novice: ['E-novice', li([['Vaš e-naslov', '›']])], okna: ['Ne zamudite', '<span class="bt">Pustite kontakt</span>'], klepet: ['Klepet v živo', '<span class="bt">Pišite nam</span>'], racuni: ['Moj račun', '<span class="bt">Prijava</span>'], portal: ['Portal za stranke', li([['Moja naročila', '›'], ['Moji dokumenti', '›']])], clani: ['Za člane', li([['Tečaj 1', '›'], ['Tečaj 2', '›']])], imenik: ['Imenik', li([['Iskanje', '⌕'], ['Vnos v imeniku', '›']])], dostava: ['Dostava', '<p>Izbira dostave ob nakupu.</p>'], popust: ['Koda za popust', li([['Vpišite kodo', '›']])], razlicice: ['Velikost in barva', li([['Velikost', 'S  M  L'], ['Barva', '● ○ ○']])], zelje: ['Podobni izdelki', ph(['izdelek', 'izdelek'])], narocnine: ['Naročnina', '<span class="bt">Naročite se</span>'], pravni: ['Pogoji in vračila', li([['Splošni pogoji', '›'], ['Odstop od pogodbe', '›']])] };
-    Object.keys(G).forEach(function (k) { if (has(k) && !(k === 'fotke' && del.indexOf('slike') >= 0)) sec(k, G[k][0], G[k][1]); });
-    if (has('gumba')) sec('gumba', 'Hiter stik', '<span class="bt">WhatsApp</span> <span class="bt">Viber</span>');
-    var top = scr.scrollTop;
-    scr.innerHTML = '<div class="pv">' + head + o.join('') + '<div class="ft">© ' + esc(ime) + '</div></div>';
-    var pv = scr.firstChild; Object.keys(css).forEach(function (k) { pv.style.setProperty(k, css[k]); }); $('.h', pv).style.backgroundImage = bg;
-    if (!foto) $('.h', pv).style.background = bg;
-    scr.scrollTop = top;
-    var parts = del.concat(add), nw = lastParts && parts.filter(function (k) { return lastParts.indexOf(k) < 0; })[0];
-    if (nw) { var el = $('[data-k="' + (nw === 'cenik' && del.indexOf('storitve') >= 0 ? 'storitve' : nw) + '"]', pv); if (el) { scr.scrollTop = el.offsetTop - 30; el.classList.add('hit'); } else scr.scrollTop = 0; }
-    lastParts = parts;
-
+    var add = many('dodatek').filter(function (k) { return ok(k, val('paket')); }), trg = TRG(val('paket'));
+    var has = function (k) { return add.indexOf(k) >= 0; };
     var pk = val('paket'), c = webCost(pk, add);
     $('#znesek').textContent = (P[pk][4] || '') + eur(c.sum);
     $('#opomba').textContent = (val('skupaj3') && pk === 'lokalni' ? 'Stran + 3 mesece marketinga' : P[pk][0]) + ', enkratno';
@@ -178,21 +121,10 @@
   }
   function tip(t, k) { var b = $('#namig'); b.hidden = !t; if (t) { $('span', b).textContent = t; $('button', b).dataset.k = k; } }
 
-  var capI = 0, capKey = '';
-  function drawMk(force) {
-    var t = val('dejavnost'), x = T[t], c = mkCost(), th = many('tema'); if (!th.length) th = ['0'];
-    var line = x.v[+th[capI % th.length]], key = [t, line, val('ime')].join('|');
-    var L = ['zgoraj', 0], w = line.split(' '), mid = w.reduce(function (m, s, i) { return s.length > w[m].length ? i : m; }, 0);
-    var tl = [], v = c.p[3] + c.v, o = c.p[4] + c.o, ad = c.p[5], tot = v + o + ad, n = Math.max(28, Math.ceil(tot / 7) * 7);
-    for (var i = 0; i < n; i++) tl.push('');
-    var bag = []; for (i = 0; i < Math.max(v, o, ad); i++) { if (i < v) bag.push('a'); if (i < o) bag.push('o'); if (i < ad) bag.push('ad'); }
-    bag.forEach(function (b, j) { tl[Math.floor(j * n / bag.length)] = b; });
-    var html = '<div class="bar"><i></i></div><div class="who">' + esc(val('ime') || 'Vaše podjetje') + '</div><div class="cap">' + w.map(function (s, i) { return '<span style="--i:' + i + '"' + (i === mid ? ' class="k"' : '') + '>' + esc(s) + '</span>'; }).join('') + '</div>';
-    if (!$('.mk', scr)) scr.innerHTML = '<div class="mk"><div class="v"></div><div class="m"></div></div>';
-    if (force || key !== capKey) { $('.mk .v', scr).innerHTML = icon(t) + html; capKey = key; }
+  function drawMk() {
+    var c = mkCost(), v = c.p[3] + c.v, o = c.p[4] + c.o, ad = c.p[5];
     var forms = function (n, a) { var r = n % 100; return n + ' ' + (r === 1 ? a[0] : r === 2 ? a[1] : r === 3 || r === 4 ? a[2] : a[3]); };
-    $('.mk .m', scr).innerHTML = '<b>' + (c.p[2] ? 'Vaš mesec' : 'Kaj dobite') + '</b><div class="tl">' + tl.map(function (b) { return '<i class="' + b + '">' + ({ a: '▶', o: '▢', ad: '€' }[b] || '') + '</i>'; }).join('') + '</div><div class="lg">' + (v ? '<span>▶ ' + forms(v, ['video', 'videa', 'videi', 'videov']) + '</span>' : '') + (o ? '<span>▢ ' + forms(o, ['objava', 'objavi', 'objave', 'objav']) + '</span>' : '') + (ad ? '<span>€ ' + forms(ad, ['oglas', 'oglasa', 'oglasi', 'oglasov']) + '</span>' : '') + '</div>';
-    $('.mk', scr).style.setProperty('--ma', '#ff4b2b88');
+    $('#kaj').textContent = [v && forms(v, ['video', 'videa', 'videi', 'videov']), o && forms(o, ['objava', 'objavi', 'objave', 'objav']), ad && forms(ad, ['oglas', 'oglasa', 'oglasi', 'oglasov'])].filter(Boolean).join(' · ');
     $('#znesek').innerHTML = c.me ? eur(c.me) + ' <small>/ mesec</small>' : eur(c.en);
     $('#opomba').textContent = c.p[0] + (c.p[2] ? ', brez vezave' : c.me ? ' in dodatki' : ', enkratno');
     $('#mesecna').textContent = c.me && c.en ? '+ ' + eur(c.en) + ' enkratno' : '';
@@ -273,7 +205,7 @@
   form.addEventListener('change', function (e) { var k = e.target.closest('.row') && $('.kos', e.target.closest('.row')); if (k) k.hidden = !e.target.checked; });
   $$('[data-q]').forEach(function (b) { b.addEventListener('click', function () { var k = b.dataset.q.slice(0, -1); kos[k] = Math.min(20, Math.max(1, (kos[k] || 1) + (b.dataset.q.slice(-1) === '+' ? 1 : -1))); $('output', b.parentNode).textContent = kos[k]; draw(); }); });
 
-  form.addEventListener('input', function (e) { if (e.target.type === 'file') return; if (e.target.name === 'cilj') mkPacks(); if (e.target.name === 'ime') $('#err').textContent = ''; draw(); });
+  form.addEventListener('input', function (e) { if (e.target.name === 'cilj') mkPacks(); if (e.target.name === 'ime') $('#err').textContent = ''; draw(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); if (cur < steps.length - 1) go(cur + 1); });
   $('#nazaj').addEventListener('click', function () { go(cur - 1); });
   $$('.prog button').forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
@@ -285,10 +217,9 @@
   });
   $$('.send a').forEach(function (a) { a.addEventListener('click', function (e) { if (!val('kontakt')) { e.preventDefault(); $('#err').textContent = 'Vpišite še telefon ali e-pošto, da vas dosežem.'; form.elements.kontakt.focus(); } }); });
   $$('[data-n]').forEach(function (b) { b.addEventListener('click', function () { var k = b.dataset.n[0]; cnt[k] = Math.min(20, Math.max(0, cnt[k] + (b.dataset.n[1] === '+' ? 1 : -1))); draw(); }); });
-  var fi = $('#foto'); if (fi) fi.addEventListener('change', function () { if (foto) URL.revokeObjectURL(foto); foto = fi.files[0] ? URL.createObjectURL(fi.files[0]) : ''; scr.scrollTop = 0; draw(); });
 
   var q = (location.search.match(/[?&]paket=([a-z]+)/) || [])[1];
-  if (MK) { var cz = q && Object.keys(CILJ).filter(function (k) { return CILJ[k].indexOf(q) >= 0; })[0]; if (cz) $('input[name=cilj][value=' + cz + ']').checked = true; mkPacks(); if (cz) $('input[name=paket][value=' + q + ']').checked = true; setInterval(function () { if (document.hidden) return; capI++; drawMk(true); }, 3600); }
+  if (MK) { var cz = q && Object.keys(CILJ).filter(function (k) { return CILJ[k].indexOf(q) >= 0; })[0]; if (cz) $('input[name=cilj][value=' + cz + ']').checked = true; mkPacks(); if (cz) $('input[name=paket][value=' + q + ']').checked = true; }
   else if (P[q]) $('input[name=paket][value=' + q + ']').checked = true;
   show(0); draw(); $('#app').hidden = false;
 })();
